@@ -40,6 +40,7 @@ type Credentials struct {
 	ExternalVault            *externalvault.Config `json:"externalVault,omitempty"`            // Configuration for external vault synchronization
 	AllowContextlessRequests *bool                 `json:"allowContextlessRequests,omitempty"` // Allow ad-hoc functions to access the credential details (requires the APP_ENGINE scope).
 	AllowedEntities          AllowedEntities       `json:"allowedEntities,omitempty"`          // The set of entities allowed to use the credential.
+	Owner                    string                `json:"owner,omitempty"`                    // The owner of the credential, assigned by the API.
 }
 
 func (me *Credentials) Schema() map[string]*schema.Schema {
@@ -129,6 +130,11 @@ func (me *Credentials) Schema() map[string]*schema.Schema {
 			MinItems:    1,
 			MaxItems:    1,
 		},
+		"owner": {
+			Type:        schema.TypeString,
+			Description: "The owner of the credential",
+			Computed:    true,
+		},
 	}
 }
 
@@ -147,6 +153,7 @@ func (me *Credentials) MarshalHCL(properties hcl.Properties) error {
 		"public":                     me.Type == CredentialsTypes.PublicCertificate,
 		"allow_contextless_requests": me.AllowContextlessRequests,
 		"allowed_entities":           me.AllowedEntities,
+		"owner":                      me.Owner,
 	})
 }
 
