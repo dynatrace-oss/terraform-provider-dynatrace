@@ -79,18 +79,12 @@ func itemSchema() map[string]*schema.Schema {
 		Computed:    true,
 		Description: "The type of the credential",
 	}
-	itemSchema["owner"] = &schema.Schema{
-		Type:        schema.TypeString,
-		Computed:    true,
-		Description: "The owner of the credential",
-	}
 	return itemSchema
 }
 
 type listedCredential struct {
 	vault.Credentials
-	ID    string `json:"id"`
-	Owner string `json:"owner"`
+	ID string `json:"id"`
 }
 
 // CredentialsClient lists entries of the Credential Vault.
@@ -137,7 +131,6 @@ func DataSourceReadWithClient(ctx context.Context, d *schema.ResourceData, clien
 		hcl.RemoveSecretValues(item)
 		item["id"] = credential.ID
 		item["type"] = credential.Type
-		item["owner"] = credential.Owner
 		items = append(items, item)
 	}
 
