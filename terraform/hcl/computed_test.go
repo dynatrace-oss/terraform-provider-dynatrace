@@ -36,6 +36,7 @@ func assertComputed(t *testing.T, name string, item *schema.Schema) {
 	assert.Zero(t, item.MaxItems, "%s: expected MaxItems to be 0", name)
 	assert.Nil(t, item.ValidateFunc, "%s: expected ValidateFunc to be nil", name)
 	assert.Nil(t, item.ValidateDiagFunc, "%s: expected ValidateDiagFunc to be nil", name)
+	assert.Nil(t, item.DiffSuppressFunc, "%s: expected DiffSuppressFunc to be nil", name)
 	assert.Nil(t, item.Default, "%s: expected Default to be nil", name)
 }
 
@@ -50,6 +51,11 @@ func TestSetComputedSchema_SetsTopLevelItemsComputed(t *testing.T) {
 			Optional: true,
 			MinItems: 1,
 			MaxItems: 5,
+		},
+		"reference": {
+			Type:             schema.TypeString,
+			Optional:         true,
+			DiffSuppressFunc: func(_, _, _ string, _ *schema.ResourceData) bool { return true },
 		},
 	}
 
@@ -222,4 +228,31 @@ func TestSetComputedSchema_EmptySchema(t *testing.T) {
 	out := hcl.SetComputedSchema(in)
 
 	assert.Empty(t, out, "expected an empty schema to remain empty")
+}
+
+func TestRemoveSecretValues_RemovesTopLevelPlaceholders(t *testing.T) {
+	properties := hcl.Properties{
+		"name":     "my-name",
+		"password": hcl.SecretValue,
+		"token":    hcl.SecretValueExact,
+	}
+
+	hcl.RemoveSecretValues(properties)
+
+	assert.Equal(t, hcl.Properties{"name": "my-name"}, properties)
+}
+
+func TestRemoveSecretValues_RemovesPlaceholdersInNestedBlocks(t *testing.T) {
+	properties := hcl.Properties{
+		"external": []any{hcl.Properties{
+			"vault_url":                       "https://vault.example.com",
+			"location_for_synchronization_id": hcl.SecretValue,
+		}},
+	}
+
+	hcl.RemoveSecretValues(properties)
+
+	assert.Equal(t, hcl.Properties{
+		"external": []any{hcl.Properties{"vault_url": "https://vault.example.com"}},
+	}, properties)
 }
