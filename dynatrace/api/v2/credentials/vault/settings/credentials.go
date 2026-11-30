@@ -110,6 +110,7 @@ func (me *Credentials) Schema() map[string]*schema.Schema {
 			Description:   "The certificate in the string format.",
 			ConflictsWith: []string{"token", "username"},
 			RequiredWith:  []string{"format"},
+			Sensitive:     true,
 			Optional:      true,
 		},
 		"format": {
@@ -117,6 +118,7 @@ func (me *Credentials) Schema() map[string]*schema.Schema {
 			Description:   "The certificate format. Possible values are `PEM`, `PKCS12` and `UNKNOWN`.",
 			ConflictsWith: []string{"token", "username"},
 			RequiredWith:  []string{"certificate"},
+			Sensitive:     true,
 			Optional:      true,
 		},
 		"external": {
