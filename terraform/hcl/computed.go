@@ -36,16 +36,12 @@ func setComputedItem(item *schema.Schema) *schema.Schema {
 	return item
 }
 
-// SetComputedSchema modifies and returns a provided HCL schema by setting all of its items to computed and removing sensitive items.
+// SetComputedSchema modifies and returns a provided HCL schema by setting all of its items to computed.
 // It also recursively modifies nested schemas and takes care of incompatible properties (MinItems, MaxItems, Optional, Required
 // and cross-attribute constraints) to ensure the schema remains valid when items are set to computed.
 // use case: data sources that require Computed to be set
 func SetComputedSchema(item map[string]*schema.Schema) map[string]*schema.Schema {
 	for k, v := range item {
-		if v.Sensitive {
-			delete(item, k)
-			continue
-		}
 		item[k] = setComputedItem(v)
 		if item[k].Elem != nil {
 			if nested, ok := item[k].Elem.(*schema.Resource); ok {
