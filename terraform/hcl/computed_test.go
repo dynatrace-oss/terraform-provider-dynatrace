@@ -85,6 +85,39 @@ func TestSetComputedSchema_RemovesCrossAttributeConstraints(t *testing.T) {
 	assert.Nil(t, first.AtLeastOneOf)
 }
 
+func TestSetComputedSchema_RemovesSensitiveTopLevelItems(t *testing.T) {
+	in := map[string]*schema.Schema{
+		"name":     {Type: schema.TypeString, Optional: true},
+		"password": {Type: schema.TypeString, Optional: true, Sensitive: true},
+	}
+
+	out := hcl.SetComputedSchema(in)
+
+	assert.Contains(t, out, "name")
+	assert.NotContains(t, out, "password")
+}
+
+func TestSetComputedSchema_RemovesSensitiveNestedItems(t *testing.T) {
+	in := map[string]*schema.Schema{
+		"block": {
+			Type:     schema.TypeList,
+			Optional: true,
+			Elem: &schema.Resource{
+				Schema: map[string]*schema.Schema{
+					"name":  {Type: schema.TypeString, Optional: true},
+					"token": {Type: schema.TypeString, Optional: true, Sensitive: true},
+				},
+			},
+		},
+	}
+
+	out := hcl.SetComputedSchema(in)
+
+	nested := out["block"].Elem.(*schema.Resource).Schema
+	assert.Contains(t, nested, "name")
+	assert.NotContains(t, nested, "token")
+}
+
 func TestSetComputedSchema_ReturnsSameMap(t *testing.T) {
 	in := map[string]*schema.Schema{
 		"name": {Type: schema.TypeString, Required: true},
