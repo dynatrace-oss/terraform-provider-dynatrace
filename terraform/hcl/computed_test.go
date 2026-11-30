@@ -60,6 +60,31 @@ func TestSetComputedSchema_SetsTopLevelItemsComputed(t *testing.T) {
 	}
 }
 
+func TestSetComputedSchema_RemovesCrossAttributeConstraints(t *testing.T) {
+	in := map[string]*schema.Schema{
+		"first": {
+			Type:          schema.TypeString,
+			Optional:      true,
+			ConflictsWith: []string{"second"},
+			RequiredWith:  []string{"second"},
+			ExactlyOneOf:  []string{"first", "second"},
+			AtLeastOneOf:  []string{"first", "second"},
+		},
+		"second": {
+			Type:     schema.TypeString,
+			Optional: true,
+		},
+	}
+
+	out := hcl.SetComputedSchema(in)
+
+	first := out["first"]
+	assert.Nil(t, first.ConflictsWith)
+	assert.Nil(t, first.RequiredWith)
+	assert.Nil(t, first.ExactlyOneOf)
+	assert.Nil(t, first.AtLeastOneOf)
+}
+
 func TestSetComputedSchema_ReturnsSameMap(t *testing.T) {
 	in := map[string]*schema.Schema{
 		"name": {Type: schema.TypeString, Required: true},
