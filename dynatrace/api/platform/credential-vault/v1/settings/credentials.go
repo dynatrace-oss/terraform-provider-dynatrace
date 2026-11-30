@@ -18,10 +18,6 @@
 package vault
 
 import (
-	"encoding/json"
-	"slices"
-	"sort"
-
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/platform/credential-vault/v1/settings/externalvault"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/export/sensitive"
 
@@ -34,7 +30,6 @@ type Credentials struct {
 	Name                     string                `json:"name"`                               // The name of the credentials set.
 	Description              *string               `json:"description,omitempty"`              // A short description of the credentials set..
 	OwnerAccessOnly          bool                  `json:"ownerAccessOnly"`                    // The credentials set is available to every user (`false`) or to owner only (`true`).
-	Scope                    Scope                 `json:"scope,omitempty"`                    // Deprecated(v279), please use `scopes` instead. The scope of the credentials set
 	Scopes                   []Scope               `json:"scopes,omitempty"`                   // The set of scopes of the credentials set.
 	Type                     CredentialsType       `json:"type"`                               // Defines the actual set of fields depending on the value. See one of the following objects: \n\n* `CERTIFICATE` -> CertificateCredentials \n* `PUBLIC_CERTIFICATE` -> PublicCertificateCredentials \n* `USERNAME_PASSWORD` -> UserPasswordCredentials \n* `TOKEN` -> TokenCredentials \n
 	Token                    *string               `json:"token,omitempty"`                    // Token in the string format.
@@ -70,15 +65,9 @@ func (me *Credentials) Schema() map[string]*schema.Schema {
 			ConflictsWith: []string{"username", "token"},
 			Optional:      true,
 		},
-		"scope": {
-			Type:        schema.TypeString,
-			Description: "The scope of the credentials set. Possible values are `ALL`, `APP_ENGINE`, `EXTENSION` and `SYNTHETIC`",
-			Optional:    true,
-			Deprecated:  "Deprecated(v279), please use `scopes` instead.",
-		},
 		"scopes": {
 			Type:        schema.TypeSet,
-			Description: "The set of scopes of the credentials set. Possible values are `APP_ENGINE` and `SYNTHETIC`",
+			Description: "The set of scopes of the credentials set. Possible values are `APP_ENGINE`, `EXTENSION`, `EXTENSION_AUTHENTICATION` and `SYNTHETIC`",
 			Optional:    true,
 			Elem:        &schema.Schema{Type: schema.TypeString},
 		},
@@ -109,6 +98,7 @@ func (me *Credentials) Schema() map[string]*schema.Schema {
 			Description:   "The certificate in the string format.",
 			ConflictsWith: []string{"token", "username"},
 			RequiredWith:  []string{"format"},
+			Sensitive:     true,
 			Optional:      true,
 		},
 		"format": {
@@ -116,6 +106,7 @@ func (me *Credentials) Schema() map[string]*schema.Schema {
 			Description:   "The certificate format. Possible values are `PEM`, `PKCS12` and `UNKNOWN`.",
 			ConflictsWith: []string{"token", "username"},
 			RequiredWith:  []string{"certificate"},
+			Sensitive:     true,
 			Optional:      true,
 		},
 		"external": {
@@ -141,166 +132,44 @@ func (me *Credentials) Schema() map[string]*schema.Schema {
 	}
 }
 
-func (me *Credentials) EnsurePredictableOrder() {
-	conds := AllowedEntities{}
-	condStrings := sort.StringSlice{}
-	for _, entry := range me.AllowedEntities {
-		condBytes, _ := json.Marshal(entry)
-		condStrings = append(condStrings, string(condBytes))
-	}
-	condStrings.Sort()
-	for _, condString := range condStrings {
-		cond := CredentialAccessData{}
-		json.Unmarshal([]byte(condString), &cond)
-		conds = append(conds, &cond)
-	}
-	me.AllowedEntities = conds
-}
-
-func (me *Credentials) PrepareMarshalHCL(decoder hcl.Decoder) error {
-	// LocationForSynchronizationId isn't returned by the API. Therefore, we return the value in the state
-
-	if _, ok := decoder.GetOk("external.#"); !ok {
-		return nil
-	}
-	externalConfigState := new(externalvault.Config)
-	if err := externalConfigState.UnmarshalHCL(hcl.NewDecoder(decoder, "external", 0)); err != nil {
-		return err
-	}
-	if externalConfigState.LocationForSynchronizationId != nil && me.ExternalVault != nil {
-		me.ExternalVault.LocationForSynchronizationId = externalConfigState.LocationForSynchronizationId
-	}
-	return nil
-}
-
 func (me *Credentials) MarshalHCL(properties hcl.Properties) error {
-	if err := properties.Encode("name", me.Name); err != nil {
-		return err
-	}
-	if err := sensitive.ConditionalIgnoreChangesSinglePlus(
-		me.Schema(),
-		&properties,
-		[]string{"certificate", "format"},
-	); err != nil {
-		return err
-	}
-	if me.Description != nil && len(*me.Description) > 0 {
-		if err := properties.Encode("description", me.Description); err != nil {
-			return err
-		}
-	}
-	if me.OwnerAccessOnly {
-		if err := properties.Encode("owner_access_only", me.OwnerAccessOnly); err != nil {
-			return err
-		}
-	}
-	// #431: REST API still returns "scope" instead of "scopes"
-	//       Leads to non-empty plans
-	if len(me.Scope) > 0 {
-		if !slices.Contains(me.Scopes, me.Scope) {
-			me.Scopes = append(me.Scopes, me.Scope)
-		}
-		me.Scope = ""
-	}
-	if err := properties.Encode("scopes", me.Scopes); err != nil {
-		return err
-	}
-	if me.Token != nil && len(*me.Token) > 0 {
-		if err := properties.Encode("token", me.Token); err != nil {
-			return err
-		}
-	}
-	if me.Password != nil && len(*me.Password) > 0 {
-		if err := properties.Encode("password", me.Password); err != nil {
-			return err
-		}
-	}
-	if me.Username != nil && len(*me.Username) > 0 {
-		if err := properties.Encode("username", me.Username); err != nil {
-			return err
-		}
-	}
-	if me.Certificate != nil && len(*me.Certificate) > 0 {
-		if err := properties.Encode("certificate", me.Certificate); err != nil {
-			return err
-		}
-	}
-	if me.CertificateFormat != nil && len(*me.CertificateFormat) > 0 {
-		if err := properties.Encode("format", me.CertificateFormat); err != nil {
-			return err
-		}
-	}
-	if me.ExternalVault != nil {
-		marshalled := hcl.Properties{}
-		err := me.ExternalVault.MarshalHCL(marshalled)
-		if err != nil {
-			return err
-		}
-		properties["external"] = []any{marshalled}
-	}
-
-	switch me.Type {
-	case CredentialsTypes.PublicCertificate:
-		if err := properties.Encode("public", true); err != nil {
-			return err
-		}
-	}
-	if err := properties.Encode("allow_contextless_requests", me.AllowContextlessRequests); err != nil {
-		return err
-	}
-	if len(me.AllowedEntities) > 0 {
-		me.EnsurePredictableOrder()
-		marshalled := hcl.Properties{}
-		err := me.AllowedEntities.MarshalHCL(marshalled)
-		if err != nil {
-			return err
-		}
-		properties["allowed_entities"] = []any{marshalled}
-	}
-
-	return nil
+	return properties.EncodeAll(map[string]any{
+		"name":                       me.Name,
+		"description":                me.Description,
+		"owner_access_only":          me.OwnerAccessOnly,
+		"scopes":                     me.Scopes,
+		"token":                      sensitive.SecretValue,
+		"password":                   sensitive.SecretValue,
+		"username":                   sensitive.SecretValue,
+		"certificate":                sensitive.SecretValue,
+		"format":                     sensitive.SecretValue,
+		"external":                   me.ExternalVault,
+		"public":                     me.Type == CredentialsTypes.PublicCertificate,
+		"allow_contextless_requests": me.AllowContextlessRequests,
+		"allowed_entities":           me.AllowedEntities,
+	})
 }
 
 func (me *Credentials) UnmarshalHCL(decoder hcl.Decoder) error {
-	if value, ok := decoder.GetOk("external.#"); ok && value.(int) == 1 {
-		me.ExternalVault = new(externalvault.Config)
-		me.ExternalVault.UnmarshalHCL(hcl.NewDecoder(decoder, "external.0"))
-	}
-	if value, ok := decoder.GetOk("name"); ok {
-		me.Name = value.(string)
-	}
-	if value, ok := decoder.GetOk("description"); ok {
-		me.Description = new(value.(string))
-		if len(*me.Description) == 0 {
-			me.Description = nil
-		}
-	}
-	if value, ok := decoder.GetOk("owner_access_only"); ok {
-		me.OwnerAccessOnly = value.(bool)
-	}
-	if value, ok := decoder.GetOk("scope"); ok {
-		me.Scope = Scope(value.(string))
-	}
-	if err := decoder.Decode("scopes", &me.Scopes); err != nil {
+	me.AllowedEntities = AllowedEntities{}
+	if err := decoder.DecodeAll(map[string]any{
+		"name":                       &me.Name,
+		"description":                &me.Description,
+		"owner_access_only":          &me.OwnerAccessOnly,
+		"scopes":                     &me.Scopes,
+		"token":                      &me.Token,
+		"password":                   &me.Password,
+		"username":                   &me.Username,
+		"certificate":                &me.Certificate,
+		"format":                     &me.CertificateFormat,
+		"external":                   &me.ExternalVault,
+		"allow_contextless_requests": &me.AllowContextlessRequests,
+		"allowed_entities":           &me.AllowedEntities,
+	}); err != nil {
 		return err
-	}
-	if value, ok := decoder.GetOk("token"); ok {
-		me.Token = new(value.(string))
-	}
-	if value, ok := decoder.GetOk("password"); ok {
-		me.Password = new(value.(string))
 	}
 	if me.Password != nil && *me.Password == "--empty--" {
 		me.Password = new("")
-	}
-	if value, ok := decoder.GetOk("username"); ok {
-		me.Username = new(value.(string))
-	}
-	if value, ok := decoder.GetOk("certificate"); ok {
-		me.Certificate = new(value.(string))
-	}
-	if value, ok := decoder.GetOk("format"); ok {
-		me.CertificateFormat = CertificateFormat(value.(string)).Ref()
 	}
 
 	if me.Username != nil {
@@ -321,15 +190,6 @@ func (me *Credentials) UnmarshalHCL(decoder hcl.Decoder) error {
 			me.Type = CredentialsTypes.Token
 		} else {
 			me.Type = CredentialsTypes.UsernamePassword
-		}
-	}
-	if value, ok := decoder.GetOk("allow_contextless_requests"); ok {
-		me.AllowContextlessRequests = new(value.(bool))
-	}
-	me.AllowedEntities = AllowedEntities{}
-	if _, ok := decoder.GetOk("allowed_entities.#"); ok {
-		if err := me.AllowedEntities.UnmarshalHCL(hcl.NewDecoder(decoder, "allowed_entities", 0)); err != nil {
-			return err
 		}
 	}
 	return nil
