@@ -18,8 +18,8 @@ package hcl
 
 import "github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 
-// setComputedItem modifies a provided HCL schema item by setting it to computed and adjusting incompatible properties (MinItems, MaxItems, Optional, Required
-// and cross-attribute constraints) to ensure the schema remains valid when items are set to computed.
+// setComputedItem modifies a provided HCL schema item by setting it to computed and adjusting incompatible properties (MinItems, MaxItems, Optional, Required,
+// diff suppression and cross-attribute constraints) to ensure the schema remains valid when items are set to computed.
 func setComputedItem(item *schema.Schema) *schema.Schema {
 	item.MinItems = 0
 	item.MaxItems = 0
@@ -28,6 +28,7 @@ func setComputedItem(item *schema.Schema) *schema.Schema {
 	item.Computed = true
 	item.ValidateFunc = nil
 	item.ValidateDiagFunc = nil
+	item.DiffSuppressFunc = nil
 	item.Default = nil
 	item.ConflictsWith = nil
 	item.RequiredWith = nil
@@ -54,4 +55,22 @@ func SetComputedSchema(item map[string]*schema.Schema) map[string]*schema.Schema
 		}
 	}
 	return item
+}
+
+// RemoveSecretValues recursively removes the secret value placeholders from properties, as a computed schema has no state to resolve them from.
+func RemoveSecretValues(properties Properties) {
+	for key, value := range properties {
+		switch typed := value.(type) {
+		case string:
+			if typed == SecretValue || typed == SecretValueExact {
+				delete(properties, key)
+			}
+		case []any:
+			for _, element := range typed {
+				if nested, ok := element.(Properties); ok {
+					RemoveSecretValues(nested)
+				}
+			}
+		}
+	}
 }

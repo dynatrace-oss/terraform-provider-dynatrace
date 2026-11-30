@@ -29,8 +29,8 @@ import (
 
 // Avoid overwriting password that the user has changed manually with known bad data
 
-const SecretValueExact = "${state.secret_value.exact}"
-const SecretValue = "${state.secret_value}"
+const SecretValueExact = hcl.SecretValueExact
+const SecretValue = hcl.SecretValue
 
 // Replaces all values within the given string slice with `${state.secret_value.exact}`,
 // signalling that before handing over attributes to Terraform, the state should get
