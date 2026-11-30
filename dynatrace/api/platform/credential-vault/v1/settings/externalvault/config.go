@@ -18,6 +18,7 @@
 package externalvault
 
 import (
+	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/export/sensitive"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/terraform/hcl"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
@@ -59,14 +60,16 @@ type Config struct {
 func (me *Config) Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
 		"client_secret": {
-			Type:        schema.TypeString,
-			Description: "Required for Azure Client Secret. No further documentation available",
-			Optional:    true,
+			Type:             schema.TypeString,
+			Description:      "Required for Azure Client Secret. No further documentation available",
+			Optional:         true,
+			DiffSuppressFunc: suppressEquivalentCredentialIDs,
 		},
 		"clientid": {
-			Type:        schema.TypeString,
-			Description: "Required for Azure Client Secret. No further documentation available",
-			Optional:    true,
+			Type:             schema.TypeString,
+			Description:      "Required for Azure Client Secret. No further documentation available",
+			Optional:         true,
+			DiffSuppressFunc: suppressEquivalentCredentialIDs,
 		},
 		"tenantid": {
 			Type:        schema.TypeString,
@@ -74,9 +77,10 @@ func (me *Config) Schema() map[string]*schema.Schema {
 			Optional:    true,
 		},
 		"certificate": {
-			Type:        schema.TypeString,
-			Description: "Required for Hashicorp Certificate, CyberArk username and password authentication, and CyberArk host-based authentication. The ID of Credentials within the Credentials Vault holding the certificate.",
-			Optional:    true,
+			Type:             schema.TypeString,
+			Description:      "Required for Hashicorp Certificate, CyberArk username and password authentication, and CyberArk host-based authentication. The ID of Credentials within the Credentials Vault holding the certificate.",
+			Optional:         true,
+			DiffSuppressFunc: suppressEquivalentCredentialIDs,
 		},
 		"vault_namespace": {
 			Type:        schema.TypeString,
@@ -84,9 +88,10 @@ func (me *Config) Schema() map[string]*schema.Schema {
 			Optional:    true,
 		},
 		"secretid": {
-			Type:        schema.TypeString,
-			Description: "Required for Hashicorp App Role. The ID of Credentials within the Certificate Vault holding the secret id",
-			Optional:    true,
+			Type:             schema.TypeString,
+			Description:      "Required for Hashicorp App Role. The ID of Credentials within the Certificate Vault holding the secret id",
+			Optional:         true,
+			DiffSuppressFunc: suppressEquivalentCredentialIDs,
 		},
 		"roleid": {
 			Type:        schema.TypeString,
@@ -122,12 +127,13 @@ func (me *Config) Schema() map[string]*schema.Schema {
 			Type:        schema.TypeSet,
 			Description: "No documentation available",
 			Elem:        &schema.Schema{Type: schema.TypeString},
-			Optional:    true,
+			Computed:    true,
 		},
 		"username_password_for_cpm": {
-			Type:        schema.TypeString,
-			Description: "Dynatrace credential ID of the username-password pair used for authentication to the CyberArk Central Credential Provider",
-			Optional:    true,
+			Type:             schema.TypeString,
+			Description:      "Dynatrace credential ID of the username-password pair used for authentication to the CyberArk Central Credential Provider",
+			Optional:         true,
+			DiffSuppressFunc: suppressEquivalentCredentialIDs,
 		},
 		"application_id": {
 			Type:        schema.TypeString,
@@ -162,125 +168,50 @@ func (me *Config) Schema() map[string]*schema.Schema {
 }
 
 func (me *Config) MarshalHCL(properties hcl.Properties) error {
-	if err := properties.Encode("tenantid", me.TenantID); err != nil {
-		return err
-	}
-	if err := properties.Encode("clientid", me.ClientID); err != nil {
-		return err
-	}
-	if err := properties.Encode("client_secret", me.ClientSecret); err != nil {
-		return err
-	}
-
-	if err := properties.Encode("path_to_credentials", me.PathtoCredentials); err != nil {
-		return err
-	}
-	if err := properties.Encode("roleid", me.RoleID); err != nil {
-		return err
-	}
-	if err := properties.Encode("secretid", me.SecretID); err != nil {
-		return err
-	}
-	if err := properties.Encode("vault_namespace", me.VaultNameSpace); err != nil {
-		return err
-	}
-	if err := properties.Encode("certificate", me.Certificate); err != nil {
-		return err
-	}
-
-	if err := properties.Encode("vault_url", me.VaultURL); err != nil {
-		return err
-	}
-	if err := properties.Encode("username_secret_name", me.UsernameSecretName); err != nil {
-		return err
-	}
-	if err := properties.Encode("password_secret_name", me.PasswordSecretName); err != nil {
-		return err
-	}
-	if err := properties.Encode("token_secret_name", me.TokenSecretName); err != nil {
-		return err
-	}
-	if err := properties.Encode("username_password_for_cpm", me.UsernamePasswordForCPM); err != nil {
-		return err
-	}
-	if err := properties.Encode("application_id", me.ApplicationID); err != nil {
-		return err
-	}
-	if err := properties.Encode("safe_name", me.SafeName); err != nil {
-		return err
-	}
-	if err := properties.Encode("folder_name", me.FolderName); err != nil {
-		return err
-	}
-	if err := properties.Encode("account_name", me.AccountName); err != nil {
-		return err
-	}
-
-	// "location_for_synchronization_id" is not returned by the API
-
-	if err := properties.Encode("location_for_synchronization_id", me.LocationForSynchronizationId); err != nil {
-		return err
-	}
-
-	return nil
+	return properties.EncodeAll(map[string]any{
+		"tenantid":                        me.TenantID,
+		"clientid":                        me.ClientID,
+		"client_secret":                   me.ClientSecret,
+		"path_to_credentials":             me.PathtoCredentials,
+		"roleid":                          me.RoleID,
+		"secretid":                        me.SecretID,
+		"vault_namespace":                 me.VaultNameSpace,
+		"certificate":                     me.Certificate,
+		"vault_url":                       me.VaultURL,
+		"username_secret_name":            me.UsernameSecretName,
+		"password_secret_name":            me.PasswordSecretName,
+		"token_secret_name":               me.TokenSecretName,
+		"username_password_for_cpm":       me.UsernamePasswordForCPM,
+		"application_id":                  me.ApplicationID,
+		"safe_name":                       me.SafeName,
+		"folder_name":                     me.FolderName,
+		"account_name":                    me.AccountName,
+		"location_for_synchronization_id": sensitive.SecretValue,
+	})
 }
 
 func (me *Config) UnmarshalHCL(decoder hcl.Decoder) error {
-	if value, ok := decoder.GetOk("client_secret"); ok {
-		me.ClientSecret = new(value.(string))
-	}
-	if value, ok := decoder.GetOk("clientid"); ok {
-		me.ClientID = new(value.(string))
-	}
-	if value, ok := decoder.GetOk("tenantid"); ok {
-		me.TenantID = new(value.(string))
-	}
-	if value, ok := decoder.GetOk("certificate"); ok {
-		me.Certificate = new(value.(string))
-	}
-	if value, ok := decoder.GetOk("vault_namespace"); ok {
-		me.VaultNameSpace = new(value.(string))
-	}
-	if value, ok := decoder.GetOk("secretid"); ok {
-		me.SecretID = new(value.(string))
-	}
-	if value, ok := decoder.GetOk("roleid"); ok {
-		me.RoleID = new(value.(string))
-	}
-	if value, ok := decoder.GetOk("path_to_credentials"); ok {
-		me.PathtoCredentials = new(value.(string))
-	}
-	if value, ok := decoder.GetOk("vault_url"); ok {
-		me.VaultURL = new(value.(string))
-	}
-	if value, ok := decoder.GetOk("username_secret_name"); ok {
-		me.UsernameSecretName = new(value.(string))
-	}
-	if value, ok := decoder.GetOk("password_secret_name"); ok {
-		me.PasswordSecretName = new(value.(string))
-	}
-	if value, ok := decoder.GetOk("token_secret_name"); ok {
-		me.TokenSecretName = new(value.(string))
-	}
-
-	if value, ok := decoder.GetOk("username_password_for_cpm"); ok {
-		me.UsernamePasswordForCPM = new(value.(string))
-	}
-	if value, ok := decoder.GetOk("application_id"); ok {
-		me.ApplicationID = new(value.(string))
-	}
-	if value, ok := decoder.GetOk("safe_name"); ok {
-		me.SafeName = new(value.(string))
-	}
-	if value, ok := decoder.GetOk("folder_name"); ok {
-		me.FolderName = new(value.(string))
-	}
-	if value, ok := decoder.GetOk("account_name"); ok {
-		me.AccountName = new(value.(string))
-	}
-
-	if value, ok := decoder.GetOk("location_for_synchronization_id"); ok {
-		me.LocationForSynchronizationId = new(value.(string))
+	if err := decoder.DecodeAll(map[string]any{
+		"tenantid":                        &me.TenantID,
+		"clientid":                        &me.ClientID,
+		"client_secret":                   &me.ClientSecret,
+		"path_to_credentials":             &me.PathtoCredentials,
+		"roleid":                          &me.RoleID,
+		"secretid":                        &me.SecretID,
+		"vault_namespace":                 &me.VaultNameSpace,
+		"certificate":                     &me.Certificate,
+		"vault_url":                       &me.VaultURL,
+		"username_secret_name":            &me.UsernameSecretName,
+		"password_secret_name":            &me.PasswordSecretName,
+		"token_secret_name":               &me.TokenSecretName,
+		"username_password_for_cpm":       &me.UsernamePasswordForCPM,
+		"application_id":                  &me.ApplicationID,
+		"safe_name":                       &me.SafeName,
+		"folder_name":                     &me.FolderName,
+		"account_name":                    &me.AccountName,
+		"location_for_synchronization_id": &me.LocationForSynchronizationId,
+	}); err != nil {
+		return err
 	}
 
 	if me.ClientID != nil || me.ClientSecret != nil || me.TenantID != nil {
