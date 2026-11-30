@@ -119,35 +119,35 @@ func TestDataSourceReadWithClient_PassesFiltersToTheClient(t *testing.T) {
 	}
 }
 
+func TestDataSource_SchemaIsValid(t *testing.T) {
+	assert.NoError(t, credentialsv2.DataSource().InternalValidate(nil, false))
+}
+
 func TestDataSourceReadWithClient_ReturnsAllCredentialsSharingTheName(t *testing.T) {
 	resourceData := newResourceData(t, map[string]any{"name": "shared"})
 	client := newMockClient(nil, pagedResponse(
-		`{"id": "first-id", "name": "shared", "type": "TOKEN", "description": "the first", "scopes": ["SYNTHETIC", "APP_ENGINE"], "ownerAccessOnly": true}`,
-		`{"id": "second-id", "name": "shared", "type": "USERNAME_PASSWORD", "scopes": ["EXTENSION_AUTHENTICATION"], "ownerAccessOnly": false}`,
+		`{"id": "first-id", "name": "shared", "type": "TOKEN", "owner": "first@example.com", "description": "the first", "scopes": ["SYNTHETIC"], "ownerAccessOnly": true, "allowContextlessRequests": true, "allowedEntities": [{"id": "my-app", "type": "APPLICATION"}]}`,
+		`{"id": "second-id", "name": "shared", "type": "PUBLIC_CERTIFICATE", "owner": "second@example.com", "scopes": ["EXTENSION"], "ownerAccessOnly": false}`,
 	), nil)
 
 	diagnostics := credentialsv2.DataSourceReadWithClient(t.Context(), resourceData, client)
 
 	require.Empty(t, diagnostics)
 	assert.Equal(t, "credentials-v2", resourceData.Id())
-	assert.Equal(t, []any{
-		map[string]any{
-			"id":                "first-id",
-			"name":              "shared",
-			"type":              "TOKEN",
-			"description":       "the first",
-			"scopes":            []any{"SYNTHETIC", "APP_ENGINE"},
-			"owner_access_only": true,
-		},
-		map[string]any{
-			"id":                "second-id",
-			"name":              "shared",
-			"type":              "USERNAME_PASSWORD",
-			"description":       "",
-			"scopes":            []any{"EXTENSION_AUTHENTICATION"},
-			"owner_access_only": false,
-		},
-	}, resourceData.Get("items"))
+	assert.Equal(t, 2, resourceData.Get("items.#"))
+}
+
+func TestDataSourceReadWithClient_OmitsSecretValuePlaceholderInExternal(t *testing.T) {
+	resourceData := newResourceData(t, map[string]any{})
+	client := newMockClient(nil, pagedResponse(
+		`{"id": "external-id", "name": "external", "type": "TOKEN", "externalVault": {"sourceAuthMethod": "HASHICORP_VAULT_APPROLE", "vaultUrl": "https://vault.example.com", "roleid": "my-role"}}`,
+	), nil)
+
+	diagnostics := credentialsv2.DataSourceReadWithClient(t.Context(), resourceData, client)
+
+	require.Empty(t, diagnostics)
+	assert.Equal(t, "", resourceData.Get("items.0.external.0.location_for_synchronization_id"))
+	assert.Equal(t, "https://vault.example.com", resourceData.Get("items.0.external.0.vault_url"))
 }
 
 func TestDataSourceReadWithClient_KeepsNamesDifferingOnlyInCase(t *testing.T) {

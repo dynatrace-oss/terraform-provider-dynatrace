@@ -21,8 +21,10 @@ import (
 	"context"
 	"encoding/json"
 
+	vault "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/platform/credential-vault/v1/settings"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/provider/config"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/provider/logging"
+	"github.com/dynatrace-oss/terraform-provider-dynatrace/terraform/hcl"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 
@@ -59,53 +61,36 @@ func DataSource() *schema.Resource {
 				Type:        schema.TypeList,
 				Computed:    true,
 				Description: "The credentials matching the filters. As credentials aren't unique by name, scope, user or type, multiple credentials can be returned",
-				Elem: &schema.Resource{
-					Schema: map[string]*schema.Schema{
-						"id": {
-							Type:        schema.TypeString,
-							Computed:    true,
-							Description: "The ID of the credential",
-						},
-						"name": {
-							Type:        schema.TypeString,
-							Computed:    true,
-							Description: "The name of the credential",
-						},
-						"type": {
-							Type:        schema.TypeString,
-							Computed:    true,
-							Description: "The type of the credential",
-						},
-						"description": {
-							Type:        schema.TypeString,
-							Computed:    true,
-							Description: "The description of the credential",
-						},
-						"scopes": {
-							Type:        schema.TypeList,
-							Computed:    true,
-							Elem:        &schema.Schema{Type: schema.TypeString},
-							Description: "The scopes of the credential",
-						},
-						"owner_access_only": {
-							Type:        schema.TypeBool,
-							Computed:    true,
-							Description: "The credential is available to the owner only (`true`) or to every user (`false`)",
-						},
-					},
-				},
+				Elem:        &schema.Resource{Schema: itemSchema()},
 			},
 		},
 	}
 }
 
-type entry struct {
-	ID              string   `json:"id"`
-	Name            string   `json:"name"`
-	Type            string   `json:"type"`
-	Description     string   `json:"description"`
-	Scopes          []string `json:"scopes"`
-	OwnerAccessOnly bool     `json:"ownerAccessOnly"`
+func itemSchema() map[string]*schema.Schema {
+	itemSchema := hcl.SetComputedSchema(new(vault.Credentials).Schema())
+	itemSchema["id"] = &schema.Schema{
+		Type:        schema.TypeString,
+		Computed:    true,
+		Description: "The ID of the credential",
+	}
+	itemSchema["type"] = &schema.Schema{
+		Type:        schema.TypeString,
+		Computed:    true,
+		Description: "The type of the credential",
+	}
+	itemSchema["owner"] = &schema.Schema{
+		Type:        schema.TypeString,
+		Computed:    true,
+		Description: "The owner of the credential",
+	}
+	return itemSchema
+}
+
+type listedCredential struct {
+	vault.Credentials
+	ID    string `json:"id"`
+	Owner string `json:"owner"`
 }
 
 // CredentialsClient lists entries of the Credential Vault.
@@ -141,18 +126,19 @@ func DataSourceReadWithClient(ctx context.Context, d *schema.ResourceData, clien
 
 	items := make([]any, 0, len(result.All()))
 	for _, raw := range result.All() {
-		var credential entry
+		var credential listedCredential
 		if err = json.Unmarshal(raw, &credential); err != nil {
 			return diag.FromErr(err)
 		}
-		items = append(items, map[string]any{
-			"id":                credential.ID,
-			"name":              credential.Name,
-			"type":              credential.Type,
-			"description":       credential.Description,
-			"scopes":            credential.Scopes,
-			"owner_access_only": credential.OwnerAccessOnly,
-		})
+		item := hcl.Properties{}
+		if err = credential.MarshalHCL(item); err != nil {
+			return diag.FromErr(err)
+		}
+		hcl.RemoveSecretValues(item)
+		item["id"] = credential.ID
+		item["type"] = credential.Type
+		item["owner"] = credential.Owner
+		items = append(items, item)
 	}
 
 	if err = d.Set("items", items); err != nil {
