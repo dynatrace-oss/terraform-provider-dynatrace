@@ -150,12 +150,21 @@ func TestAcc(t *testing.T, opts ...TestAccOptions) {
 // TestAccClassicHybrid executes all test files in the `testdata` with classic credentials and platform credentials.
 // Disables the envs set in the GitHub pipeline to ensure that the tests are executed with both credentials.
 func TestAccClassicHybrid(t *testing.T, opts ...TestAccOptions) {
+	TestAccClassic(t, opts...)
+	TestAccPlatform(t, opts...)
+}
+
+// TestAccClassic executes all test files in the `testdata` with classic credentials.
+func TestAccClassic(t *testing.T, opts ...TestAccOptions) {
 	t.Run("Classic", func(t *testing.T) {
 		t.Setenv("DT_CLIENT_SECRET", "")
 		t.Setenv("DYNATRACE_WIF_AUDIENCE", "")
 		TestAcc(t, opts...)
 	})
+}
 
+// TestAccPlatform executes all test files in the `testdata` with platform credentials.
+func TestAccPlatform(t *testing.T, opts ...TestAccOptions) {
 	t.Run("Platform", func(t *testing.T) {
 		t.Setenv("DYNATRACE_API_TOKEN", "")
 		TestAcc(t, opts...)
