@@ -26,5 +26,5 @@ import (
 )
 
 func TestAccRequestNaming(t *testing.T) {
-	api.TestAccClassicHybrid(t)
+	api.TestAccPlatform(t)
 }
