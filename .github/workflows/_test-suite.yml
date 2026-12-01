@@ -27,6 +27,10 @@ on:
         description: 'Apply the Terraform integration test setup in ./testsetup before the integration tests'
         type: boolean
         default: true
+      run-classic-tests:
+        description: 'Run the integration tests tagged "classic"'
+        type: boolean
+        default: true
     secrets:
       DYNATRACE_ENV_URL:
         description: 'Environment URL of the Dynatrace tenant the tests run against'
@@ -142,7 +146,7 @@ jobs:
 
       - name: 🧑‍🔧 Check for `go fix` changes
         run: |
-          go fix -tags "unit integration" ./...
+          go fix -tags "unit integration classic" ./...
           git diff --exit-code
         if: always()
 
@@ -255,7 +259,7 @@ jobs:
           TF_VAR_CREDENTIAL_VAULT_PWD: ${{secrets.CREDENTIAL_VAULT_PWD}}
         run: |
           mkdir -p test-results/${{ matrix.config.slug }}
-          gotestsum --junitfile test-results/${{ matrix.config.slug }}/test-results.xml --format testdox --format-icons hivis -- -tags="integration monitored connector" -v -p 1 ${{ matrix.config.path }}
+          gotestsum --junitfile test-results/${{ matrix.config.slug }}/test-results.xml --format testdox --format-icons hivis -- -tags="integration monitored connector${{ inputs.run-classic-tests && ' classic' || '' }}" -v -p 1 ${{ matrix.config.path }}
 
       - name: ⬆️ Archive e2e test results - ${{ matrix.config.name }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
@@ -316,7 +320,7 @@ jobs:
           DYNATRACE_API_TOKEN: ${{ secrets.DYNATRACE_API_TOKEN }} # used for classic-only/platform-only tests for classic resources that support OAuth
         run: |
           mkdir -p test-results/${{ matrix.config.slug }}
-          gotestsum --junitfile test-results/${{ matrix.config.slug }}/test-results.xml --format testdox --format-icons hivis -- -tags="integration monitored connector" -v -p 1 ${{ matrix.config.path }}
+          gotestsum --junitfile test-results/${{ matrix.config.slug }}/test-results.xml --format testdox --format-icons hivis -- -tags="integration monitored connector${{ inputs.run-classic-tests && ' classic' || '' }}" -v -p 1 ${{ matrix.config.path }}
 
       - name: ⬆️ Archive WIF e2e test results - ${{ matrix.config.name }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
@@ -369,7 +373,7 @@ jobs:
           TF_VAR_DT_GCP_TEST_IMPERSONABLE_SERVICE_ACCOUNT: ${{ secrets.DT_GCP_TEST_IMPERSONABLE_SERVICE_ACCOUNT }}
         run: |
           mkdir -p test-results/sequential
-          gotestsum --junitfile test-results/sequential/test-results.xml --format testdox --format-icons hivis -- -tags="sequential_integration monitored connector" -v -p 1 ./...
+          gotestsum --junitfile test-results/sequential/test-results.xml --format testdox --format-icons hivis -- -tags="sequential_integration monitored connector${{ inputs.run-classic-tests && ' classic' || '' }}" -v -p 1 ./...
 
       - name: ⬆️ Archive e2e test results - Sequential
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
