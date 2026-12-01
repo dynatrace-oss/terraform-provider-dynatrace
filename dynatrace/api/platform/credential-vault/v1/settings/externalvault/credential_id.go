@@ -19,8 +19,6 @@ package externalvault
 
 import (
 	"strings"
-
-	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 )
 
 const platformIDPrefix = "CREDENTIAL_VAULT_ENTRY-"
@@ -31,19 +29,9 @@ func ToClassicID(id string) string {
 	return replaceIDPrefix(id, platformIDPrefix, classicIDPrefix)
 }
 
-// ToPlatformID converts a classic credential ID (`CREDENTIALS_VAULT-…`) into its platform form (`CREDENTIAL_VAULT_ENTRY-…`).
-func ToPlatformID(id string) string {
-	return replaceIDPrefix(id, classicIDPrefix, platformIDPrefix)
-}
-
 func replaceIDPrefix(id string, from string, to string) string {
 	if suffix, found := strings.CutPrefix(id, from); found {
 		return to + suffix
 	}
 	return id
-}
-
-// suppressEquivalentCredentialIDs treats the platform and classic form of the same credential ID as equal.
-func suppressEquivalentCredentialIDs(_, oldValue, newValue string, _ *schema.ResourceData) bool {
-	return ToPlatformID(oldValue) == ToPlatformID(newValue)
 }

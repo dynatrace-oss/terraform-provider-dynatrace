@@ -60,16 +60,14 @@ type Config struct {
 func (me *Config) Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
 		"client_secret": {
-			Type:             schema.TypeString,
-			Description:      "Required for Azure Client Secret. No further documentation available",
-			Optional:         true,
-			DiffSuppressFunc: suppressEquivalentCredentialIDs,
+			Type:        schema.TypeString,
+			Description: "Required for Azure Client Secret. No further documentation available",
+			Optional:    true,
 		},
 		"clientid": {
-			Type:             schema.TypeString,
-			Description:      "Required for Azure Client Secret. No further documentation available",
-			Optional:         true,
-			DiffSuppressFunc: suppressEquivalentCredentialIDs,
+			Type:        schema.TypeString,
+			Description: "Required for Azure Client Secret. No further documentation available",
+			Optional:    true,
 		},
 		"tenantid": {
 			Type:        schema.TypeString,
@@ -77,10 +75,9 @@ func (me *Config) Schema() map[string]*schema.Schema {
 			Optional:    true,
 		},
 		"certificate": {
-			Type:             schema.TypeString,
-			Description:      "Required for Hashicorp Certificate, CyberArk username and password authentication, and CyberArk host-based authentication. The ID of Credentials within the Credentials Vault holding the certificate.",
-			Optional:         true,
-			DiffSuppressFunc: suppressEquivalentCredentialIDs,
+			Type:        schema.TypeString,
+			Description: "Required for Hashicorp Certificate, CyberArk username and password authentication, and CyberArk host-based authentication. The ID of Credentials within the Credentials Vault holding the certificate.",
+			Optional:    true,
 		},
 		"vault_namespace": {
 			Type:        schema.TypeString,
@@ -88,10 +85,9 @@ func (me *Config) Schema() map[string]*schema.Schema {
 			Optional:    true,
 		},
 		"secretid": {
-			Type:             schema.TypeString,
-			Description:      "Required for Hashicorp App Role. The ID of Credentials within the Certificate Vault holding the secret id",
-			Optional:         true,
-			DiffSuppressFunc: suppressEquivalentCredentialIDs,
+			Type:        schema.TypeString,
+			Description: "Required for Hashicorp App Role. The ID of Credentials within the Certificate Vault holding the secret id",
+			Optional:    true,
 		},
 		"roleid": {
 			Type:        schema.TypeString,
@@ -130,10 +126,9 @@ func (me *Config) Schema() map[string]*schema.Schema {
 			Computed:    true,
 		},
 		"username_password_for_cpm": {
-			Type:             schema.TypeString,
-			Description:      "Dynatrace credential ID of the username-password pair used for authentication to the CyberArk Central Credential Provider",
-			Optional:         true,
-			DiffSuppressFunc: suppressEquivalentCredentialIDs,
+			Type:        schema.TypeString,
+			Description: "Dynatrace credential ID of the username-password pair used for authentication to the CyberArk Central Credential Provider",
+			Optional:    true,
 		},
 		"application_id": {
 			Type:        schema.TypeString,

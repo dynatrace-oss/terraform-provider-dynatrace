@@ -31,38 +31,6 @@ func TestToClassicID_KeepsClassicID(t *testing.T) {
 	assert.Equal(t, "CREDENTIALS_VAULT-56405E761B90CAEA", ToClassicID("CREDENTIALS_VAULT-56405E761B90CAEA"))
 }
 
-func TestToPlatformID_ConvertsClassicID(t *testing.T) {
-	assert.Equal(t, "CREDENTIAL_VAULT_ENTRY-56405E761B90CAEA", ToPlatformID("CREDENTIALS_VAULT-56405E761B90CAEA"))
-}
-
-func TestToPlatformID_KeepsPlatformID(t *testing.T) {
-	assert.Equal(t, "CREDENTIAL_VAULT_ENTRY-56405E761B90CAEA", ToPlatformID("CREDENTIAL_VAULT_ENTRY-56405E761B90CAEA"))
-}
-
 func TestToClassicID_OnlyReplacesPrefix(t *testing.T) {
 	assert.Equal(t, "my-CREDENTIAL_VAULT_ENTRY-id", ToClassicID("my-CREDENTIAL_VAULT_ENTRY-id"))
-}
-
-func TestSuppressEquivalentCredentialIDs_SuppressesClassicAgainstPlatformID(t *testing.T) {
-	assert.True(t, suppressEquivalentCredentialIDs("", "CREDENTIALS_VAULT-56405E761B90CAEA", "CREDENTIAL_VAULT_ENTRY-56405E761B90CAEA", nil))
-}
-
-func TestSuppressEquivalentCredentialIDs_SuppressesPlatformAgainstClassicID(t *testing.T) {
-	assert.True(t, suppressEquivalentCredentialIDs("", "CREDENTIAL_VAULT_ENTRY-56405E761B90CAEA", "CREDENTIALS_VAULT-56405E761B90CAEA", nil))
-}
-
-func TestSuppressEquivalentCredentialIDs_KeepsDiffForDifferentIDs(t *testing.T) {
-	assert.False(t, suppressEquivalentCredentialIDs("", "CREDENTIALS_VAULT-56405E761B90CAEA", "CREDENTIAL_VAULT_ENTRY-0000000000000000", nil))
-}
-
-func TestConfigSchema_SuppressesEquivalentCredentialIDsOnCredentialReferences(t *testing.T) {
-	configurationSchema := new(Config).Schema()
-	for _, key := range []string{"client_secret", "certificate", "secretid", "username_password_for_cpm"} {
-		t.Run(key, func(t *testing.T) {
-			suppress := configurationSchema[key].DiffSuppressFunc
-			if assert.NotNil(t, suppress) {
-				assert.True(t, suppress(key, "CREDENTIALS_VAULT-56405E761B90CAEA", "CREDENTIAL_VAULT_ENTRY-56405E761B90CAEA", nil))
-			}
-		})
-	}
 }
