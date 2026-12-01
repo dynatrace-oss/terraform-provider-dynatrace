@@ -150,6 +150,16 @@ func TestDataSourceReadWithClient_OmitsSecretValuePlaceholderInExternal(t *testi
 	assert.Equal(t, "https://vault.example.com", resourceData.Get("items.0.external.0.vault_url"))
 }
 
+func TestDataSourceReadWithClient_ReturnsOwner(t *testing.T) {
+	resourceData := newResourceData(t, map[string]any{})
+	client := newMockClient(nil, pagedResponse(`{"id": "owned-id", "name": "owned", "type": "TOKEN", "owner": "owner@example.com"}`), nil)
+
+	diagnostics := credentialsv2.DataSourceReadWithClient(t.Context(), resourceData, client)
+
+	require.Empty(t, diagnostics)
+	assert.Equal(t, "owner@example.com", resourceData.Get("items.0.owner"))
+}
+
 func TestDataSourceReadWithClient_KeepsNamesDifferingOnlyInCase(t *testing.T) {
 	resourceData := newResourceData(t, map[string]any{"name": "Shared"})
 	client := newMockClient(nil, pagedResponse(

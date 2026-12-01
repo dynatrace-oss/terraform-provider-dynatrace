@@ -26,15 +26,11 @@ import (
 )
 
 func TestAccCredentials(t *testing.T) {
-	t.Skip("Test is skipped until the dynatrace_credentials_v2 resource is enabled")
-
 	t.Setenv("TF_VAR_credentials_username", "terraform-acceptance-test-user")
 	t.Setenv("TF_VAR_credentials_password", "terraform-acceptance-test-password")
 	api.TestAcc(t)
 }
 
 func TestAccTestCasesCredentials(t *testing.T) {
-	t.Skip("Test is skipped until the dynatrace_credentials_v2 resource is enabled")
-
 	api.TestAccTestCases(t)
 }
