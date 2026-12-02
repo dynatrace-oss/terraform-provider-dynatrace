@@ -1,0 +1,31 @@
+---
+layout: ""
+page_title: "dynatrace_synthetic_v2_public_location_status Resource - terraform-provider-dynatrace"
+subcategory: "Synthetic"
+description: |-
+  The resource `dynatrace_synthetic_v2_public_location_status` enables or disables public synthetic locations for the whole tenant
+---
+
+# dynatrace_synthetic_v2_public_location_status (Resource)
+
+-> **Dynatrace SaaS only**
+
+-> This resource requires the OAuth scopes `synthetic:locations:read` and `synthetic:locations:write`
+
+~> This is a tenant-wide singleton and has no equivalent in the classic Synthetic API. Disabling public locations fails if monitors are still assigned to them. Destroying the resource does not remove anything, it sets the status back to its default (`enabled = true`).
+
+## Dynatrace Documentation
+
+- Synthetic API https://docs.dynatrace.com/docs/dynatrace-api/platform-api/platform-synthetic-v1
+
+## Export Example Usage
+
+- `terraform-provider-dynatrace -export dynatrace_synthetic_v2_public_location_status` downloads the current status of public synthetic locations
+
+The full documentation of the export feature is available [here](https://dt-url.net/h203qmc).
+
+## Resource Example Usage
+
+{{ tffile "dynatrace/api/synthetic/publiclocationstatus/testdata/terraform/example.tf" }}
+
+{{ .SchemaMarkdown | trimspace }}
