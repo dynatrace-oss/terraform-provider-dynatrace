@@ -45,7 +45,7 @@ type PrivateSyntheticLocation struct {
 	Name                             string            `json:"name"`
 	NodeNames                        map[string]string `json:"nodeNames,omitempty"`
 	NodeSize                         *NodeSize         `json:"nodeSize,omitempty"`
-	Nodes                            []string          `json:"nodes"`
+	Nodes                            []string          `json:"nodes,omitempty"`
 	RegionCode                       *string           `json:"regionCode,omitempty"`
 	RegionName                       *string           `json:"regionName,omitempty"`
 	Status                           *Status           `json:"status,omitempty"`
@@ -222,7 +222,7 @@ func (me *PrivateSyntheticLocation) MarshalHCL(properties hcl.Properties) error 
 // UnmarshalHCL skips the computed properties, which are read-only and must not be sent to the API.
 func (me *PrivateSyntheticLocation) UnmarshalHCL(decoder hcl.Decoder) error {
 	me.Type = LocationTypes.Private
-	if err := decoder.DecodeAll(map[string]any{
+	return decoder.DecodeAll(map[string]any{
 		"auto_update_chromium":                  &me.AutoUpdateChromium,
 		"availability_location_outage":          &me.AvailabilityLocationOutage,
 		"availability_node_outage":              &me.AvailabilityNodeOutage,
@@ -244,12 +244,5 @@ func (me *PrivateSyntheticLocation) UnmarshalHCL(decoder hcl.Decoder) error {
 		"region_code":                           &me.RegionCode,
 		"status":                                &me.Status,
 		"use_new_kubernetes_version":            &me.UseNewKubernetesVersion,
-	}); err != nil {
-		return err
-	}
-	// nodes is required by the API, so send an empty list instead of omitting it.
-	if me.Nodes == nil {
-		me.Nodes = []string{}
-	}
-	return nil
+	})
 }
