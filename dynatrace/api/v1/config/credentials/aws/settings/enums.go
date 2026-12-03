@@ -42,11 +42,13 @@ type Type string
 
 // Types offers the known enum values
 var Types = struct {
-	Keys Type
-	Role Type
+	Keys    Type
+	Role    Type
+	Process Type
 }{
 	"KEYS",
 	"ROLE",
+	"PROCESS",
 }
 
 // ConnectionStatus The status of the connection to the AWS environment.

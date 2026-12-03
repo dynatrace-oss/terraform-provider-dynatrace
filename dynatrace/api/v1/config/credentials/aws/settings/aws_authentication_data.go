@@ -21,6 +21,7 @@ import (
 	"encoding/json"
 	"maps"
 
+	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/export/sensitive"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/terraform/hcl"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
@@ -28,10 +29,11 @@ import (
 
 // AWSAuthenticationData A credentials for the AWS authentication.
 type AWSAuthenticationData struct {
-	KeyBasedAuthentication  *KeyBasedAuthentication    `json:"keyBasedAuthentication,omitempty"`  // The credentials for the key-based authentication.
-	RoleBasedAuthentication *RoleBasedAuthentication   `json:"roleBasedAuthentication,omitempty"` // The credentials for the role-based authentication.
-	Type                    Type                       `json:"type"`                              // The type of the authentication: role-based or key-based.
-	Unknowns                map[string]json.RawMessage `json:"-"`
+	KeyBasedAuthentication     *KeyBasedAuthentication     `json:"keyBasedAuthentication,omitempty"`     // The credentials for the key-based authentication.
+	RoleBasedAuthentication    *RoleBasedAuthentication    `json:"roleBasedAuthentication,omitempty"`    // The credentials for the role-based authentication.
+	ProcessBasedAuthentication *ProcessBasedAuthentication `json:"processBasedAuthentication,omitempty"` // The credentials for the process-based authentication.
+	Type                       Type                        `json:"type"`                                 // The type of the authentication: role-based or key-based.
+	Unknowns                   map[string]json.RawMessage  `json:"-"`
 }
 
 func (aad *AWSAuthenticationData) Schema() map[string]*schema.Schema {
@@ -60,6 +62,11 @@ func (aad *AWSAuthenticationData) Schema() map[string]*schema.Schema {
 		"iam_role": {
 			Type:        schema.TypeString,
 			Description: "the IAM role to be used by Dynatrace to get monitoring data",
+			Optional:    true,
+		},
+		"credential_process_path": {
+			Type:        schema.TypeString,
+			Description: "The command line of the process which returns the AWS credentials, like the `credential_process` setting of the AWS CLI",
 			Optional:    true,
 		},
 		"unknowns": {
@@ -101,19 +108,29 @@ func (aad *AWSAuthenticationData) UnmarshalHCL(decoder hcl.Decoder) error {
 		aad.Type = Types.Keys
 		aad.KeyBasedAuthentication.SecretKey = new(value.(string))
 	}
-	if value, ok := decoder.GetOk("account_id"); ok {
-		if aad.RoleBasedAuthentication == nil {
-			aad.RoleBasedAuthentication = new(RoleBasedAuthentication)
-		}
-		aad.Type = Types.Role
-		aad.RoleBasedAuthentication.AccountID = value.(string)
-	}
+
 	if value, ok := decoder.GetOk("iam_role"); ok {
 		if aad.RoleBasedAuthentication == nil {
 			aad.RoleBasedAuthentication = new(RoleBasedAuthentication)
 		}
 		aad.Type = Types.Role
 		aad.RoleBasedAuthentication.IamRole = value.(string)
+		// account_id is required for RoleBasedAuthentication and optional for ProcessBasedAuthentication
+		// That's why we have it inside this if, so that it's assigned to the correct auth struct
+		if accId, ok := decoder.GetOk("account_id"); ok {
+			aad.RoleBasedAuthentication.AccountID = accId.(string)
+		}
+	}
+	if value, ok := decoder.GetOk("credential_process_path"); ok {
+		if aad.ProcessBasedAuthentication == nil {
+			aad.ProcessBasedAuthentication = new(ProcessBasedAuthentication)
+		}
+		aad.Type = Types.Process
+		aad.ProcessBasedAuthentication.CredentialProcessPath = value.(string)
+
+		if accId, ok := decoder.GetOk("account_id"); ok {
+			aad.ProcessBasedAuthentication.AccountID = new(accId.(string))
+		}
 	}
 	return nil
 }
@@ -142,6 +159,14 @@ func (aad *AWSAuthenticationData) MarshalHCL(properties hcl.Properties) error {
 		}
 
 	}
+	if aad.ProcessBasedAuthentication != nil {
+		if err := properties.EncodeAll(map[string]any{
+			"account_id":              aad.ProcessBasedAuthentication.AccountID,
+			"credential_process_path": sensitive.SecretValue, // not returned by the API
+		}); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
@@ -161,6 +186,11 @@ func (aad *AWSAuthenticationData) UnmarshalJSON(data []byte) error {
 			return err
 		}
 	}
+	if v, found := m["processBasedAuthentication"]; found {
+		if err := json.Unmarshal(v, &aad.ProcessBasedAuthentication); err != nil {
+			return err
+		}
+	}
 	if v, found := m["type"]; found {
 		if err := json.Unmarshal(v, &aad.Type); err != nil {
 			return err
@@ -170,10 +200,13 @@ func (aad *AWSAuthenticationData) UnmarshalJSON(data []byte) error {
 			aad.Type = Types.Role
 		} else if aad.KeyBasedAuthentication != nil {
 			aad.Type = Types.Keys
+		} else if aad.ProcessBasedAuthentication != nil {
+			aad.Type = Types.Process
 		}
 	}
 	delete(m, "keyBasedAuthentication")
 	delete(m, "roleBasedAuthentication")
+	delete(m, "processBasedAuthentication")
 	delete(m, "type")
 	if len(m) > 0 {
 		aad.Unknowns = m
@@ -200,6 +233,13 @@ func (aad *AWSAuthenticationData) MarshalJSON() ([]byte, error) {
 			return nil, err
 		}
 		m["roleBasedAuthentication"] = rawMessage
+	}
+	if aad.ProcessBasedAuthentication != nil {
+		rawMessage, err := json.Marshal(aad.ProcessBasedAuthentication)
+		if err != nil {
+			return nil, err
+		}
+		m["processBasedAuthentication"] = rawMessage
 	}
 	rawMessage, err := json.Marshal(aad.Type)
 	if err != nil {
