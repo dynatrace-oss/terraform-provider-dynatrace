@@ -29,9 +29,7 @@ import (
 )
 
 func TestAccUsers(t *testing.T) {
-	if !api.AccEnvsGiven(t) {
-		return
-	}
+	api.AccEnvsGiven(t)
 
 	emailAddress := acctest.RandStringFromCharSet(10, acctest.CharSetAlpha) + "@dynatrace.com"
 	t.Setenv("TF_VAR_USER_EMAIL", emailAddress)

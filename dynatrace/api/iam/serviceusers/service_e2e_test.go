@@ -30,9 +30,7 @@ import (
 )
 
 func TestAccServiceUsers(t *testing.T) {
-	if !api.AccEnvsGiven(t) {
-		return
-	}
+	api.AccEnvsGiven(t)
 
 	groupName := acctest.RandStringFromCharSet(10, acctest.CharSetAlpha)
 	t.Setenv("TF_VAR_GROUP_NAME", groupName)
