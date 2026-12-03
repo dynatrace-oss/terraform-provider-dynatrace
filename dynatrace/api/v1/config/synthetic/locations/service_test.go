@@ -21,30 +21,23 @@ package locations_test
 
 import (
 	"context"
-	"encoding/json"
-	"log"
 	"testing"
 
-	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/v1/config/synthetic/locations"
 	locsettings "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/v1/config/synthetic/locations/settings"
 	testing2 "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/testing"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/provider/config"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestSyntheticLocations(t *testing.T) {
 	pc := config.ProviderConfigureGeneric(t.Context(), testing2.EnvironmentGetter(t))
 	service, err := locations.Service(pc)
-	if err != nil {
-		t.Error(err)
-		return
-	}
+	require.NoError(t, err)
 
-	var stubs api.Stubs
-	if stubs, err = service.List(context.Background()); err != nil {
-		t.Error(err)
-		return
-	}
+	stubs, err := service.List(context.Background())
+	require.NoError(t, err)
 
 	foundPublic := false
 	foundPrivate := false
@@ -57,27 +50,11 @@ func TestSyntheticLocations(t *testing.T) {
 				foundPrivate = true
 			}
 		}
-		if stub.Value == nil {
-			t.Error("Stubs were expected to contain values, but didn't")
-			return
-		}
-		if stub.Value.(*locsettings.SyntheticLocation).ID != stub.ID {
-			data, _ := json.Marshal(stub)
-			log.Println("stub: " + string(data))
-			data, _ = json.Marshal(stub.Value)
-			log.Println("value: " + string(data))
-			t.Error("ID of Stubs don't match ID of values")
-			return
-		}
+
+		require.NotNil(t, stub.Value, "Stub value should not be nil")
+		require.Equal(t, stub.ID, stub.Value.(*locsettings.SyntheticLocation).ID, "Stub ID and value ID should match.\nstub: %+v\nvalue: %+v", stub, stub.Value)
 	}
 
-	if !foundPublic {
-		t.Error("Expected to find public synthetic locations - found none")
-		return
-	}
-
-	if !foundPrivate {
-		t.Error("Expected to find private synthetic locations - found none")
-		return
-	}
+	assert.True(t, foundPublic, "Expected to find public synthetic locations - found none")
+	assert.True(t, foundPrivate, "Expected to find private synthetic locations - found none")
 }
