@@ -1,10 +1,6 @@
-data "dynatrace_entities" "hosts" {
-  type = "HOST"
-}
-
 resource "dynatrace_hub_extension_v2_config" "com_dynatrace_extension_wmi_iis" {
   name = "com.dynatrace.extension.wmi.iis"
-  scope = data.dynatrace_entities.hosts.entities[0].entity_id // or "environment"
+  scope = "environment"
   value = jsonencode(
     {
       "enabled": true,
