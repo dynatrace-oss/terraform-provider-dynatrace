@@ -29,9 +29,7 @@ import (
 )
 
 func TestAccBoundaries(t *testing.T) {
-	if !api.AccEnvsGiven(t) {
-		return
-	}
+	api.AccEnvsGiven(t)
 
 	boundaryName := acctest.RandStringFromCharSet(10, acctest.CharSetAlpha)
 	t.Setenv("TF_VAR_BOUNDARY_NAME", boundaryName)

@@ -33,9 +33,7 @@ func TestAccSyntheticLocations(t *testing.T) {
 }
 
 func TestAccSyntheticLocation_UseNewKubernetesVersion(t *testing.T) {
-	if !api.AccEnvsGiven(t) {
-		return
-	}
+	api.AccEnvsGiven(t)
 
 	const testcaseFolder = "testcases/use-new-kubernetes-version"
 	const resourceNameIdentifier = "dynatrace_synthetic_location.location"
