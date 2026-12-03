@@ -1,0 +1,34 @@
+---
+layout: ""
+page_title: "dynatrace_synthetic_v2_network_monitor Resource - terraform-provider-dynatrace"
+subcategory: "Synthetic"
+description: |-
+  The resource `dynatrace_synthetic_v2_network_monitor` covers configuration of ICMP, TCP, DNS and traceroute network availability monitors
+---
+
+# dynatrace_synthetic_v2_network_monitor (Resource)
+
+-> **Dynatrace SaaS only**
+
+-> This resource requires the OAuth scopes `synthetic:monitors:read` and `synthetic:monitors:write`
+
+~> The Synthetic API is eventually consistent. For a short time after `terraform apply` (typically less than a minute), the API may still return the previous values. A `terraform plan` executed within that timeframe can therefore show a diff, which disappears once the changes have propagated.
+
+-> This resource replaces `dynatrace_network_monitor`, `dynatrace_network_monitor_outage` and `dynatrace_synthetic_primary_grail_tags` for network availability monitors. Outage handling, performance thresholds, tags, primary Grail tags, `external_id` and `security_context` are part of this resource. Tags set by rules are not managed, only tags with the source `USER`.
+
+## Dynatrace Documentation
+
+- Network availability monitors - https://docs.dynatrace.com/docs/observe/digital-experience/synthetic-monitoring/general-information/network-availability-monitors
+- Synthetic API https://docs.dynatrace.com/docs/dynatrace-api/platform-api/platform-synthetic-v1
+
+## Export Example Usage
+
+- `terraform-provider-dynatrace -export dynatrace_synthetic_v2_network_monitor` downloads all existing network availability monitors
+
+The full documentation of the export feature is available [here](https://dt-url.net/h203qmc).
+
+## Resource Example Usage
+
+{{ tffile "dynatrace/api/synthetic/networkmonitor/testdata/terraform/example.tf" }}
+
+{{ .SchemaMarkdown | trimspace }}

@@ -35,6 +35,10 @@ type Settings struct {
 	PerformanceThresholds *PerformanceThresholds `json:"performanceThresholds,omitempty"`                  // Performance thresholds configuration
 }
 
+func (me *Settings) Deprecated() string {
+	return "This resource has been deprecated, please use `dynatrace_synthetic_v2_network_monitor` instead."
+}
+
 func (me *Settings) Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
 		"enabled": {
