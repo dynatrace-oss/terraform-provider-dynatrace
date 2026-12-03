@@ -1,0 +1,23 @@
+---
+layout: ""
+page_title: "dynatrace_synthetic_v2_configuration Resource - terraform-provider-dynatrace"
+subcategory: "Synthetic"
+description: |-
+  The resource `dynatrace_synthetic_v2_configuration` covers the tenant-wide synthetic configuration (browser monitor timeout, browser monitor step timeout, and whether maintenance windows are excluded from the availability calculation), using the platform Synthetic API
+---
+
+# dynatrace_synthetic_v2_configuration (Resource)
+
+-> **Dynatrace SaaS only**
+
+-> This resource requires the OAuth scopes `synthetic:environment-configuration:read` and `synthetic:environment-configuration:write`
+
+-> This resource manages the single, tenant-wide synthetic configuration. All fields are optional: fields that are not set keep the current value of the environment. Destroying the resource only removes it from the Terraform state, the values in the environment are left unchanged. Any ID can be used to import it.
+
+-> This resource is excluded by default in the export utility, please explicitly specify the resource to retrieve existing configuration.
+
+## Resource Example Usage
+
+{{ tffile "dynatrace/api/platform/synthetic/configuration/testdata/terraform/example_a.tf" }}
+
+{{ .SchemaMarkdown | trimspace }}
