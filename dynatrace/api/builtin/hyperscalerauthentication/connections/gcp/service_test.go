@@ -41,9 +41,7 @@ func TestGcpConnection(t *testing.T) {
 // this test binds the asserted message and the message used by the retry together: if the API ever
 // changes the wording, this test fails and forces the constant to be updated in lockstep.
 func TestAccGcpConnectionAuthenticationFailure(t *testing.T) {
-	if !api.AccEnvsGiven(t) {
-		return
-	}
+	api.AccEnvsGiven(t)
 
 	if envutils.DTGCPTestUnimpersonableServiceAccount.Get() == "" {
 		t.Skipf("%s is not set; skipping GCP authentication failure test", envutils.DTGCPTestUnimpersonableServiceAccount.Key)
