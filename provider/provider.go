@@ -755,6 +755,7 @@ func Provider() *schema.Provider {
 			"dynatrace_openpipeline_v2_smartscape_events_routing":            resources.NewGeneric(export.ResourceTypes.OpenpipelineSmartscapeEventsRouting).Resource(),
 			"dynatrace_synthetic_v2_location":                                resources.NewGeneric(export.ResourceTypes.SyntheticV2Location).Resource(),
 			"dynatrace_synthetic_v2_configuration":                           resources.NewGeneric(export.ResourceTypes.SyntheticV2Configuration).Resource(),
+			"dynatrace_synthetic_v2_network_monitor":                         resources.NewGeneric(export.ResourceTypes.SyntheticV2NetworkMonitor).Resource(),
 			"dynatrace_rum_mobile_capture_properties":                        resources.NewGeneric(export.ResourceTypes.RumMobileCaptureProperties).Resource(),
 			"dynatrace_rum_web_capture_properties":                           resources.NewGeneric(export.ResourceTypes.RumWebCaptureProperties).Resource(),
 		},
