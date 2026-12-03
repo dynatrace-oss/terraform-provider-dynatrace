@@ -30,6 +30,7 @@ import (
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/iam/permissions"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/configuration"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/location"
+	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/networkmonitor"
 	settingsPermissions "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/v2/settings/objects/permissions"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/rest"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/provider/config"
@@ -2051,6 +2052,10 @@ var AllResources = map[ResourceType]ResourceDescriptor{
 	),
 	ResourceTypes.SyntheticV2Location:      NewResourceDescriptor(location.Service),
 	ResourceTypes.SyntheticV2Configuration: NewResourceDescriptor(configuration.Service),
+	ResourceTypes.SyntheticV2NetworkMonitor: NewResourceDescriptor(
+		networkmonitor.Service,
+		Dependencies.ID(ResourceTypes.SyntheticV2Location),
+	),
 	ResourceTypes.RumMobileCaptureProperties: NewResourceDescriptor(
 		rummobilecaptureproperties.Service,
 		Dependencies.ID(ResourceTypes.MobileApplication),
@@ -2070,6 +2075,8 @@ type ResourceExclusionGroup struct {
 	Reason     string
 	Exclusions []ResourceExclusion
 }
+
+const replacedByNetworkMonitor = "Replaced by dynatrace_synthetic_v2_network_monitor"
 
 var excludeListedResourceGroups = []ResourceExclusionGroup{
 	// ResourceTypes.SpanAttribute, // Replaced by dynatrace_attribute_allow_list and dynatrace_attribute_masking. Commenting out of the excludeList temporarily..
@@ -2107,6 +2114,9 @@ var excludeListedResourceGroups = []ResourceExclusionGroup{
 			{ResourceTypes.SyntheticLocation, "Replaced by dynatrace_synthetic_v2_location"},
 			{ResourceTypes.SyntheticAvailability, "Replaced by dynatrace_synthetic_v2_configuration"},
 			{ResourceTypes.Credentials, "Replaced by dynatrace_credentials_v2"},
+			{ResourceTypes.NetworkMonitor, replacedByNetworkMonitor},
+			{ResourceTypes.NetworkMonitorOutageHandling, replacedByNetworkMonitor},
+			{ResourceTypes.SyntheticPrimarygrailtags, replacedByNetworkMonitor},
 		},
 	},
 	{
