@@ -1,0 +1,33 @@
+---
+layout: ""
+page_title: "dynatrace_synthetic_v2_location Data Source - terraform-provider-dynatrace"
+subcategory: "Synthetic"
+description: |-
+  The data source `dynatrace_synthetic_v2_location` retrieves a single public or private synthetic location by ID or name
+---
+
+# dynatrace_synthetic_v2_location (Data Source)
+
+The `dynatrace_synthetic_v2_location` data source retrieves a single public or private synthetic location by its `id` or its exact `name`. Exactly one of the two must be specified.
+
+The lookup fails if no location matches. A lookup by name also fails if more than one location has that name; use `id` instead.
+
+-> This data source requires the OAuth scope **Read synthetic locations** (`synthetic:locations:read`)
+
+## Example Usage
+
+```terraform
+data "dynatrace_synthetic_v2_location" "by_name" {
+  name = "Amazon US East"
+}
+
+data "dynatrace_synthetic_v2_location" "by_id" {
+  id = "SYNTHETIC_LOCATION-53F47ECB33907667"
+}
+
+output "location_id" {
+  value = data.dynatrace_synthetic_v2_location.by_name.id
+}
+```
+
+{{ .SchemaMarkdown | trimspace }}
