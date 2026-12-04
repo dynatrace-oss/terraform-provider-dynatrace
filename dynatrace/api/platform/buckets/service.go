@@ -57,6 +57,9 @@ func (me *service) Get(ctx context.Context, id string, v *buckets.Bucket) (err e
 			if stateBucket, ok := cfg.(*buckets.Bucket); ok {
 				v.DisplayName = stateBucket.DisplayName
 				v.Name = stateBucket.Name
+				v.BucketClass = stateBucket.BucketClass
+				v.IncludedQueryLimitDays = stateBucket.IncludedQueryLimitDays
+				v.MetricInterval = stateBucket.MetricInterval
 				v.RetentionDays = stateBucket.RetentionDays
 				v.Status = stateBucket.Status
 				v.Table = stateBucket.Table
