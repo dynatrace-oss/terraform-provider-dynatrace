@@ -20,12 +20,11 @@ package buckets
 import (
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/terraform/hcl"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
-	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
 )
 
 type Bucket struct {
 	Name          string `json:"bucketName"`       // The name / id of the bucket definition
-	Table         Table  `json:"table"`            // The table the bucket definition applies to. Possible values are `logs`, `spans`,	`events` and `bizevents`
+	Table         Table  `json:"table"`            // The table the bucket definition applies to. Possible values are `logs`, `events`, `bizevents`, `spans`, `security.events`, `user.sessions`, `user.events`, `user.live_sessions`, `metrics`.
 	DisplayName   string `json:"displayName"`      // The name of the bucket definition when visualized within the UI
 	Status        Status `json:"status,omitempty"` // The current status of the bucket definition. Possible values are `creating`, `active`, `updating` and `deleting`
 	RetentionDays int    `json:"retentionDays"`    // The retention in days
@@ -41,11 +40,10 @@ func (me *Bucket) Schema() map[string]*schema.Schema {
 			ForceNew:    true,
 		},
 		"table": {
-			Type:         schema.TypeString,
-			Description:  "The table the bucket definition applies to. Possible values are `logs`, `spans`,	`events` and `bizevents`. Changing this attribute will result in deleting and re-creating the bucket definition",
-			ValidateFunc: validation.StringInSlice([]string{`logs`, `spans`, `events`, `bizevents`}, false),
-			Required:     true,
-			ForceNew:     true,
+			Type:        schema.TypeString,
+			Description: "The table the bucket definition applies to. Possible values are `logs`, `events`, `bizevents`, `spans`, `security.events`, `user.sessions`, `user.events`, `user.live_sessions`, `metrics`. Changing this attribute will result in deleting and re-creating the bucket definition",
+			Required:    true,
+			ForceNew:    true,
 		},
 		"display_name": {
 			Type:        schema.TypeString,
