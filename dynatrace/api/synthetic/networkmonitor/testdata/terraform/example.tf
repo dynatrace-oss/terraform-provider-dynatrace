@@ -61,8 +61,10 @@ resource "dynatrace_synthetic_v2_network_monitor" "dns" {
   }
   tags {
     tag {
-      key   = "Key1"
-      value = "Value1"
+      context = "CONTEXTLESS"
+      key     = "Key1"
+      source  = "USER"
+      value   = "Value1"
     }
   }
   primary_grail_tags {

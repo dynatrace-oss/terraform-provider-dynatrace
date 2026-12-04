@@ -14,7 +14,7 @@ resource "dynatrace_synthetic_v2_network_monitor" "tcp" {
       request_type = "TCP"
       target_list  = ["example.com", "example.org"]
       properties = {
-        "TCP_PORT"          = "443"
+        "TCP_PORT_RANGES"   = "443"
         "EXECUTION_TIMEOUT" = "PT2S"
       }
       constraints {
@@ -30,12 +30,16 @@ resource "dynatrace_synthetic_v2_network_monitor" "tcp" {
   }
   tags {
     tag {
-      key   = "Key1"
-      value = "Value1"
+      context = "CONTEXTLESS"
+      key     = "Key1"
+      source  = "USER"
+      value   = "Value1"
     }
     tag {
-      key   = "Key2"
-      value = "Value2"
+      context = "CONTEXTLESS"
+      key     = "Key2"
+      source  = "USER"
+      value   = "Value2"
     }
   }
   primary_grail_tags {
