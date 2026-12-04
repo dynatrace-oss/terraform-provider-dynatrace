@@ -40,7 +40,13 @@ import (
 var eventualConsistencyTime = 50 * time.Second
 
 func TestAccSyntheticV2Configuration(t *testing.T) {
-	api.TestAcc(t)
+	api.AccEnvsGiven(t)
+
+	pc := config.ProviderConfigureGeneric(t.Context(), &config.ConfigGetter{Provider: provider.Provider()})
+	service, err := configuration.Service(pc)
+	require.NoError(t, err)
+
+	api.TestAcc(t, api.TestAccOptions{Check: checkSyntheticV2Configuration(t, service, 120000, 60000, true)})
 }
 
 func TestAccSyntheticV2ConfigurationCreateUpdate(t *testing.T) {
