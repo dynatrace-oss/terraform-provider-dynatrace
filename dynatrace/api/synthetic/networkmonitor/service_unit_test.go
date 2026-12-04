@@ -20,11 +20,8 @@
 package networkmonitor_test
 
 import (
-	"encoding/json"
-	"io"
 	"net/http"
 	"net/http/httptest"
-	"sync/atomic"
 	"testing"
 
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/networkmonitor"
@@ -115,44 +112,6 @@ func TestList(t *testing.T) {
 	require.Len(t, stubs, 2)
 	assert.Equal(t, "NETWORK-AVAILABILITY-MONITOR-1", stubs[0].ID)
 	assert.Equal(t, "one", stubs[0].Name)
-}
-
-func TestCreateWaitsUntilMonitorIsAvailable(t *testing.T) {
-	var posts, gets atomic.Int32
-	var body []byte
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		switch r.Method {
-		case http.MethodPost:
-			posts.Add(1)
-			body, _ = io.ReadAll(r.Body)
-			w.Write([]byte(`{"id": "NETWORK-AVAILABILITY-MONITOR-1"}`))
-		case http.MethodGet:
-			// The first GET is not yet consistent.
-			if gets.Add(1) == 1 {
-				w.WriteHeader(http.StatusNotFound)
-				return
-			}
-			w.Write([]byte(`{"id": "NETWORK-AVAILABILITY-MONITOR-1"}`))
-		default:
-			t.Errorf("unexpected method %s", r.Method)
-		}
-	}))
-	defer server.Close()
-
-	service, err := networkmonitor.Service(clientSet(t, server.URL))
-	require.NoError(t, err)
-
-	stub, err := service.Create(t.Context(), &monitor.Settings{Name: "my monitor", Type: monitor.MonitorTypes.NetworkAvailability, Locations: []string{"SYNTHETIC_LOCATION-1"}})
-	require.NoError(t, err)
-
-	assert.Equal(t, "NETWORK-AVAILABILITY-MONITOR-1", stub.ID)
-	assert.Equal(t, "my monitor", stub.Name)
-	assert.EqualValues(t, 1, posts.Load())
-	assert.GreaterOrEqual(t, gets.Load(), int32(5), "must wait for several successful GETs")
-
-	var sent map[string]any
-	require.NoError(t, json.Unmarshal(body, &sent))
-	assert.Equal(t, "NETWORK_AVAILABILITY", sent["type"])
 }
 
 func TestUpdateAndDelete(t *testing.T) {

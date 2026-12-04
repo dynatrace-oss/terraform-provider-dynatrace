@@ -28,7 +28,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// The API is eventually consistent, so a fixed duration is waited before the plan after apply is checked.
+// The API is eventually consistent (tags show up late), so a fixed duration is waited before the plan after apply is checked.
 var eventualConsistencyTime = 70 * time.Second
 
 func TestAccSyntheticNetworkMonitors(t *testing.T) {
@@ -43,7 +43,9 @@ func waitForConsistency(t *testing.T) func(s *terraform.State) error {
 	return func(s *terraform.State) error {
 		res := api.GetFirstResource(s)
 		require.NotNil(t, res)
-		time.Sleep(eventualConsistencyTime)
+		if val, ok := res.Primary.Attributes["tags.#"]; ok && val != "" && val != "0" {
+			time.Sleep(eventualConsistencyTime)
+		}
 		return nil
 	}
 }

@@ -20,28 +20,17 @@ package networkmonitor
 import (
 	"context"
 	"encoding/json"
-	"time"
 
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/common"
 	monitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/networkmonitor/settings"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/rest"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/settings"
-	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/retry"
 
 	"github.com/dynatrace/dynatrace-configuration-as-code-core/clients/synthetic"
 )
 
 const SchemaID = "platform:synthetic:monitors:network"
-
-// desiredEventualConsistencySuccesses is the number of successful GETs after which a created monitor is considered available.
-// The API is not synced across all nodes immediately, so a single successful GET doesn't guarantee that it always returns the monitor.
-const desiredEventualConsistencySuccesses = 5
-
-var (
-	eventualConsistencyTimeout = 70 * time.Second
-	eventualConsistencyDelay   = 1 * time.Second
-)
 
 type service struct {
 	client *synthetic.Client
@@ -53,6 +42,11 @@ func Service(clientSet rest.ClientSet) (settings.CRUDService[*monitor.Settings],
 		return nil, err
 	}
 	return &service{synthetic.NewClient(client)}, nil
+}
+
+// SkipReadAfterWrite skips the GET after create/update, as the API is eventually consistent and would return incomplete data (e.g. missing tags).
+func (me *service) SkipReadAfterWrite() bool {
+	return true
 }
 
 func (me *service) SchemaID() string {
@@ -109,38 +103,7 @@ func (me *service) Create(ctx context.Context, v *monitor.Settings) (*api.Stub, 
 		return nil, err
 	}
 
-	if err := me.waitUntilAvailable(ctx, created.ID); err != nil {
-		return nil, err
-	}
-
 	return &api.Stub{ID: created.ID, Name: v.Name}, nil
-}
-
-// waitUntilAvailable waits until GET returns the monitor several times in a row, as it takes a while until it is available everywhere.
-func (me *service) waitUntilAvailable(ctx context.Context, id string) error {
-	for range desiredEventualConsistencySuccesses {
-		select {
-		case <-ctx.Done():
-			return ctx.Err()
-		case <-time.After(eventualConsistencyDelay):
-		}
-
-		err := retry.RetryContext(ctx, eventualConsistencyTimeout, func() *retry.RetryError {
-			_, err := me.client.GetMonitor(ctx, id)
-			switch {
-			case err == nil:
-				return nil
-			case rest.IsNotFoundError(err):
-				return retry.RetryableError(err)
-			default:
-				return retry.NonRetryableError(err)
-			}
-		})
-		if err != nil {
-			return err
-		}
-	}
-	return nil
 }
 
 func (me *service) Update(ctx context.Context, id string, v *monitor.Settings) error {
