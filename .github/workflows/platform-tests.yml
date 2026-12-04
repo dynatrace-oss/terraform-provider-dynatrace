@@ -15,6 +15,7 @@ jobs:
       run-code-quality-checks: false
       run-integration-test-setup: false
       run-classic-tests: false
+      wif-audience: 'my-platform-audience'
     # DYNATRACE_API_TOKEN, SONAR_TOKEN, SFM_PLATFORM_URL and SFM_PLATFORM_TOKEN are omitted - they are not used by this run.
     secrets:
       DYNATRACE_ENV_URL: ${{ secrets.DYNATRACE_PLATFORM_ENV_URL }}
