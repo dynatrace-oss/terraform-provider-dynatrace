@@ -50,17 +50,16 @@ type TestAccOptions struct {
 	Check func(s *terraform.State) error
 }
 
-func AccEnvsGiven(t *testing.T) bool {
+// AccEnvsGiven requires that the environment variables TF_ACC and DYNATRACE_ENV_URL are set for acceptance tests.
+// If either of these environment variables is not set, the test will be skipped and the function will not return.
+func AccEnvsGiven(t *testing.T) {
 	t.Helper()
 	if v := envutils.TFAcc.Get(); v == "" {
 		t.Skip("TF_ACC has not been set for acceptance tests")
-		return false
 	}
 	if v := envutils.DynatraceEnvURL.Get(); v == "" {
 		t.Skip("DYNATRACE_ENV_URL has not been set for acceptance tests")
-		return false
 	}
-	return true
 }
 
 // replaceWithIdentifier replaces "#name#" and "${randomize}" with a given identifier
@@ -120,9 +119,7 @@ func readTestData(t *testing.T) []string {
 func TestAcc(t *testing.T, opts ...TestAccOptions) {
 	t.Helper()
 
-	if !AccEnvsGiven(t) {
-		return
-	}
+	AccEnvsGiven(t)
 
 	allFiles := readTestData(t)
 
@@ -170,9 +167,7 @@ func TestAccClassicHybrid(t *testing.T, opts ...TestAccOptions) {
 func TestAccSingle(t *testing.T, file string, opts ...TestAccOptions) {
 	t.Helper()
 
-	if !AccEnvsGiven(t) {
-		return
-	}
+	AccEnvsGiven(t)
 
 	config, _ := ReadTfConfig(t, file)
 
@@ -226,10 +221,8 @@ func getTestCases(t *testing.T, opts TestCaseAccOptions) []testCaseExecution {
 // - Non-empty plan after create and update
 func TestAccTestCases(t *testing.T, opts ...TestCaseAccOptions) {
 	t.Helper()
+	AccEnvsGiven(t)
 
-	if !AccEnvsGiven(t) {
-		return
-	}
 	var options TestCaseAccOptions
 	if len(opts) > 0 {
 		options = opts[0]
@@ -256,9 +249,8 @@ func TestAccTestCases(t *testing.T, opts ...TestCaseAccOptions) {
 // - Non-empty plan after create and update
 func TestAccTestCase(t *testing.T, folder string, opts ...TestCaseAccOptions) {
 	t.Helper()
-	if !AccEnvsGiven(t) {
-		return
-	}
+	AccEnvsGiven(t)
+
 	var options TestCaseAccOptions
 	if len(opts) > 0 {
 		options = opts[0]
@@ -275,10 +267,7 @@ func TestAccTestCase(t *testing.T, folder string, opts ...TestCaseAccOptions) {
 // Make sure that the tests do not interfere with each other, e.g. by using unique names for resources.
 func TestAccParallel(t *testing.T, opts ...TestAccOptions) {
 	t.Helper()
-
-	if !AccEnvsGiven(t) {
-		return
-	}
+	AccEnvsGiven(t)
 
 	allFiles := readTestData(t)
 
