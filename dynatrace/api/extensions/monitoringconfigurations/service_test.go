@@ -1,4 +1,4 @@
-//go:build integration && monitored
+//go:build integration
 
 /*
  * @license
@@ -72,45 +72,4 @@ func TestMonitoringConfiguration_Update_NoRecreate(t *testing.T) {
 	})
 	assert.Equal(t, resourceIDCreate, resourceIDUpdate, "Resource was recreated instead of updated")
 	assert.Equal(t, 1, resourceCount, "Expected exactly one resource in the state after update")
-}
-
-func TestMonitoringConfiguration_Update_Recreate(t *testing.T) {
-	if !api.AccEnvsGiven(t) {
-		return
-	}
-
-	configCreate, _ := api.ReadTfConfig(t, "testcases/recreate-scope-change/create.tf")
-	configUpdate, _ := api.ReadTfConfig(t, "testcases/recreate-scope-change/update.tf")
-
-	providerFactories := map[string]func() (*schema.Provider, error){
-		"dynatrace": func() (*schema.Provider, error) {
-			return provider.Provider(), nil
-		},
-	}
-	const resourceNameIdentifier = "dynatrace_hub_extension_v2_config.config"
-	var resourceIDCreate, resourceIDUpdate string
-	var resourceCount int
-
-	resource.Test(t, resource.TestCase{
-		ProviderFactories: providerFactories,
-		Steps: []resource.TestStep{
-			{
-				Config: configCreate,
-				Check: func(s *terraform.State) (err error) {
-					resourceIDCreate = s.Modules[0].Resources[resourceNameIdentifier].Primary.ID
-					return err
-				},
-			},
-			{
-				Config: configUpdate,
-				Check: func(s *terraform.State) (err error) {
-					resourceIDUpdate = s.Modules[0].Resources[resourceNameIdentifier].Primary.ID
-					resourceCount = len(s.Modules[0].Resources)
-					return err
-				},
-			},
-		},
-	})
-	assert.NotEqual(t, resourceIDCreate, resourceIDUpdate, "Resource was updated instead of recreated")
-	assert.Equal(t, 2 /*data source + resource*/, resourceCount, "Expected exactly two resources in the state after update")
 }

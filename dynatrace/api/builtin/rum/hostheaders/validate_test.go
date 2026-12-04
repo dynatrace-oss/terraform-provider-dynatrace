@@ -28,7 +28,7 @@ import (
 	hostheaders "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/builtin/rum/hostheaders/settings"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/settings"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/settings/services/settings20"
-	testing2 "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/testing"
+	testingapi "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/testing/api"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/provider/config"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/acctest"
 	"github.com/stretchr/testify/assert"
@@ -40,7 +40,7 @@ import (
 // builtin:rum.host-headers is used as the test vehicle because it has no custom
 // validators, no side-effects, and a single plain-text field.
 func TestValidateDoesNotCreateObjects(t *testing.T) {
-	pc := config.ProviderConfigureGeneric(t.Context(), testing2.EnvironmentGetter(t))
+	pc := config.ProviderConfigureGeneric(t.Context(), testingapi.EnvironmentGetter(t))
 	service, err := settings20.Service[*hostheaders.Settings](pc, hostheadersvc.SchemaID, hostheadersvc.SchemaVersion)
 	require.NoError(t, err)
 

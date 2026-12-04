@@ -27,7 +27,7 @@ import (
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/builtin/hyperscalerauthentication/connections/gcpdynatraceprincipal"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/settings"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/settings/services/settings20"
-	testing2 "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/testing"
+	testingapi "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/testing/api"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/provider/config"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -37,7 +37,7 @@ import (
 // Dynatrace GCP Principal creation as a side effect of submitting ValidConnection to the validate
 // endpoint; if the payload is rejected, no principal will ever be created.
 func TestValidateIsSuccessfulForGcpConnection(t *testing.T) {
-	pc := config.ProviderConfigureGeneric(t.Context(), testing2.EnvironmentGetter(t))
+	pc := config.ProviderConfigureGeneric(t.Context(), testingapi.EnvironmentGetter(t))
 	service, err := settings20.Service[*gcpsettings.Settings](pc, gcpservice.SchemaID, gcpservice.SchemaVersion)
 	require.NoError(t, err)
 
