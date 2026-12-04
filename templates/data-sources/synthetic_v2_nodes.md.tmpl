@@ -1,0 +1,37 @@
+---
+layout: ""
+page_title: "dynatrace_synthetic_v2_nodes Data Source - terraform-provider-dynatrace"
+subcategory: "Synthetic"
+description: |-
+  The data source `dynatrace_synthetic_v2_nodes` retrieves all synthetic nodes
+---
+
+# dynatrace_synthetic_v2_nodes (Data Source)
+
+The `dynatrace_synthetic_v2_nodes` data source retrieves all synthetic nodes. The data source doesn't need to be configured. It always provides the full list of synthetic nodes.
+
+-> This data source requires the OAuth scope **Read synthetic locations** (`synthetic:locations:read`)
+
+## Example Usage
+
+This example uses the data source `dynatrace_synthetic_v2_nodes` together with the resource `dynatrace_synthetic_v2_location`, which needs the IDs of the synthetic nodes that run the synthetic monitors.
+
+```terraform
+data "dynatrace_synthetic_v2_nodes" "all" {
+}
+
+resource "dynatrace_synthetic_v2_location" "example" {
+  name                  = "Example"
+  city                  = "San Francisco de Asis"
+  country_code          = "VE"
+  region_code           = "04"
+  latitude              = 10.0758
+  longitude             = -67.5442
+  deployment_type       = "STANDARD"
+  min_active_gate_count = 1
+  max_active_gate_count = 1
+  nodes                 = [for node in data.dynatrace_synthetic_v2_nodes.all.nodes : node.id if node.hostname == "my-activegate.example.com"]
+}
+```
+
+{{ .SchemaMarkdown | trimspace }}
