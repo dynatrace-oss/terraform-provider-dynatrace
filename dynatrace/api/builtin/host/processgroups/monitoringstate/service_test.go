@@ -1,4 +1,4 @@
-//go:build integration && monitored
+//go:build integration && monitored && classic
 
 /**
 * @license
