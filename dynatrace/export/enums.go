@@ -559,6 +559,7 @@ var ResourceTypes = struct {
 	OpenpipelineSmartscapeEventsPipelines          ResourceType
 	OpenpipelineSmartscapeEventsRouting            ResourceType
 	SyntheticV2Location                            ResourceType
+	SyntheticV2NetworkMonitor                      ResourceType
 }{
 	"dynatrace_autotag",
 	"dynatrace_autotag_v2",
@@ -996,6 +997,7 @@ var ResourceTypes = struct {
 	"dynatrace_openpipeline_v2_smartscape_events_pipelines",
 	"dynatrace_openpipeline_v2_smartscape_events_routing",
 	"dynatrace_synthetic_v2_location",
+	"dynatrace_synthetic_v2_network_monitor",
 }
 
 func (me ResourceType) GetFolderName(override string) string {
