@@ -66,3 +66,7 @@ func (me *Settings) UnmarshalHCL(decoder hcl.Decoder) error {
 		"script":  &me.Script,
 	})
 }
+
+func (me *Settings) Deprecated() string {
+	return "This resource has been deprecated, please use `dynatrace_synthetic_v2_http_monitor` instead."
+}

@@ -225,3 +225,7 @@ func (me *SyntheticMonitor) UnmarshalHCL(decoder hcl.Decoder) error {
 	}
 	return nil
 }
+
+func (me *SyntheticMonitor) Deprecated() string {
+	return "This resource has been deprecated, please use `dynatrace_synthetic_v2_http_monitor` instead."
+}

@@ -15,7 +15,7 @@
 * limitations under the License.
  */
 
-package settings
+package common
 
 import (
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/terraform/hcl"
@@ -28,7 +28,7 @@ func (me *Constraints) Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
 		"constraint": {
 			Type:        schema.TypeSet,
-			Description: "The network availability monitor constraint",
+			Description: "The monitor constraint",
 			Required:    true,
 			MinItems:    1,
 			Elem:        &schema.Resource{Schema: new(Constraint).Schema()},
