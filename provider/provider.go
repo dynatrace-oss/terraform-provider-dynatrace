@@ -756,6 +756,7 @@ func Provider() *schema.Provider {
 			"dynatrace_synthetic_v2_location":                                resources.NewGeneric(export.ResourceTypes.SyntheticV2Location).Resource(),
 			"dynatrace_synthetic_v2_configuration":                           resources.NewGeneric(export.ResourceTypes.SyntheticV2Configuration).Resource(),
 			"dynatrace_synthetic_v2_network_monitor":                         resources.NewGeneric(export.ResourceTypes.SyntheticV2NetworkMonitor).Resource(),
+			"dynatrace_synthetic_v2_http_monitor":                            resources.NewGeneric(export.ResourceTypes.SyntheticV2HTTPMonitor).Resource(),
 		},
 		ConfigureContextFunc: config.ProviderConfigure,
 	}
