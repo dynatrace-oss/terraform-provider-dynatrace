@@ -34,9 +34,7 @@ func TestAccExtensionConfiguration(t *testing.T) {
 }
 
 func TestAccExtensionsCustomScope(t *testing.T) {
-	if !api.AccEnvsGiven(t) {
-		return
-	}
+	api.AccEnvsGiven(t)
 
 	const resourceName = "dynatrace_hub_extension_configuration.this"
 	configNoScope, _ := api.ReadTfConfig(t, "testdata/terraform/noscope.tf")

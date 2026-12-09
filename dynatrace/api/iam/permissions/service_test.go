@@ -30,9 +30,7 @@ import (
 )
 
 func TestAccPermissions(t *testing.T) {
-	if !api.AccEnvsGiven(t) {
-		return
-	}
+	api.AccEnvsGiven(t)
 
 	accountID := os.Getenv("DT_ACCOUNT_ID")
 	//fallback to DYNATRACE_ACCOUNT_ID

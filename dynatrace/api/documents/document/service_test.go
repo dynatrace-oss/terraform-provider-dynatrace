@@ -35,9 +35,7 @@ func TestAccDocuments(t *testing.T) {
 }
 
 func TestAccDocumentsCustomID(t *testing.T) {
-	if !api.AccEnvsGiven(t) {
-		return
-	}
+	api.AccEnvsGiven(t)
 
 	const resourceName = "dynatrace_document.this"
 	configNoID, _ := api.ReadTfConfig(t, "testdata-2/without-custom-id.tf")

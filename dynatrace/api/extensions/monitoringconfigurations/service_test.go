@@ -34,9 +34,7 @@ func TestMonitoringConfiguration(t *testing.T) {
 }
 
 func TestMonitoringConfiguration_Update_NoRecreate(t *testing.T) {
-	if !api.AccEnvsGiven(t) {
-		return
-	}
+	api.AccEnvsGiven(t)
 
 	configCreate, _ := api.ReadTfConfig(t, "testcases/update-no-recreate/create.tf")
 	configUpdate, _ := api.ReadTfConfig(t, "testcases/update-no-recreate/update.tf")
@@ -75,9 +73,7 @@ func TestMonitoringConfiguration_Update_NoRecreate(t *testing.T) {
 }
 
 func TestMonitoringConfiguration_Update_Recreate(t *testing.T) {
-	if !api.AccEnvsGiven(t) {
-		return
-	}
+	api.AccEnvsGiven(t)
 
 	configCreate, _ := api.ReadTfConfig(t, "testcases/recreate-scope-change/create.tf")
 	configUpdate, _ := api.ReadTfConfig(t, "testcases/recreate-scope-change/update.tf")
