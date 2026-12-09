@@ -1,0 +1,23 @@
+---
+layout: ""
+page_title: "dynatrace_rum_mobile_capture_properties Resource - terraform-provider-dynatrace"
+subcategory: "Mobile & Custom Applications"
+description: |-
+  The resource `dynatrace_rum_mobile_capture_properties` covers configuration for capturing properties of mobile applications
+---
+
+# dynatrace_rum_mobile_capture_properties (Resource)
+
+-> This resource requires the API token scopes **Read settings** (`settings.read`) and **Write settings** (`settings.write`)
+
+## Dynatrace Documentation
+
+- Mobile applications - https://docs.dynatrace.com/classic/observe/rum
+
+- Settings API - https://www.dynatrace.com/support/help/dynatrace-api/environment-api/settings (schemaId: `builtin:rum.mobile.capture-properties`)
+
+## Resource Example Usage
+
+{{ tffile "dynatrace/api/builtin/rum/mobile/captureproperties/testdata/terraform/example_a.tf" }}
+
+{{ .SchemaMarkdown | trimspace }}

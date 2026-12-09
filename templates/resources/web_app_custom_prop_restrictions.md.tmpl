@@ -1,12 +1,14 @@
 ---
 layout: ""
 page_title: "{{.Type}} - {{.ProviderName}}"
-subcategory: "Web Applications"
+subcategory: "Deprecated"
 description: |-
   The resource `{{ .Name }}` covers configuration for custom properties capture restrictions
 ---
 
 # {{ .Name }} ({{.Type}})
+
+!> This resource API endpoint has been deprecated, please use [dynatrace_rum_web_capture_properties](https://registry.terraform.io/providers/dynatrace-oss/dynatrace/latest/docs/resources/rum_web_capture_properties) and [dynatrace_rum_mobile_capture_properties](https://registry.terraform.io/providers/dynatrace-oss/dynatrace/latest/docs/resources/rum_mobile_capture_properties) instead.
 
 -> This resource requires the API token scopes **Read settings** (`settings.read`) and **Write settings** (`settings.write`)
 

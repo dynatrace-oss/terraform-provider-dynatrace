@@ -26,5 +26,7 @@ import (
 )
 
 func TestAccWebAppCustomProperties(t *testing.T) {
+	t.Skip("Deprecated")
+
 	api.TestAcc(t)
 }

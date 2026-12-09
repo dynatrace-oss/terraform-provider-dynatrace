@@ -407,6 +407,8 @@ Dynatrace Configuration as Code via Terraform supports the following resources, 
 | dynatrace_openpipeline_v2_smartscape_events_pipelinegroups | /api/v2/settings/objects (schema: builtin:openpipeline.smartscape.events.pipeline-groups) | settings.read, settings.write |
 | dynatrace_openpipeline_v2_smartscape_events_pipelines | /api/v2/settings/objects (schema: builtin:openpipeline.smartscape.events.pipelines) | settings.read, settings.write |
 | dynatrace_openpipeline_v2_smartscape_events_routing | /api/v2/settings/objects (schema: builtin:openpipeline.smartscape.events.routing) | settings.read, settings.write |
+| dynatrace_rum_mobile_capture_properties | /api/v2/settings/objects (schema: builtin:rum.mobile.capture-properties) | settings.read, settings.write |
+| dynatrace_rum_web_capture_properties | /api/v2/settings/objects (schema: builtin:rum.web.capture-properties) | settings.read, settings.write |
 
 ## OAuth Resources
 | Resource name                             | API endpoint                                                                                              | OAuth permissions                                                                                                                                                                                     |
