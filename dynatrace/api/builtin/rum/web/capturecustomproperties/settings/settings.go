@@ -28,6 +28,10 @@ type Settings struct {
 	CustomSessionPropertiesAllowList CustomProperties `json:"customSessionPropertiesAllowList,omitempty"` // List of allowed custom session properties
 }
 
+func (me *Settings) Deprecated() string {
+	return "This resource API endpoint has been deprecated, please use `dynatrace_rum_web_capture_properties` and `dynatrace_rum_mobile_capture_properties` instead."
+}
+
 func (me *Settings) Name() string {
 	return me.ApplicationID
 }

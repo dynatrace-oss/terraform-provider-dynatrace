@@ -1,0 +1,281 @@
+{
+	"allowedScopes": [
+		"APPLICATION"
+	],
+	"constraints": [
+		{
+			"customMessage": "Duplicate property keys of case-insensitive properties are not allowed.",
+			"customValidatorId": "capturePropertiesCaseInsensitiveValidator",
+			"skipAsyncValidation": false,
+			"type": "CUSTOM_VALIDATOR_REF"
+		},
+		{
+			"customMessage": "The number of captured properties or capturing steps exceeds the configured limit.",
+			"customValidatorId": "capturePropertiesLimitsValidator",
+			"skipAsyncValidation": false,
+			"type": "CUSTOM_VALIDATOR_REF"
+		}
+	],
+	"description": "Capture and collect properties with metadata-capturing rules.",
+	"displayName": "Capture properties",
+	"documentation": "",
+	"dynatrace": "1",
+	"enums": {
+		"CapturingSteps": {
+			"description": "",
+			"displayName": "Capturing step",
+			"documentation": "",
+			"items": [
+				{
+					"displayName": "Access cookie",
+					"value": "COOKIE_ACCESSOR"
+				},
+				{
+					"displayName": "Access DOM attribute",
+					"value": "DOM_ATTRIBUTE_ACCESSOR"
+				},
+				{
+					"displayName": "Parse JSON",
+					"value": "JSON_PARSER"
+				},
+				{
+					"displayName": "Access property",
+					"value": "PROPERTY_ACCESSOR"
+				},
+				{
+					"displayName": "Execute query selector",
+					"value": "QUERY_SELECTOR"
+				}
+			],
+			"type": "enum"
+		}
+	},
+	"maturity": "GENERAL_AVAILABILITY",
+	"maxObjects": 1,
+	"multiObject": false,
+	"properties": {
+		"allowedApiReportedProperties": {
+			"constraints": [
+				{
+					"customMessage": "Duplicate property keys are not allowed.",
+					"type": "UNIQUE",
+					"uniqueProperties": [
+						"propertyKey"
+					]
+				}
+			],
+			"description": "",
+			"displayName": "Allowed API-reported properties",
+			"documentation": "",
+			"items": {
+				"description": "",
+				"displayName": "",
+				"documentation": "",
+				"type": {
+					"$ref": "#/types/AllowedApiReportedProperty"
+				}
+			},
+			"maxObjects": 1000,
+			"metadata": {
+				"addItemButton": "New allowed API-reported property"
+			},
+			"minObjects": 0,
+			"modificationPolicy": "DEFAULT",
+			"nullable": false,
+			"type": "list"
+		},
+		"capturedEventProperties": {
+			"constraints": [
+				{
+					"customMessage": "Duplicate property keys are not allowed.",
+					"type": "UNIQUE",
+					"uniqueProperties": [
+						"propertyKey"
+					]
+				}
+			],
+			"description": "",
+			"displayName": "Captured event properties",
+			"documentation": "",
+			"items": {
+				"description": "",
+				"displayName": "",
+				"documentation": "",
+				"type": {
+					"$ref": "#/types/CapturedEventProperty"
+				}
+			},
+			"maxObjects": 1000,
+			"metadata": {
+				"addItemButton": "New captured event property"
+			},
+			"minObjects": 0,
+			"modificationPolicy": "DEFAULT",
+			"nullable": false,
+			"type": "list"
+		}
+	},
+	"schemaId": "builtin:rum.web.capture-properties",
+	"types": {
+		"AllowedApiReportedProperty": {
+			"description": "",
+			"displayName": "",
+			"documentation": "",
+			"properties": {
+				"caseInsensitivePropertyKey": {
+					"default": false,
+					"description": "",
+					"displayName": "Property key validation should be case-insensitive.",
+					"documentation": "",
+					"maxObjects": 1,
+					"modificationPolicy": "DEFAULT",
+					"nullable": false,
+					"type": "boolean"
+				},
+				"propertyKey": {
+					"constraints": [
+						{
+							"type": "LENGTH"
+						},
+						{
+							"customMessage": "Please choose a valid property key.",
+							"pattern": "^[A-Za-z][\\dA-Za-z]*(?:\\.[A-Za-z][\\dA-Za-z]*?|_[\\dA-Za-z]+?)*$",
+							"type": "PATTERN"
+						},
+						{
+							"customMessage": "Property key must not contain 'event_properties.'",
+							"pattern": "^((?!event_properties\\.).)*$",
+							"type": "PATTERN"
+						},
+						{
+							"customMessage": "Property key must not contain 'session_properties.'",
+							"pattern": "^((?!session_properties\\.).)*$",
+							"type": "PATTERN"
+						}
+					],
+					"default": "",
+					"description": "",
+					"displayName": "Property key",
+					"documentation": "",
+					"maxObjects": 1,
+					"modificationPolicy": "DEFAULT",
+					"nullable": false,
+					"type": "text"
+				}
+			},
+			"summaryPattern": "{propertyKey}",
+			"type": "object",
+			"version": "0.2",
+			"versionInfo": ""
+		},
+		"CapturedEventProperty": {
+			"description": "",
+			"displayName": "",
+			"documentation": "",
+			"properties": {
+				"capturingSteps": {
+					"description": "",
+					"displayName": "Capturing steps",
+					"documentation": "",
+					"items": {
+						"description": "",
+						"displayName": "",
+						"documentation": "",
+						"type": {
+							"$ref": "#/types/CapturingStep"
+						}
+					},
+					"maxObjects": 100,
+					"metadata": {
+						"addItemButton": "New capturing step"
+					},
+					"minObjects": 0,
+					"modificationPolicy": "DEFAULT",
+					"nullable": false,
+					"type": "list"
+				},
+				"propertyKey": {
+					"constraints": [
+						{
+							"type": "LENGTH"
+						},
+						{
+							"customMessage": "Please choose a valid property key.",
+							"pattern": "^[A-Za-z][\\dA-Za-z]*(?:\\.[A-Za-z][\\dA-Za-z]*?|_[\\dA-Za-z]+?)*$",
+							"type": "PATTERN"
+						},
+						{
+							"customMessage": "Property key must not contain 'event_properties.'",
+							"pattern": "^((?!event_properties\\.).)*$",
+							"type": "PATTERN"
+						},
+						{
+							"customMessage": "Property key must not contain 'session_properties.'",
+							"pattern": "^((?!session_properties\\.).)*$",
+							"type": "PATTERN"
+						}
+					],
+					"default": "",
+					"description": "",
+					"displayName": "Property key",
+					"documentation": "",
+					"maxObjects": 1,
+					"modificationPolicy": "DEFAULT",
+					"nullable": false,
+					"type": "text"
+				}
+			},
+			"summaryPattern": "{propertyKey}",
+			"type": "object",
+			"version": "0.2",
+			"versionInfo": ""
+		},
+		"CapturingStep": {
+			"description": "",
+			"displayName": "",
+			"documentation": "",
+			"properties": {
+				"captureType": {
+					"default": "COOKIE_ACCESSOR",
+					"description": "",
+					"displayName": "Capturing type",
+					"documentation": "",
+					"maxObjects": 1,
+					"modificationPolicy": "DEFAULT",
+					"nullable": false,
+					"type": {
+						"$ref": "#/enums/CapturingSteps"
+					}
+				},
+				"captureValue": {
+					"constraints": [
+						{
+							"type": "LENGTH"
+						}
+					],
+					"default": "",
+					"description": "",
+					"displayName": "Value to capture",
+					"documentation": "",
+					"maxObjects": 1,
+					"modificationPolicy": "DEFAULT",
+					"nullable": false,
+					"precondition": {
+						"precondition": {
+							"expectedValue": "JSON_PARSER",
+							"property": "captureType",
+							"type": "EQUALS"
+						},
+						"type": "NOT"
+					},
+					"type": "text"
+				}
+			},
+			"summaryPattern": "{captureType} {captureValue}",
+			"type": "object",
+			"version": "0.2",
+			"versionInfo": ""
+		}
+	},
+	"version": "1.0.2"
+}

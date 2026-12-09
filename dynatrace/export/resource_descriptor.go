@@ -471,6 +471,8 @@ import (
 	openpipelineusersessionspipelinegroups "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/builtin/openpipeline/usersessions/pipelinegroups"
 	openpipelineusersessionspipelines "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/builtin/openpipeline/usersessions/pipelines"
 	openpipelineusersessionsrouting "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/builtin/openpipeline/usersessions/routing"
+	rummobilecaptureproperties "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/builtin/rum/mobile/captureproperties"
+	rumwebcaptureproperties "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/builtin/rum/web/captureproperties"
 	syntheticprimarygrailtags "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/builtin/synthetic/primarygrailtags"
 )
 
@@ -2044,6 +2046,14 @@ var AllResources = map[ResourceType]ResourceDescriptor{
 	),
 	ResourceTypes.SyntheticV2Location:      NewResourceDescriptor(location.Service),
 	ResourceTypes.SyntheticV2Configuration: NewResourceDescriptor(configuration.Service),
+	ResourceTypes.RumMobileCaptureProperties: NewResourceDescriptor(
+		rummobilecaptureproperties.Service,
+		Dependencies.ID(ResourceTypes.MobileApplication),
+	),
+	ResourceTypes.RumWebCaptureProperties: NewResourceDescriptor(
+		rumwebcaptureproperties.Service,
+		Dependencies.ID(ResourceTypes.WebApplication),
+	),
 }
 
 type ResourceExclusion struct {
