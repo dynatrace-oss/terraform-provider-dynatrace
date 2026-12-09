@@ -71,6 +71,7 @@ import (
 	platformslo "github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/slo/platform"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/synthetic/locations"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/synthetic/nodes"
+	syntheticv2locations "github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/syntheticv2/locations"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/tenant"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/updatewindows"
 	v2alerting "github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/v2alerting"
@@ -247,6 +248,8 @@ func Provider() *schema.Provider {
 			"dynatrace_credentials":                     vault.DataSource(),
 			"dynatrace_synthetic_locations":             locations.DataSource(),
 			"dynatrace_synthetic_location":              locations.UniqueDataSource(),
+			"dynatrace_synthetic_v2_locations":          syntheticv2locations.DataSourceMultiple(),
+			"dynatrace_synthetic_v2_location":           syntheticv2locations.DataSource(),
 			"dynatrace_service":                         serviceds.DataSource(),
 			"dynatrace_management_zone":                 mgmzds.DataSource(),
 			"dynatrace_management_zone_v2":              mgmzds.DataSourceV2(),
