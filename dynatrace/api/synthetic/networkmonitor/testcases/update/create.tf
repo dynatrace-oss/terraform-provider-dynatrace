@@ -29,9 +29,7 @@ resource "dynatrace_synthetic_v2_network_monitor" "tcp" {
   }
   tags {
     tag {
-      context = "CONTEXTLESS"
       key     = "Key1"
-      source  = "USER"
       value   = "Value1"
     }
   }

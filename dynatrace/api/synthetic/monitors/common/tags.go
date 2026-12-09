@@ -20,7 +20,6 @@ package common
 import (
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/terraform/hcl"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
-	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
 )
 
 var (
@@ -51,7 +50,12 @@ func (me *TagsWithSourceInfo) UnmarshalHCL(decoder hcl.Decoder) error {
 	}
 
 	// The API already filters empty tags, but to be resilient against potential future server-side changes, they are filtered here as well.
-	*me = hcl.FilterEmpty(*me, TagWithSourceInfo{Source: &defaultTagSource, Context: &defaultTagContext})
+	*me = hcl.FilterEmpty(*me, TagWithSourceInfo{})
+	for _, tag := range *me {
+		// The API only accepts user tags without context, so these aren't configurable.
+		tag.Source = &defaultTagSource
+		tag.Context = &defaultTagContext
+	}
 	return nil
 }
 
@@ -65,20 +69,6 @@ type TagWithSourceInfo struct {
 
 func (me *TagWithSourceInfo) Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
-		"source": {
-			Type:        schema.TypeString,
-			Description: "The source of the tag, possible values: `USER`", // other scopes are ignored by the API
-			Optional:    true,
-			Default:     string(defaultTagSource),
-			// Needs to be enforced. The API only allows USER and silently drops other sources.
-			ValidateDiagFunc: validation.ToDiagFunc(validation.StringInSlice([]string{string(defaultTagSource)}, false)),
-		},
-		"context": {
-			Type:        schema.TypeString,
-			Description: "The origin of the tag, such as AWS or Cloud Foundry.\n  \n  Custom tags use the CONTEXTLESS value",
-			Optional:    true,
-			Default:     defaultTagContext,
-		},
 		"key": {
 			Type:        schema.TypeString,
 			Description: "The key of the tag",
@@ -94,18 +84,14 @@ func (me *TagWithSourceInfo) Schema() map[string]*schema.Schema {
 
 func (me TagWithSourceInfo) MarshalHCL(properties hcl.Properties) error {
 	return properties.EncodeAll(map[string]any{
-		"source":  me.Source,
-		"context": me.Context,
-		"key":     me.Key,
-		"value":   me.Value,
+		"key":   me.Key,
+		"value": me.Value,
 	})
 }
 
 func (me *TagWithSourceInfo) UnmarshalHCL(decoder hcl.Decoder) error {
 	return decoder.DecodeAll(map[string]any{
-		"source":  &me.Source,
-		"context": &me.Context,
-		"key":     &me.Key,
-		"value":   &me.Value,
+		"key":   &me.Key,
+		"value": &me.Value,
 	})
 }
