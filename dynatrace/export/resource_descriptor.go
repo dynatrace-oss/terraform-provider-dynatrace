@@ -30,6 +30,7 @@ import (
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/iam/permissions"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/configuration"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/location"
+	networkmonitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/networkmonitor"
 	settingsPermissions "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/v2/settings/objects/permissions"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/rest"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/provider/config"
@@ -2044,6 +2045,10 @@ var AllResources = map[ResourceType]ResourceDescriptor{
 	),
 	ResourceTypes.SyntheticV2Location:      NewResourceDescriptor(location.Service),
 	ResourceTypes.SyntheticV2Configuration: NewResourceDescriptor(configuration.Service),
+	ResourceTypes.SyntheticV2NetworkMonitor: NewResourceDescriptor(
+		networkmonitor.Service,
+		Dependencies.ID(ResourceTypes.SyntheticV2Location),
+	),
 }
 
 type ResourceExclusion struct {
@@ -2091,6 +2096,9 @@ var excludeListedResourceGroups = []ResourceExclusionGroup{
 			{ResourceTypes.Maintenance, "Replaced by dynatrace_maintenance_windows"},
 			{ResourceTypes.SyntheticLocation, "Replaced by dynatrace_synthetic_v2_location"},
 			{ResourceTypes.SyntheticAvailability, "Replaced by dynatrace_synthetic_v2_configuration"},
+			{ResourceTypes.NetworkMonitor, "Replaced by dynatrace_synthetic_v2_network_monitor"},
+			{ResourceTypes.NetworkMonitorOutageHandling, "Replaced by dynatrace_synthetic_v2_network_monitor"},
+			{ResourceTypes.SyntheticPrimarygrailtags, "Replaced by dynatrace_synthetic_v2_network_monitor"},
 		},
 	},
 	{
