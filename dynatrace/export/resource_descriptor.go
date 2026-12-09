@@ -29,6 +29,7 @@ import (
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/grail/segments"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/iam/permissions"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/configuration"
+	httpmonitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/httpmonitor"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/location"
 	networkmonitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/networkmonitor"
 	settingsPermissions "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/v2/settings/objects/permissions"
@@ -2049,6 +2050,11 @@ var AllResources = map[ResourceType]ResourceDescriptor{
 		networkmonitor.Service,
 		Dependencies.ID(ResourceTypes.SyntheticV2Location),
 	),
+	ResourceTypes.SyntheticV2HTTPMonitor: NewResourceDescriptor(
+		httpmonitor.Service,
+		Dependencies.ID(ResourceTypes.SyntheticV2Location),
+		Dependencies.ID(ResourceTypes.Credentials),
+	),
 }
 
 type ResourceExclusion struct {
@@ -2099,6 +2105,10 @@ var excludeListedResourceGroups = []ResourceExclusionGroup{
 			{ResourceTypes.NetworkMonitor, "Replaced by dynatrace_synthetic_v2_network_monitor"},
 			{ResourceTypes.NetworkMonitorOutageHandling, "Replaced by dynatrace_synthetic_v2_network_monitor"},
 			{ResourceTypes.SyntheticPrimarygrailtags, "Replaced by dynatrace_synthetic_v2_network_monitor"},
+			{ResourceTypes.HTTPMonitor, "Replaced by dynatrace_synthetic_v2_http_monitor"},
+			{ResourceTypes.HttpMonitorCookies, "Replaced by dynatrace_synthetic_v2_http_monitor"},
+			{ResourceTypes.HttpMonitorOutageHandling, "Replaced by dynatrace_synthetic_v2_http_monitor"},
+			{ResourceTypes.HttpMonitorPerformanceThresholds, "Replaced by dynatrace_synthetic_v2_http_monitor"},
 		},
 	},
 	{

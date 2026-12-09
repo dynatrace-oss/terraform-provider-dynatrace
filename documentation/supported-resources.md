@@ -434,3 +434,4 @@ Dynatrace Configuration as Code via Terraform supports the following resources, 
 | dynatrace_gcp_connection                  | /api/v2/settings/objects (schema: builtin:hyperscaler-authentication.connections.gcp)                     | settings.read, settings.write                                                                                                                                                                         |
 | dynatrace_synthetic_v2_location | /platform/synthetic/v1/locations| synthetic:locations:read, synthetic:locations:write |
 | dynatrace_synthetic_v2_network_monitor | /platform/synthetic/v1/monitors | synthetic:monitors:read, synthetic:monitors:write |
+| dynatrace_synthetic_v2_http_monitor | /platform/synthetic/v1/monitors | synthetic:monitors:read, synthetic:monitors:write |
