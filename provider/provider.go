@@ -71,6 +71,7 @@ import (
 	platformslo "github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/slo/platform"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/synthetic/locations"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/synthetic/nodes"
+	syntheticv2locations "github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/syntheticv2/locations"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/tenant"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/updatewindows"
 	v2alerting "github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/v2alerting"
@@ -302,6 +303,7 @@ func Provider() *schema.Provider {
 			"dynatrace_hub_extension_v2_active_version": active_version.DataSource(),
 			"dynatrace_hub_extension_v2_latest_version": latest_version.DataSource(),
 			"dynatrace_hub_extension_v2_configs":        extension_config.DataSource(),
+			"dynatrace_synthetic_v2_location":           syntheticv2locations.DataSource(),
 		},
 		ResourcesMap: map[string]*schema.Resource{
 			"dynatrace_custom_service":                                       resources.NewGeneric(export.ResourceTypes.CustomService).Resource(),
