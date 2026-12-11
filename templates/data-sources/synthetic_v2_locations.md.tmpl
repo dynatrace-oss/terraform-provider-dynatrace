@@ -1,0 +1,21 @@
+---
+layout: ""
+page_title: "dynatrace_synthetic_v2_locations Data Source - terraform-provider-dynatrace"
+subcategory: "Synthetic"
+description: |-
+  The data source `dynatrace_synthetic_v2_locations` retrieves public and private synthetic locations, optionally filtered by cloud platform, type, capability and name
+---
+
+# dynatrace_synthetic_v2_locations (Data Source)
+
+-> **Dynatrace SaaS only**
+
+-> This data source requires the OAuth scope **Read synthetic locations** (`synthetic:locations:read`)
+
+The `dynatrace_synthetic_v2_locations` data source retrieves public and private synthetic locations. The optional filters `cloud_platform`, `type`, `capability` and `name` (exact match) narrow the result. Without filters, all locations are returned. If no location matches, `locations` is empty.
+
+## Example Usage
+
+{{ tffile "datasources/syntheticv2/locations/testdata/terraform/multiple.tf" }}
+
+{{ .SchemaMarkdown | trimspace }}

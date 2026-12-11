@@ -303,6 +303,7 @@ func Provider() *schema.Provider {
 			"dynatrace_hub_extension_v2_active_version": active_version.DataSource(),
 			"dynatrace_hub_extension_v2_latest_version": latest_version.DataSource(),
 			"dynatrace_hub_extension_v2_configs":        extension_config.DataSource(),
+			"dynatrace_synthetic_v2_locations":          syntheticv2locations.DataSourceMultiple(),
 			"dynatrace_synthetic_v2_location":           syntheticv2locations.DataSource(),
 		},
 		ResourcesMap: map[string]*schema.Resource{

@@ -34,7 +34,7 @@ type locationsClient interface {
 	GetLocation(ctx context.Context, id string) (coreapi.Response, error)
 }
 
-// locationCollectionElement is the subset of a list element needed to identify a location.
+// locationCollectionElement is a location as returned by GET /locations.
 type locationCollectionElement struct {
 	Capabilities               []string `json:"capabilities,omitempty"`
 	CloudPlatform              *string  `json:"cloudPlatform,omitempty"`
@@ -53,6 +53,28 @@ type locationCollectionElement struct {
 	Stage                      *string  `json:"stage,omitempty"`
 	Status                     *string  `json:"status,omitempty"`
 	Type                       string   `json:"type,omitempty"`
+}
+
+func (me *locationCollectionElement) MarshalHCL(properties hcl.Properties) error {
+	return properties.EncodeAll(map[string]any{
+		"capabilities":                  me.Capabilities,
+		"cloud_platform":                me.CloudPlatform,
+		"deployment_type":               me.DeploymentType,
+		"geo_city":                      me.GeoCity,
+		"geo_continent":                 me.GeoContinent,
+		"geo_country":                   me.GeoCountry,
+		"geo_latitude":                  me.GeoLatitude,
+		"geo_location_id":               me.GeoLocationID,
+		"geo_longitude":                 me.GeoLongitude,
+		"id":                            me.ID,
+		"ips":                           me.Ips,
+		"last_modification_time_millis": me.LastModificationTimeMillis,
+		"name":                          me.Name,
+		"nodes":                         me.Nodes,
+		"stage":                         me.Stage,
+		"status":                        me.Status,
+		"type":                          me.Type,
+	})
 }
 
 // listLocations lists the locations matching the given options and returns their summaries.
