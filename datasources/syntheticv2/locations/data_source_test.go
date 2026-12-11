@@ -47,5 +47,23 @@ func TestAccDataSource(t *testing.T) {
 		}
 	}
 
-	api.TestAcc(t, api.TestAccOptions{Check: resource.ComposeAggregateTestCheckFunc(checks...)})
+	api.TestAccSingle(t, "testdata/terraform/singular.tf", api.TestAccOptions{Check: resource.ComposeAggregateTestCheckFunc(checks...)})
+}
+
+func TestAccDataSourceMultiple(t *testing.T) {
+	const location = "dynatrace_synthetic_v2_location.example"
+	const private = "data.dynatrace_synthetic_v2_locations.private_by_name"
+	const public = "data.dynatrace_synthetic_v2_locations.public"
+
+	api.TestAccSingle(t, "testdata/terraform/multiple.tf", api.TestAccOptions{Check: resource.ComposeAggregateTestCheckFunc(
+		resource.TestCheckResourceAttr(private, "locations.#", "1"),
+		resource.TestCheckResourceAttrPair(private, "locations.0.id", location, "id"),
+		resource.TestCheckResourceAttrPair(private, "locations.0.name", location, "name"),
+		resource.TestCheckResourceAttr(private, "locations.0.type", "PRIVATE"),
+		resource.TestCheckResourceAttr(private, "locations.0.deployment_type", "STANDARD"),
+		resource.TestCheckResourceAttrPair(private, "locations.0.geo_latitude", location, "latitude"),
+		resource.TestCheckResourceAttrPair(private, "locations.0.geo_longitude", location, "longitude"),
+		resource.TestCheckResourceAttrSet(public, "locations.0.id"),
+		resource.TestCheckResourceAttr(public, "locations.0.type", "PUBLIC"),
+	)})
 }
