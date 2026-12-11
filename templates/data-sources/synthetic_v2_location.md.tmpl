@@ -1,0 +1,23 @@
+---
+layout: ""
+page_title: "dynatrace_synthetic_v2_location Data Source - terraform-provider-dynatrace"
+subcategory: "Synthetic"
+description: |-
+  The data source `dynatrace_synthetic_v2_location` retrieves a single public or private synthetic location by ID or name
+---
+
+# dynatrace_synthetic_v2_location (Data Source)
+
+-> **Dynatrace SaaS only**
+
+-> This data source requires the OAuth scope **Read synthetic locations** (`synthetic:locations:read`)
+
+The `dynatrace_synthetic_v2_location` data source retrieves a single public or private synthetic location by its `id` or its exact `name`. Exactly one of the two must be specified.
+
+If no location matches, the data source is empty. A lookup by name fails if more than one location has that name; use `id` instead.
+
+## Example Usage
+
+{{ tffile "datasources/syntheticv2/locations/testdata/terraform/singular.tf" }}
+
+{{ .SchemaMarkdown | trimspace }}

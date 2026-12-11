@@ -120,6 +120,7 @@ func (me *PrivateSyntheticLocation) Schema() map[string]*schema.Schema {
 			Type:        schema.TypeInt,
 			Description: "Alert if location or node outage lasts longer than *X* minutes. \n  \n  Only applicable when `availability_location_outage` or `availability_node_outage` is set to `true`",
 			Optional:    true,
+			Default:     3,
 		},
 		"longitude": {
 			Type:        schema.TypeFloat,
