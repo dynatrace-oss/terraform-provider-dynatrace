@@ -72,6 +72,7 @@ import (
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/synthetic/locations"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/synthetic/nodes"
 	syntheticv2locations "github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/syntheticv2/locations"
+	syntheticv2nodes "github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/syntheticv2/nodes"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/tenant"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/updatewindows"
 	v2alerting "github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/v2alerting"
@@ -280,6 +281,7 @@ func Provider() *schema.Provider {
 			"dynatrace_aws_credentials":                 aws_credentials.DataSource(),
 			"dynatrace_azure_credentials":               azure_credentials.DataSource(),
 			"dynatrace_synthetic_nodes":                 nodes.DataSource(),
+			"dynatrace_synthetic_v2_nodes":              syntheticv2nodes.DataSourceMultiple(),
 			"dynatrace_tenant":                          tenant.DataSource(),
 			"dynatrace_vulnerability_alerting":          vulnerabilityalerting.DataSource(),
 			"dynatrace_attack_alerting":                 attackalerting.DataSource(),
