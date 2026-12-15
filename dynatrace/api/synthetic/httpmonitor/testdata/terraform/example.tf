@@ -11,6 +11,12 @@ resource "dynatrace_synthetic_v2_http_monitor" "monitor" {
   locations     = [data.dynatrace_synthetic_v2_location.location.id]
   performance_thresholds {
     enabled = true
+    thresholds {
+      threshold {
+        step_index = 1
+        threshold  = 10
+      }
+    }
   }
   steps {
     step {

@@ -25,22 +25,22 @@ import (
 
 // Settings is an HTTP monitor of the Synthetic platform API.
 type Settings struct {
-	Enabled                  bool                          `json:"enabled"`                            // If true, the monitor is enabled
-	Name                     string                        `json:"name"`                               // Name of the monitor
-	Type                     MonitorType                   `json:"type"`                               // Always `HTTP`, not exposed in the schema
-	Description              *string                       `json:"description,omitempty"`              // Description of the monitor
-	ExternalID               *string                       `json:"externalId,omitempty"`               // Stable identifier used by configuration-as-code tools
-	Tags                     common.TagsWithSourceInfo     `json:"tags,omitempty"`                     // A set of tags assigned to the monitor
-	PrimaryGrailTags         common.PrimaryGrailTags       `json:"primaryGrailTags,omitempty"`         // Primary Grail tags, up to 20
-	SecurityContext          []string                      `json:"securityContext,omitempty"`          // Security context, up to 10 values
-	ManuallyAssignedEntities []string                      `json:"manuallyAssignedEntities,omitempty"` // Manually assigned entities
-	Steps                    Steps                         `json:"steps"`                              // The steps of the monitor
-	Cookies                  Cookies                       `json:"cookies,omitempty"`                  // The cookies of the monitor
-	AdvancedSettings         *AdvancedSettings             `json:"advancedSettings,omitempty"`         // Timeouts and size limits
-	FrequencyMin             *int64                        `json:"frequencyMin,omitempty"`             // Frequency of the monitor, in minutes
-	Locations                []string                      `json:"locations"`                          // The locations to which the monitor is assigned
-	OutageHandling           *common.OutageHandling        `json:"outageHandling,omitempty"`           // Outage handling configuration
-	PerformanceThresholds    *common.PerformanceThresholds `json:"performanceThresholds,omitempty"`    // Performance thresholds configuration
+	Enabled                  bool                      `json:"enabled"`                            // If true, the monitor is enabled
+	Name                     string                    `json:"name"`                               // Name of the monitor
+	Type                     MonitorType               `json:"type"`                               // Always `HTTP`, not exposed in the schema
+	Description              *string                   `json:"description,omitempty"`              // Description of the monitor
+	ExternalID               *string                   `json:"externalId,omitempty"`               // Stable identifier used by configuration-as-code tools
+	Tags                     common.TagsWithSourceInfo `json:"tags,omitempty"`                     // A set of tags assigned to the monitor
+	PrimaryGrailTags         common.PrimaryGrailTags   `json:"primaryGrailTags,omitempty"`         // Primary Grail tags, up to 20
+	SecurityContext          []string                  `json:"securityContext,omitempty"`          // Security context, up to 10 values
+	ManuallyAssignedEntities []string                  `json:"manuallyAssignedEntities,omitempty"` // Manually assigned entities
+	Steps                    Steps                     `json:"steps"`                              // The steps of the monitor
+	Cookies                  Cookies                   `json:"cookies,omitempty"`                  // The cookies of the monitor
+	AdvancedSettings         *AdvancedSettings         `json:"advancedSettings,omitempty"`         // Timeouts and size limits
+	FrequencyMin             *int64                    `json:"frequencyMin,omitempty"`             // Frequency of the monitor, in minutes
+	Locations                []string                  `json:"locations"`                          // The locations to which the monitor is assigned
+	OutageHandling           *common.OutageHandling    `json:"outageHandling,omitempty"`           // Outage handling configuration
+	PerformanceThresholds    *PerformanceThresholds    `json:"performanceThresholds,omitempty"`    // Performance thresholds configuration
 }
 
 func (me *Settings) Schema() map[string]*schema.Schema {
@@ -141,22 +141,12 @@ func (me *Settings) Schema() map[string]*schema.Schema {
 			Type:        schema.TypeList,
 			Description: "Performance thresholds configuration. In contrast to network availability monitors, the thresholds of HTTP monitors are defined in **seconds**",
 			Optional:    true,
-			Elem:        &schema.Resource{Schema: performanceThresholdsSchema()},
+			Elem:        &schema.Resource{Schema: new(PerformanceThresholds).Schema()},
 			MinItems:    1,
 			MaxItems:    1,
 			Computed:    true,
 		},
 	}
-}
-
-// performanceThresholdsSchema is the shared schema of the performance thresholds with the unit of the threshold adapted:
-// the threshold of an HTTP monitor is in seconds, whereas the one of a network availability monitor is in milliseconds.
-func performanceThresholdsSchema() map[string]*schema.Schema {
-	s := new(common.PerformanceThresholds).Schema()
-	thresholds := s["thresholds"].Elem.(*schema.Resource).Schema["threshold"].Elem.(*schema.Resource).Schema["threshold"]
-	thresholds.Description = "Notify if a request takes longer than X seconds to execute"
-	thresholds.Default = 10.0
-	return s
 }
 
 func (me *Settings) MarshalHCL(properties hcl.Properties) error {

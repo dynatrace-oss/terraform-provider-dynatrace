@@ -54,8 +54,8 @@ resource "dynatrace_synthetic_v2_http_monitor" "monitor" {
     enabled = true
     thresholds {
       threshold {
-        threshold   = 10
-        aggregation = "MAX"
+        step_index = 1
+        threshold  = 20
       }
     }
   }

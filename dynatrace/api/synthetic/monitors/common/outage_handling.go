@@ -77,14 +77,7 @@ func (me *OutageHandling) Schema() map[string]*schema.Schema {
 	}
 }
 
-const defaultGlobalConsecutiveOutageCountThreshold = 1
-
-
 func (me *OutageHandling) HandlePreconditions() error {
-	if me.GlobalOutages && me.GlobalConsecutiveOutageCountThreshold == nil {
-		me.GlobalConsecutiveOutageCountThreshold = new(defaultGlobalConsecutiveOutageCountThreshold) // 0 is invalid
-	}
-
 	if !me.LocalOutages && me.LocalLocationOutageCountThreshold != nil {
 		return fmt.Errorf("'local_location_outage_count_threshold' must not be specified unless 'local_outages' is set to 'true'; got 'local_outages'='%v'", me.LocalOutages)
 	}

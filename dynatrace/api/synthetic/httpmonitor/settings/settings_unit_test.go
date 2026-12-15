@@ -35,7 +35,7 @@ func TestSchemaIsValid(t *testing.T) {
 }
 
 func TestPerformanceThresholdUnitIsSeconds(t *testing.T) {
-	thresholds := performanceThresholdsSchema()["thresholds"].Elem.(*schema.Resource).Schema["threshold"].Elem.(*schema.Resource).Schema["threshold"]
+	thresholds := new(PerformanceThresholds).Schema()["thresholds"].Elem.(*schema.Resource).Schema["threshold"].Elem.(*schema.Resource).Schema["threshold"]
 	assert.Contains(t, thresholds.Description, "seconds")
 }
 
@@ -81,4 +81,19 @@ func TestSettingsRoundTrip(t *testing.T) {
 			"constraints": [{"type": "HTTP_STATUSES", "properties": {"operator": "<", "value": "400"}}]
 		}]
 	}`, string(payload))
+}
+
+func TestPerformanceThresholdsOnlySendSupportedFields(t *testing.T) {
+	d := schema.TestResourceDataRaw(t, new(Settings).Schema(), map[string]any{
+		"performance_thresholds": []any{map[string]any{
+			"thresholds": []any{map[string]any{"threshold": []any{map[string]any{"threshold": 5.0}}}},
+		}},
+	})
+
+	var settings Settings
+	require.NoError(t, settings.UnmarshalHCL(hcl.DecoderFrom(d)))
+
+	payload, err := json.Marshal(settings.PerformanceThresholds)
+	require.NoError(t, err)
+	assert.JSONEq(t, `{"enabled": true, "thresholds": [{"stepIndex": 1, "threshold": 5, "type": "STEP"}]}`, string(payload))
 }
