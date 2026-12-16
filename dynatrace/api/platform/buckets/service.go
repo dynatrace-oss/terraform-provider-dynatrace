@@ -197,28 +197,19 @@ func (me *service) Delete(ctx context.Context, id string) error {
 		return err
 	}
 	maxConfirmationRetries := envutils.DTBucketsRetries.Get()
-	retries := 0
-	response, err := me.client.Get(ctx, id)
-	for response.StatusCode != 404 {
-		if err != nil {
-			if apiErr, ok := err.(coreapi.APIError); ok {
-				if apiErr.StatusCode == 404 {
-					return nil
-				}
+	var err error
+	for i := range maxConfirmationRetries + 1 {
+		if i > 0 {
+			if shutdown.System.Stopped() {
+				return nil
 			}
+			time.Sleep(5 * time.Second)
 		}
-		response, err = me.client.Get(ctx, id)
-		retries++
-		if retries > maxConfirmationRetries {
-			break
-		}
-		if shutdown.System.Stopped() {
+
+		_, err = me.client.Get(ctx, id)
+		if apiErr, ok := errors.AsType[coreapi.APIError](err); ok && apiErr.StatusCode == 404 {
 			return nil
 		}
-		if response.StatusCode == 404 {
-			return nil
-		}
-		time.Sleep(5 * time.Second)
 	}
 	return err
 }
