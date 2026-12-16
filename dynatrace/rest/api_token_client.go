@@ -88,6 +88,7 @@ func CreateAPITokenClient(ctx context.Context, classicURL string, apiToken strin
 		WithUserAgent(version.UserAgent()).
 		WithClassicURL(classicURL).
 		WithAccessToken(apiToken).
+		WithCustomHeaders(map[string]string{"Accept": "application/json; charset=utf-8"}).
 		WithHTTPListener(logging.HTTPListener("classic")).
 		WithRetryOptions(defaultRetryOptions).
 		CreateClassicClientWithContext(ctx)
