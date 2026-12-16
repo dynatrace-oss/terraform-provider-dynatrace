@@ -24,6 +24,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"slices"
 	"strings"
 	"testing"
 
@@ -146,6 +147,23 @@ func TestApiTokenClient(t *testing.T) {
 		req := client.Get(t.Context(), endpoint)
 		err = req.Finish()
 		assert.NoError(t, err)
+	})
+
+	t.Run("Sends JSON Accept header", func(t *testing.T) {
+		var acceptHeaders []string
+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			acceptHeaders = append(acceptHeaders, r.Header.Get("Accept"))
+			_, _ = w.Write([]byte("{}"))
+		}))
+		t.Cleanup(server.Close)
+
+		client := rest.APITokenClient(createMockClientSet(t, &rest.Credentials{ClassicEnvironmentURL: server.URL, Token: mockToken}))
+		require.NoError(t, client.Get(t.Context(), endpoint).Finish())
+		require.NoError(t, client.Post(t.Context(), endpoint, struct{}{}).Finish())
+		require.NoError(t, client.Put(t.Context(), endpoint, struct{}{}).Finish())
+		require.NoError(t, client.Delete(t.Context(), endpoint).Finish())
+
+		assert.Equal(t, slices.Repeat([]string{"application/json; charset=utf-8"}, 4), acceptHeaders)
 	})
 
 	t.Run("Errors on empty env URL", func(t *testing.T) {
