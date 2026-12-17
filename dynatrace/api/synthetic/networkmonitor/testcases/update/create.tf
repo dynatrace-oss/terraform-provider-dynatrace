@@ -56,10 +56,11 @@ resource "dynatrace_synthetic_v2_network_monitor" "tcp" {
     }
   }
   outage_handling {
-    global_outages                           = true
-    local_outages                            = true
-    local_consecutive_outage_count_threshold = 3
-    local_location_outage_count_threshold    = 1
+    global_outages                            = true
+    global_consecutive_outage_count_threshold = 1
+    local_outages                             = true
+    local_consecutive_outage_count_threshold  = 3
+    local_location_outage_count_threshold     = 1
   }
   security_context = ["context-a"]
 }
