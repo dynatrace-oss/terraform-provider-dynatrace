@@ -50,21 +50,21 @@ func (me *Constraints) UnmarshalHCL(decoder hcl.Decoder) error {
 }
 
 type Constraint struct {
-	Properties map[string]string `json:"properties"` // Key/value pairs of constraint properties
-	Type       string            `json:"type"`       // Constraint type
+	Properties map[string]string `json:"properties"` // Key/value pairs of constraint properties, most constraint types use `operator` and `value`
+	Type       string            `json:"type"`       // Constraint type, allowed values depend on the step or request context
 }
 
 func (me *Constraint) Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
 		"properties": {
 			Type:        schema.TypeMap,
-			Description: "Key/value pairs of constraint properties",
+			Description: "Key/value pairs of constraint properties. Most constraint types use the keys `operator` and `value`. Some protocol-specific constraints use additional keys, for example `DNS_STATUS_CODE` can use `status`",
 			Required:    true,
 			Elem:        &schema.Schema{Type: schema.TypeString},
 		},
 		"type": {
 			Type:        schema.TypeString,
-			Description: "Constraint type",
+			Description: "Constraint type. Allowed values depend on the step or request context. Step constraints: `SUCCESS_RATE_PERCENT`. Request configuration constraints are specific to the request type, for example `ICMP_SUCCESS_RATE_PERCENT` (ICMP) and `DNS_STATUS_CODE` (DNS)",
 			Required:    true,
 		},
 	}
