@@ -49,7 +49,8 @@ func (me *TagsWithSourceInfo) UnmarshalHCL(decoder hcl.Decoder) error {
 	return nil
 }
 
-// Tag with source of a Dynatrace entity
+// Tag with source of a Dynatrace entity.
+// `source` and `context` are not part of the schema: the API only accepts one value (`USER` and `CONTEXTLESS`) or none, so a static value in the schema would be pointless.
 type TagWithSourceInfo struct {
 	Source  *TagSource `json:"source,omitempty"`  // The source of the tag, possible values: `AUTO`, `RULE_BASED` or `USER`
 	Context *string    `json:"context,omitempty"` // The origin of the tag, such as AWS or Cloud Foundry.\n\nCustom tags use the CONTEXTLESS value
