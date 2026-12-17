@@ -43,6 +43,7 @@ func (me *Thresholds) UnmarshalHCL(decoder hcl.Decoder) error {
 	return decoder.DecodeSlice("threshold", me)
 }
 
+// The API doesn't support `type` for network availability monitors and never returns it, so it is not part of the schema
 type Threshold struct {
 	Aggregation       *Aggregation `json:"aggregation,omitempty"`       // Aggregation type, possible values: `AVG`, `MAX`, `MIN`
 	DealertingSamples *int32       `json:"dealertingSamples,omitempty"` // Number of most recent non-violating request executions that closes the problem
@@ -81,8 +82,7 @@ func (me *Threshold) Schema() map[string]*schema.Schema {
 		"threshold": {
 			Type:        schema.TypeFloat,
 			Description: "Notify if monitor request takes longer than X milliseconds to execute",
-			Optional:    true,
-			Default:     100,
+			Required:    true,
 		},
 		"violating_samples": {
 			Type:        schema.TypeInt,

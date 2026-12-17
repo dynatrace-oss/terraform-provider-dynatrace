@@ -98,6 +98,7 @@ func (me *Step) Schema() map[string]*schema.Schema {
 }
 
 func (me Step) MarshalHCL(properties hcl.Properties) error {
+	// The API requires at least one request per step, an empty one is sent when none is configured (see UnmarshalHCL)
 	if len(me.RequestConfigurations) == 1 && len(me.RequestConfigurations[0].Constraints) == 0 {
 		me.RequestConfigurations = RequestConfigurations{}
 	}

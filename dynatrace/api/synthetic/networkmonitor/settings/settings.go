@@ -96,6 +96,7 @@ func (me *Settings) Schema() map[string]*schema.Schema {
 			Type:        schema.TypeInt,
 			Description: "Frequency of the monitor, in minutes",
 			Optional:    true,
+			Default:     1,
 		},
 		"locations": {
 			Type:        schema.TypeSet,
