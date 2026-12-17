@@ -55,7 +55,6 @@ func TestGet(t *testing.T) {
 			Name:             "my monitor",
 			Type:             monitor.MonitorTypes.NetworkAvailability,
 			Enabled:          true,
-			ExternalID:       new("my-external-id"),
 			Locations:        []string{"SYNTHETIC_LOCATION-1"},
 			SecurityContext:  []string{"ctx"},
 			PrimaryGrailTags: common.PrimaryGrailTags{{Key: "team", Value: "synthetic"}},
@@ -78,7 +77,6 @@ func TestGet(t *testing.T) {
 		require.NoError(t, networkmonitor.ServiceWithClient(client).Get(t.Context(), monitorID, &result))
 
 		assert.Equal(t, "my monitor", result.Name)
-		assert.Equal(t, "my-external-id", *result.ExternalID)
 		assert.Equal(t, []string{"ctx"}, result.SecurityContext)
 		assert.Equal(t, []string{"SYNTHETIC_LOCATION-1"}, result.Locations)
 		require.Len(t, result.PrimaryGrailTags, 1)

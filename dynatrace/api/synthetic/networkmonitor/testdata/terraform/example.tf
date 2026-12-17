@@ -7,7 +7,6 @@ resource "dynatrace_synthetic_v2_network_monitor" "dns" {
   description   = "This is an example DNS test"
   enabled       = false
   frequency_min = 15
-  external_id   = "#name#"
   locations     = [data.dynatrace_synthetic_v2_location.location.id]
   outage_handling {
     global_consecutive_outage_count_threshold = 1

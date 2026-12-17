@@ -27,7 +27,6 @@ import (
 type Settings struct {
 	Description           *string                       `json:"description,omitempty"`           // Description of the monitor
 	Enabled               bool                          `json:"enabled"`                         // If true, the monitor is enabled
-	ExternalID            *string                       `json:"externalId,omitempty"`            // Stable identifier used by configuration-as-code tools
 	FrequencyMin          *int64                        `json:"frequencyMin,omitempty"`          // Frequency of the monitor, in minutes
 	Locations             []string                      `json:"locations"`                       // The locations to which the monitor is assigned
 	Name                  string                        `json:"name"`                            // Name of the monitor
@@ -52,11 +51,6 @@ func (me *Settings) Schema() map[string]*schema.Schema {
 			Description: "If true, the monitor is enabled",
 			Optional:    true,
 			Default:     true,
-		},
-		"external_id": {
-			Type:        schema.TypeString,
-			Description: "Stable identifier used by configuration-as-code tools to manage this monitor across environments. Unique per environment",
-			Optional:    true,
 		},
 		"frequency_min": {
 			Type:        schema.TypeInt,
@@ -130,7 +124,6 @@ func (me *Settings) MarshalHCL(properties hcl.Properties) error {
 	return properties.EncodeAll(map[string]any{
 		"description":            me.Description,
 		"enabled":                me.Enabled,
-		"external_id":            me.ExternalID,
 		"frequency_min":          me.FrequencyMin,
 		"locations":              me.Locations,
 		"name":                   me.Name,
@@ -148,7 +141,6 @@ func (me *Settings) UnmarshalHCL(decoder hcl.Decoder) error {
 	return decoder.DecodeAll(map[string]any{
 		"description":            &me.Description,
 		"enabled":                &me.Enabled,
-		"external_id":            &me.ExternalID,
 		"frequency_min":          &me.FrequencyMin,
 		"locations":              &me.Locations,
 		"name":                   &me.Name,

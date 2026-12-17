@@ -35,7 +35,6 @@ func rawSettings() map[string]any {
 		"name":          "my monitor",
 		"enabled":       true,
 		"description":   "desc",
-		"external_id":   "ext-1",
 		"frequency_min": 5,
 		"locations":     []any{"SYNTHETIC_LOCATION-1"},
 		"steps": []any{map[string]any{
@@ -70,7 +69,6 @@ func TestSettings_UnmarshalHCL(t *testing.T) {
 	assert.True(t, settings.Enabled)
 	assert.Equal(t, "my monitor", settings.Name)
 	assert.Equal(t, "desc", *settings.Description)
-	assert.Equal(t, "ext-1", *settings.ExternalID)
 	assert.EqualValues(t, 5, *settings.FrequencyMin)
 	assert.Equal(t, []string{"SYNTHETIC_LOCATION-1"}, settings.Locations)
 
@@ -96,7 +94,6 @@ func TestSettings_JSONUsesAPIFieldNames(t *testing.T) {
 	var result map[string]any
 	require.NoError(t, json.Unmarshal(data, &result))
 	assert.Equal(t, "NETWORK_AVAILABILITY", result["type"])
-	assert.Equal(t, "ext-1", result["externalId"])
 	assert.EqualValues(t, 5, result["frequencyMin"])
 	assert.Equal(t, []any{"SYNTHETIC_LOCATION-1"}, result["locations"])
 	assert.NotContains(t, result, "outageHandling")
