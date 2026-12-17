@@ -27,13 +27,22 @@ import (
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/rest"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/settings"
 
+	coreapi "github.com/dynatrace/dynatrace-configuration-as-code-core/api"
 	"github.com/dynatrace/dynatrace-configuration-as-code-core/clients/synthetic"
 )
 
 const SchemaID = "platform:synthetic:monitors:network"
 
+type monitorsClient interface {
+	ListMonitors(ctx context.Context, opts synthetic.ListMonitorsOptions) (coreapi.ListResponse, error)
+	GetMonitor(ctx context.Context, id string) (coreapi.Response, error)
+	CreateMonitor(ctx context.Context, body []byte) (coreapi.Response, error)
+	UpdateMonitor(ctx context.Context, id string, body []byte) (coreapi.Response, error)
+	DeleteMonitor(ctx context.Context, id string) error
+}
+
 type service struct {
-	client *synthetic.Client
+	client monitorsClient
 }
 
 func Service(clientSet rest.ClientSet) (settings.CRUDService[*monitor.Settings], error) {
@@ -41,7 +50,11 @@ func Service(clientSet rest.ClientSet) (settings.CRUDService[*monitor.Settings],
 	if err != nil {
 		return nil, err
 	}
-	return &service{synthetic.NewClient(client)}, nil
+	return ServiceWithClient(synthetic.NewClient(client)), nil
+}
+
+func ServiceWithClient(client monitorsClient) settings.CRUDService[*monitor.Settings] {
+	return &service{client}
 }
 
 // SkipReadAfterWrite skips the GET after create/update, as the API is eventually consistent and would return incomplete data (e.g. missing tags).

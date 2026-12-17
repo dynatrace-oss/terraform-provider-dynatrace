@@ -20,26 +20,27 @@
 package networkmonitor_test
 
 import (
-	"net/http"
-	"net/http/httptest"
+	"context"
+	"encoding/json"
 	"testing"
 
+	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/common"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/networkmonitor"
 	monitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/networkmonitor/settings"
-	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/rest"
 	testing2 "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/testing"
+	coreapi "github.com/dynatrace/dynatrace-configuration-as-code-core/api"
+	"github.com/dynatrace/dynatrace-configuration-as-code-core/clients/synthetic"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
-const monitorsPath = "/platform/synthetic/v1/monitors"
+const monitorID = "NETWORK-AVAILABILITY-MONITOR-1"
 
-func clientSet(t *testing.T, serverURL string) *testing2.MockClientSet {
-	platformClient, err := rest.CreatePlatformClient(t.Context(), serverURL, &rest.Credentials{
-		Platform: rest.PlatformCredentials{EnvironmentURL: serverURL, PlatformToken: "token"},
-	})
+func mustMarshal(t *testing.T, v any) []byte {
+	t.Helper()
+	data, err := json.Marshal(v)
 	require.NoError(t, err)
-	return &testing2.MockClientSet{PlatformClientValue: platformClient}
+	return data
 }
 
 func TestServiceCreationFailsIfClientUnavailable(t *testing.T) {
@@ -50,34 +51,31 @@ func TestServiceCreationFailsIfClientUnavailable(t *testing.T) {
 
 func TestGet(t *testing.T) {
 	t.Run("Maps the response and drops tags that are not set by the user", func(t *testing.T) {
-		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			require.Equal(t, http.MethodGet, r.Method)
-			require.Equal(t, monitorsPath+"/NETWORK-AVAILABILITY-MONITOR-1", r.URL.Path)
-			w.Write([]byte(`{
-				"id": "NETWORK-AVAILABILITY-MONITOR-1",
-				"name": "my monitor",
-				"type": "NETWORK_AVAILABILITY",
-				"enabled": true,
-				"externalId": "my-external-id",
-				"locations": ["SYNTHETIC_LOCATION-1"],
-				"securityContext": ["ctx"],
-				"primaryGrailTags": [{"key": "team", "value": "synthetic"}],
-				"outageHandling": {"globalOutages": true, "globalConsecutiveOutageCountThreshold": 1, "localOutages": false},
-				"tags": [
-					{"key": "user-tag", "value": "v", "context": "CONTEXTLESS", "source": "USER"},
-					{"key": "rule-tag", "value": "v", "context": "CONTEXTLESS", "source": "RULE_BASED"},
-					{"key": "auto-tag", "source": "AUTO"}
-				],
-				"steps": [{"name": "s", "requestType": "ICMP", "properties": {}, "constraints": [], "requestConfigurations": []}]
-			}`))
-		}))
-		defer server.Close()
-
-		service, err := networkmonitor.Service(clientSet(t, server.URL))
-		require.NoError(t, err)
+		response := monitor.Settings{
+			Name:             "my monitor",
+			Type:             monitor.MonitorTypes.NetworkAvailability,
+			Enabled:          true,
+			ExternalID:       new("my-external-id"),
+			Locations:        []string{"SYNTHETIC_LOCATION-1"},
+			SecurityContext:  []string{"ctx"},
+			PrimaryGrailTags: common.PrimaryGrailTags{{Key: "team", Value: "synthetic"}},
+			OutageHandling:   &common.OutageHandling{GlobalOutages: true, GlobalConsecutiveOutageCountThreshold: new(1)},
+			Tags: common.TagsWithSourceInfo{
+				{Key: "user-tag", Value: new("v"), Context: new("CONTEXTLESS"), Source: &common.TagSources.User},
+				{Key: "rule-tag", Value: new("v"), Context: new("CONTEXTLESS"), Source: &common.TagSources.RuleBased},
+				{Key: "auto-tag", Source: &common.TagSources.Auto},
+			},
+			Steps: monitor.Steps{{Name: "s", RequestType: monitor.RequestTypes.ICMP}},
+		}
+		client := &testing2.MockSyntheticMonitorsClient{
+			GetMonitorFn: func(_ context.Context, id string) (coreapi.Response, error) {
+				require.Equal(t, monitorID, id)
+				return coreapi.Response{Data: mustMarshal(t, response)}, nil
+			},
+		}
 
 		var result monitor.Settings
-		require.NoError(t, service.Get(t.Context(), "NETWORK-AVAILABILITY-MONITOR-1", &result))
+		require.NoError(t, networkmonitor.ServiceWithClient(client).Get(t.Context(), monitorID, &result))
 
 		assert.Equal(t, "my monitor", result.Name)
 		assert.Equal(t, "my-external-id", *result.ExternalID)
@@ -90,50 +88,73 @@ func TestGet(t *testing.T) {
 		require.Len(t, result.Tags, 1)
 		assert.Equal(t, "user-tag", result.Tags[0].Key)
 	})
+
+	t.Run("Returns the client error", func(t *testing.T) {
+		client := &testing2.MockSyntheticMonitorsClient{
+			GetMonitorFn: func(context.Context, string) (coreapi.Response, error) {
+				return coreapi.Response{}, assert.AnError
+			},
+		}
+		err := networkmonitor.ServiceWithClient(client).Get(t.Context(), monitorID, &monitor.Settings{})
+		require.ErrorIs(t, err, assert.AnError)
+	})
 }
 
 func TestList(t *testing.T) {
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		require.Equal(t, http.MethodGet, r.Method)
-		require.Equal(t, monitorsPath, r.URL.Path)
-		require.Equal(t, "type(NETWORK_AVAILABILITY)", r.URL.Query().Get("monitor-selector"))
-		w.Write([]byte(`{"monitors": [
-			{"id": "NETWORK-AVAILABILITY-MONITOR-1", "name": "one", "type": "NETWORK_AVAILABILITY", "enabled": true},
-			{"id": "NETWORK-AVAILABILITY-MONITOR-2", "name": "two", "type": "NETWORK_AVAILABILITY", "enabled": false}
-		]}`))
-	}))
-	defer server.Close()
+	var gotOpts synthetic.ListMonitorsOptions
+	client := &testing2.MockSyntheticMonitorsClient{
+		ListMonitorsFn: func(_ context.Context, opts synthetic.ListMonitorsOptions) (coreapi.ListResponse, error) {
+			gotOpts = opts
+			return coreapi.ListResponse{Objects: [][]byte{
+				mustMarshal(t, map[string]any{"id": "NETWORK-AVAILABILITY-MONITOR-1", "name": "one"}),
+				mustMarshal(t, map[string]any{"id": "NETWORK-AVAILABILITY-MONITOR-2", "name": "two"}),
+			}}, nil
+		},
+	}
 
-	service, err := networkmonitor.Service(clientSet(t, server.URL))
+	stubs, err := networkmonitor.ServiceWithClient(client).List(t.Context())
 	require.NoError(t, err)
 
-	stubs, err := service.List(t.Context())
-	require.NoError(t, err)
+	assert.Equal(t, "type(NETWORK_AVAILABILITY)", gotOpts.MonitorSelector)
 	require.Len(t, stubs, 2)
 	assert.Equal(t, "NETWORK-AVAILABILITY-MONITOR-1", stubs[0].ID)
 	assert.Equal(t, "one", stubs[0].Name)
 }
 
-func TestUpdateAndDelete(t *testing.T) {
-	var methods []string
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		methods = append(methods, r.Method+" "+r.URL.Path)
-		if r.Method == http.MethodPut {
-			w.Write([]byte(`{"id": "NETWORK-AVAILABILITY-MONITOR-1"}`))
-			return
-		}
-		w.WriteHeader(http.StatusNoContent)
-	}))
-	defer server.Close()
+func TestCreate(t *testing.T) {
+	var gotBody []byte
+	client := &testing2.MockSyntheticMonitorsClient{
+		CreateMonitorFn: func(_ context.Context, body []byte) (coreapi.Response, error) {
+			gotBody = body
+			return coreapi.Response{Data: mustMarshal(t, map[string]any{"id": monitorID})}, nil
+		},
+	}
+	settings := &monitor.Settings{Name: "n", Type: monitor.MonitorTypes.NetworkAvailability}
 
-	service, err := networkmonitor.Service(clientSet(t, server.URL))
+	stub, err := networkmonitor.ServiceWithClient(client).Create(t.Context(), settings)
 	require.NoError(t, err)
 
-	require.NoError(t, service.Update(t.Context(), "NETWORK-AVAILABILITY-MONITOR-1", &monitor.Settings{Name: "n", Type: monitor.MonitorTypes.NetworkAvailability}))
-	require.NoError(t, service.Delete(t.Context(), "NETWORK-AVAILABILITY-MONITOR-1"))
+	assert.Equal(t, monitorID, stub.ID)
+	assert.Equal(t, "n", stub.Name)
+	assert.JSONEq(t, string(mustMarshal(t, settings)), string(gotBody))
+}
 
-	assert.Equal(t, []string{
-		"PUT " + monitorsPath + "/NETWORK-AVAILABILITY-MONITOR-1",
-		"DELETE " + monitorsPath + "/NETWORK-AVAILABILITY-MONITOR-1",
-	}, methods)
+func TestUpdateAndDelete(t *testing.T) {
+	var calls []string
+	client := &testing2.MockSyntheticMonitorsClient{
+		UpdateMonitorFn: func(_ context.Context, id string, _ []byte) (coreapi.Response, error) {
+			calls = append(calls, "update "+id)
+			return coreapi.Response{}, nil
+		},
+		DeleteMonitorFn: func(_ context.Context, id string) error {
+			calls = append(calls, "delete "+id)
+			return nil
+		},
+	}
+	service := networkmonitor.ServiceWithClient(client)
+
+	require.NoError(t, service.Update(t.Context(), monitorID, &monitor.Settings{Name: "n", Type: monitor.MonitorTypes.NetworkAvailability}))
+	require.NoError(t, service.Delete(t.Context(), monitorID))
+
+	assert.Equal(t, []string{"update " + monitorID, "delete " + monitorID}, calls)
 }
