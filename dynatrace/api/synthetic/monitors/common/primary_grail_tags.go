@@ -56,14 +56,12 @@ type PrimaryGrailTag struct {
 func (me *PrimaryGrailTag) Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
 		"key": {
-			Type:        schema.TypeString,
-			Description: "Tag key, 1 to 50 characters",
-			Required:    true,
+			Type:     schema.TypeString,
+			Required: true,
 		},
 		"value": {
-			Type:        schema.TypeString,
-			Description: "Tag value, 1 to 200 characters",
-			Required:    true,
+			Type:     schema.TypeString,
+			Required: true,
 		},
 	}
 }
