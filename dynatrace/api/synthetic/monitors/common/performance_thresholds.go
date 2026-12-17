@@ -31,7 +31,7 @@ func (me *PerformanceThresholds) Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
 		"enabled": {
 			Type:        schema.TypeBool,
-			Description: "Performance threshold is enabled (true) or disabled (false)",
+			Description: "Performance threshold is enabled (`true`) or disabled (`false`)",
 			Optional:    true,
 			Default:     true,
 		},

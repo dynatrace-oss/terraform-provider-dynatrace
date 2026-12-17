@@ -72,14 +72,14 @@ func (me *Settings) Schema() map[string]*schema.Schema {
 		},
 		"primary_grail_tags": {
 			Type:        schema.TypeList,
-			Description: "Primary Grail tags as key-value pairs. Up to 20 tags. Only available for SaaS",
+			Description: "Primary Grail tags as key-value pairs. Up to 20 tags",
 			Optional:    true,
 			MaxItems:    1,
 			Elem:        &schema.Resource{Schema: new(common.PrimaryGrailTags).Schema()},
 		},
 		"security_context": {
 			Type:        schema.TypeSet,
-			Description: "Security context as a set of strings. Up to 10 values, max 200 characters per value. Only available for SaaS",
+			Description: "Security context as a set of strings. Up to 10 values, max 200 characters per value.",
 			Optional:    true,
 			MaxItems:    10,
 			Elem:        &schema.Schema{Type: schema.TypeString},

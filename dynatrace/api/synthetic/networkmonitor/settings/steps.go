@@ -62,7 +62,7 @@ func (me *Step) Schema() map[string]*schema.Schema {
 		},
 		"request_type": {
 			Type:        schema.TypeString,
-			Description: "Request type, possible values `ICMP`, `TCP`, `DNS`, `TRACEROUTE`",
+			Description: "Request type. Possible values are `ICMP`, `TCP`, `DNS`, and `TRACEROUTE`",
 			Required:    true,
 		},
 		"target_list": {

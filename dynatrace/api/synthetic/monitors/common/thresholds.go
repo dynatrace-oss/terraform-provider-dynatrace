@@ -56,7 +56,7 @@ func (me *Threshold) Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
 		"aggregation": {
 			Type:        schema.TypeString,
-			Description: "Aggregation type, possible values: `AVG`, `MAX`, `MIN`",
+			Description: "Aggregation type. Possible values are `AVG`, `MAX`, and `MIN`",
 			Optional:    true,
 			Default:     "AVG",
 		},
