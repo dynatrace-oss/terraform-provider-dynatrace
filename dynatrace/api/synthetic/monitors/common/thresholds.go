@@ -49,7 +49,7 @@ type Threshold struct {
 	DealertingSamples *int32       `json:"dealertingSamples,omitempty"` // Number of most recent non-violating request executions that closes the problem
 	Samples           *int32       `json:"samples,omitempty"`           // Number of request executions in analyzed sliding window (sliding window size)
 	StepIndex         int32        `json:"stepIndex"`                   // Specify the step's index to which a threshold applies
-	Threshold         *float64     `json:"threshold,omitempty"`         // Notify if monitor request takes longer than X milliseconds to execute
+	Threshold         *float64     `json:"threshold,omitempty"`         // Notify if monitor request takes longer than X time units to execute. The time unit depends on the monitor type
 	ViolatingSamples  *int32       `json:"violatingSamples,omitempty"`  // Number of violating request executions in analyzed sliding window
 }
 
@@ -81,7 +81,7 @@ func (me *Threshold) Schema() map[string]*schema.Schema {
 		},
 		"threshold": {
 			Type:        schema.TypeFloat,
-			Description: "Notify if monitor request takes longer than X milliseconds to execute",
+			Description: "Notify if monitor request takes longer than X time units to execute. The time unit depends on the monitor type",
 			Required:    true,
 		},
 		"violating_samples": {
