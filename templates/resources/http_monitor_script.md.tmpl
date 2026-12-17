@@ -1,12 +1,14 @@
 ---
 layout: ""
 page_title: "dynatrace_http_monitor_script Resource - terraform-provider-dynatrace"
-subcategory: "HTTP Monitors"
+subcategory: "Deprecated"
 description: |-
   The resource `dynatrace_http_monitor_script` covers configuration for HTTP monitor scripts
 ---
 
 # dynatrace_http_monitor_script (Resource)
+
+!> This resource has been deprecated, please use [dynatrace_synthetic_v2_http_monitor](https://registry.terraform.io/providers/dynatrace-oss/dynatrace/latest/docs/resources/synthetic_v2_http_monitor) instead.
 
 -> This resource allows you to manage the script of your HTTP monitor separately from the `dynatrace_http_monitor` resource. To utilize this resource, please omit the `script` block and set `no_script=true` in your `dynatrace_http_monitor` resource.
 

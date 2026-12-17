@@ -18,6 +18,7 @@
 package settings
 
 import (
+	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/common"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/terraform/hcl"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 )
@@ -49,7 +50,7 @@ func (me *RequestConfigurations) UnmarshalHCL(decoder hcl.Decoder) error {
 }
 
 type RequestConfiguration struct {
-	Constraints Constraints `json:"constraints,omitempty"` // Request constraints
+	Constraints common.Constraints `json:"constraints,omitempty"` // Request constraints
 }
 
 func (me *RequestConfiguration) Schema() map[string]*schema.Schema {
@@ -59,7 +60,7 @@ func (me *RequestConfiguration) Schema() map[string]*schema.Schema {
 			Description: "Request constraints",
 			Optional:    true,
 			MinItems:    1,
-			Elem:        &schema.Resource{Schema: new(Constraints).Schema()},
+			Elem:        &schema.Resource{Schema: new(common.Constraints).Schema()},
 		},
 	}
 }

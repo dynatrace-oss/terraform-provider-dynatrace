@@ -46,6 +46,7 @@ func (me *OutageHandling) Schema() map[string]*schema.Schema {
 			Type:        schema.TypeBool,
 			Description: "Generate a problem and send an alert when the monitor is unavailable at all configured locations",
 			Optional:    true,
+			Default:     true,
 		},
 		"local_consecutive_outage_count_threshold": {
 			Type:        schema.TypeInt,
