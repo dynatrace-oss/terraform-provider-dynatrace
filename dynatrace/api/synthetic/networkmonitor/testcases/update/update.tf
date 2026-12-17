@@ -34,22 +34,25 @@ resource "dynatrace_synthetic_v2_network_monitor" "tcp" {
       value = "Value1"
     }
     tag {
-      key   = "Key3"
-      value = "Value3"
+      key   = "Key2"
+      value = "Value2"
     }
   }
   primary_grail_tags {
     tag {
       key   = "team"
-      value = "synthetic-updated"
+      value = "synthetic"
+    }
+    tag {
+      key   = "env"
+      value = "test"
     }
   }
   performance_thresholds {
     enabled = true
     thresholds {
       threshold {
-        threshold   = 200
-        aggregation = "MAX"
+        threshold = 100
       }
     }
   }
