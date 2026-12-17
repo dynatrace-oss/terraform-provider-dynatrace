@@ -14,6 +14,13 @@ data "dynatrace_synthetic_v2_location" "by_id" {
   id = dynatrace_synthetic_v2_location.example.id
 }
 
+# Newly created locations don't show up in the location list immediately.
+resource "time_sleep" "wait_for_location_list" {
+  depends_on      = [dynatrace_synthetic_v2_location.example]
+  create_duration = "10s"
+}
+
 data "dynatrace_synthetic_v2_location" "by_name" {
-  name = dynatrace_synthetic_v2_location.example.name
+  name       = dynatrace_synthetic_v2_location.example.name
+  depends_on = [time_sleep.wait_for_location_list]
 }

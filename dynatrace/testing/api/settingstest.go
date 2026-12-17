@@ -50,6 +50,9 @@ type TestAccOptions struct {
 	Check func(s *terraform.State) error
 }
 
+// TimeProvider for using artificial sleeps for eventual consistency issues
+var TimeProvider = map[string]resource.ExternalProvider{"time": {Source: "hashicorp/time"}}
+
 // AccEnvsGiven requires that the environment variables TF_ACC and DYNATRACE_ENV_URL are set for acceptance tests.
 // If either of these environment variables is not set, the test will be skipped and the function will not return.
 func AccEnvsGiven(t *testing.T) {
