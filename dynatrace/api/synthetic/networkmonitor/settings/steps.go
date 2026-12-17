@@ -44,37 +44,27 @@ func (me *Steps) UnmarshalHCL(decoder hcl.Decoder) error {
 }
 
 type Step struct {
-	Name                  string                `json:"name"`                   // Step name
-	RequestType           RequestType           `json:"requestType"`            // Request type, possible values `ICMP`, `TCP`, `DNS`, `TRACEROUTE`
-	TargetList            []string              `json:"targetList"`             // Target list
-	TargetFilter          *string               `json:"targetFilter,omitempty"` // Target filter
-	Properties            map[string]string     `json:"properties"`             // Key/value pairs of properties which apply to all requests in the step
 	Constraints           Constraints           `json:"constraints"`            // The list of constraints which apply to all requests in the step
+	Name                  string                `json:"name"`                   // Step name
+	Properties            map[string]string     `json:"properties"`             // Key/value pairs of properties which apply to all requests in the step
 	RequestConfigurations RequestConfigurations `json:"requestConfigurations"`  // Request configurations
+	RequestType           RequestType           `json:"requestType"`            // Request type, possible values `ICMP`, `TCP`, `DNS`, `TRACEROUTE`
+	TargetFilter          *string               `json:"targetFilter,omitempty"` // Target filter
+	TargetList            []string              `json:"targetList"`             // Target list
 }
 
 func (me *Step) Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
+		"constraints": {
+			Type:        schema.TypeList,
+			Description: "The list of constraints which apply to all requests in the step",
+			Required:    true,
+			Elem:        &schema.Resource{Schema: new(Constraints).Schema()},
+		},
 		"name": {
 			Type:        schema.TypeString,
 			Description: "Step name",
 			Required:    true,
-		},
-		"request_type": {
-			Type:        schema.TypeString,
-			Description: "Request type. Possible values are `ICMP`, `TCP`, `DNS`, and `TRACEROUTE`",
-			Required:    true,
-		},
-		"target_list": {
-			Type:        schema.TypeSet,
-			Description: "Target list",
-			Required:    true,
-			Elem:        &schema.Schema{Type: schema.TypeString},
-		},
-		"target_filter": {
-			Type:        schema.TypeString,
-			Description: "Target filter",
-			Optional:    true,
 		},
 		"properties": {
 			Type:        schema.TypeMap,
@@ -82,17 +72,27 @@ func (me *Step) Schema() map[string]*schema.Schema {
 			Required:    true,
 			Elem:        &schema.Schema{Type: schema.TypeString},
 		},
-		"constraints": {
-			Type:        schema.TypeList,
-			Description: "The list of constraints which apply to all requests in the step",
-			Required:    true,
-			Elem:        &schema.Resource{Schema: new(Constraints).Schema()},
-		},
 		"request_configurations": {
 			Type:        schema.TypeList,
 			Description: "Request configurations",
 			Optional:    true,
 			Elem:        &schema.Resource{Schema: new(RequestConfigurations).Schema()},
+		},
+		"request_type": {
+			Type:        schema.TypeString,
+			Description: "Request type. Possible values are `ICMP`, `TCP`, `DNS`, and `TRACEROUTE`",
+			Required:    true,
+		},
+		"target_filter": {
+			Type:        schema.TypeString,
+			Description: "Target filter",
+			Optional:    true,
+		},
+		"target_list": {
+			Type:        schema.TypeSet,
+			Description: "Target list",
+			Required:    true,
+			Elem:        &schema.Schema{Type: schema.TypeString},
 		},
 	}
 }
@@ -104,25 +104,25 @@ func (me Step) MarshalHCL(properties hcl.Properties) error {
 	}
 
 	return properties.EncodeAll(map[string]any{
-		"name":                   me.Name,
-		"request_type":           me.RequestType,
-		"target_list":            me.TargetList,
-		"target_filter":          me.TargetFilter,
-		"properties":             me.Properties,
 		"constraints":            me.Constraints,
+		"name":                   me.Name,
+		"properties":             me.Properties,
 		"request_configurations": me.RequestConfigurations,
+		"request_type":           me.RequestType,
+		"target_filter":          me.TargetFilter,
+		"target_list":            me.TargetList,
 	})
 }
 
 func (me *Step) UnmarshalHCL(decoder hcl.Decoder) error {
 	err := decoder.DecodeAll(map[string]any{
-		"name":                   &me.Name,
-		"request_type":           &me.RequestType,
-		"target_list":            &me.TargetList,
-		"target_filter":          &me.TargetFilter,
-		"properties":             &me.Properties,
 		"constraints":            &me.Constraints,
+		"name":                   &me.Name,
+		"properties":             &me.Properties,
 		"request_configurations": &me.RequestConfigurations,
+		"request_type":           &me.RequestType,
+		"target_filter":          &me.TargetFilter,
+		"target_list":            &me.TargetList,
 	})
 
 	if len(me.RequestConfigurations) == 0 {

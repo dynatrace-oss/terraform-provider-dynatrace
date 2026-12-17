@@ -25,50 +25,74 @@ import (
 
 // Settings is a network availability (ICMP, TCP, DNS, traceroute) monitor of the Synthetic platform API.
 type Settings struct {
-	Enabled               bool                          `json:"enabled"`                         // If true, the monitor is enabled
-	Name                  string                        `json:"name"`                            // Name of the monitor
-	Type                  MonitorType                   `json:"type"`                            // Always `NETWORK_AVAILABILITY`, not exposed in the schema
 	Description           *string                       `json:"description,omitempty"`           // Description of the monitor
+	Enabled               bool                          `json:"enabled"`                         // If true, the monitor is enabled
 	ExternalID            *string                       `json:"externalId,omitempty"`            // Stable identifier used by configuration-as-code tools
-	Tags                  common.TagsWithSourceInfo     `json:"tags,omitempty"`                  // A set of tags assigned to the monitor
+	FrequencyMin          *int64                        `json:"frequencyMin,omitempty"`          // Frequency of the monitor, in minutes
+	Locations             []string                      `json:"locations"`                       // The locations to which the monitor is assigned
+	Name                  string                        `json:"name"`                            // Name of the monitor
+	OutageHandling        *common.OutageHandling        `json:"outageHandling,omitempty"`        // Outage handling configuration
+	PerformanceThresholds *common.PerformanceThresholds `json:"performanceThresholds,omitempty"` // Performance thresholds configuration
 	PrimaryGrailTags      common.PrimaryGrailTags       `json:"primaryGrailTags,omitempty"`      // Primary Grail tags, up to 20
 	SecurityContext       []string                      `json:"securityContext,omitempty"`       // Security context, up to 10 values
 	Steps                 Steps                         `json:"steps"`                           // The steps of the monitor
-	FrequencyMin          *int64                        `json:"frequencyMin,omitempty"`          // Frequency of the monitor, in minutes
-	Locations             []string                      `json:"locations"`                       // The locations to which the monitor is assigned
-	OutageHandling        *common.OutageHandling        `json:"outageHandling,omitempty"`        // Outage handling configuration
-	PerformanceThresholds *common.PerformanceThresholds `json:"performanceThresholds,omitempty"` // Performance thresholds configuration
+	Tags                  common.TagsWithSourceInfo     `json:"tags,omitempty"`                  // A set of tags assigned to the monitor
+	Type                  MonitorType                   `json:"type"`                            // Always `NETWORK_AVAILABILITY`, not exposed in the schema
 }
 
 func (me *Settings) Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
+		"description": {
+			Type:        schema.TypeString,
+			Description: "Description of the monitor",
+			Optional:    true,
+		},
 		"enabled": {
 			Type:        schema.TypeBool,
 			Description: "If true, the monitor is enabled",
 			Optional:    true,
 			Default:     true,
 		},
-		"name": {
-			Type:        schema.TypeString,
-			Description: "Name of the monitor",
-			Required:    true,
-		},
-		"description": {
-			Type:        schema.TypeString,
-			Description: "Description of the monitor",
-			Optional:    true,
-		},
 		"external_id": {
 			Type:        schema.TypeString,
 			Description: "Stable identifier used by configuration-as-code tools to manage this monitor across environments. Unique per environment",
 			Optional:    true,
 		},
-		"tags": {
-			Type:        schema.TypeList,
-			Description: "A set of tags assigned to the monitor. Only tags with the source `USER` are managed, tags set by rules are ignored",
+		"frequency_min": {
+			Type:        schema.TypeInt,
+			Description: "Frequency of the monitor, in minutes",
 			Optional:    true,
+			Default:     1,
+		},
+		"locations": {
+			Type:        schema.TypeSet,
+			Description: "The locations to which the monitor is assigned",
+			Required:    true,
+			MinItems:    1,
+			Elem:        &schema.Schema{Type: schema.TypeString},
+		},
+		"name": {
+			Type:        schema.TypeString,
+			Description: "Name of the monitor",
+			Required:    true,
+		},
+		"outage_handling": {
+			Type:        schema.TypeList,
+			Description: "Outage handling configuration",
+			Optional:    true,
+			Elem:        &schema.Resource{Schema: new(common.OutageHandling).Schema()},
+			MinItems:    1,
 			MaxItems:    1,
-			Elem:        &schema.Resource{Schema: new(common.TagsWithSourceInfo).Schema()},
+			Computed:    true,
+		},
+		"performance_thresholds": {
+			Type:        schema.TypeList,
+			Description: "Performance thresholds configuration",
+			Optional:    true,
+			Elem:        &schema.Resource{Schema: new(common.PerformanceThresholds).Schema()},
+			MinItems:    1,
+			MaxItems:    1,
+			Computed:    true,
 		},
 		"primary_grail_tags": {
 			Type:        schema.TypeList,
@@ -92,71 +116,47 @@ func (me *Settings) Schema() map[string]*schema.Schema {
 			MaxItems:    1,
 			Elem:        &schema.Resource{Schema: new(Steps).Schema()},
 		},
-		"frequency_min": {
-			Type:        schema.TypeInt,
-			Description: "Frequency of the monitor, in minutes",
-			Optional:    true,
-			Default:     1,
-		},
-		"locations": {
-			Type:        schema.TypeSet,
-			Description: "The locations to which the monitor is assigned",
-			Required:    true,
-			MinItems:    1,
-			Elem:        &schema.Schema{Type: schema.TypeString},
-		},
-		"outage_handling": {
+		"tags": {
 			Type:        schema.TypeList,
-			Description: "Outage handling configuration",
+			Description: "A set of tags assigned to the monitor. Only tags with the source `USER` are managed, tags set by rules are ignored",
 			Optional:    true,
-			Elem:        &schema.Resource{Schema: new(common.OutageHandling).Schema()},
-			MinItems:    1,
 			MaxItems:    1,
-			Computed:    true,
-		},
-		"performance_thresholds": {
-			Type:        schema.TypeList,
-			Description: "Performance thresholds configuration",
-			Optional:    true,
-			Elem:        &schema.Resource{Schema: new(common.PerformanceThresholds).Schema()},
-			MinItems:    1,
-			MaxItems:    1,
-			Computed:    true,
+			Elem:        &schema.Resource{Schema: new(common.TagsWithSourceInfo).Schema()},
 		},
 	}
 }
 
 func (me *Settings) MarshalHCL(properties hcl.Properties) error {
 	return properties.EncodeAll(map[string]any{
-		"enabled":                me.Enabled,
-		"name":                   me.Name,
 		"description":            me.Description,
+		"enabled":                me.Enabled,
 		"external_id":            me.ExternalID,
-		"tags":                   me.Tags,
+		"frequency_min":          me.FrequencyMin,
+		"locations":              me.Locations,
+		"name":                   me.Name,
+		"outage_handling":        me.OutageHandling,
+		"performance_thresholds": me.PerformanceThresholds,
 		"primary_grail_tags":     me.PrimaryGrailTags,
 		"security_context":       me.SecurityContext,
 		"steps":                  me.Steps,
-		"frequency_min":          me.FrequencyMin,
-		"locations":              me.Locations,
-		"outage_handling":        me.OutageHandling,
-		"performance_thresholds": me.PerformanceThresholds,
+		"tags":                   me.Tags,
 	})
 }
 
 func (me *Settings) UnmarshalHCL(decoder hcl.Decoder) error {
 	me.Type = MonitorTypes.NetworkAvailability
 	return decoder.DecodeAll(map[string]any{
-		"enabled":                &me.Enabled,
-		"name":                   &me.Name,
 		"description":            &me.Description,
+		"enabled":                &me.Enabled,
 		"external_id":            &me.ExternalID,
-		"tags":                   &me.Tags,
+		"frequency_min":          &me.FrequencyMin,
+		"locations":              &me.Locations,
+		"name":                   &me.Name,
+		"outage_handling":        &me.OutageHandling,
+		"performance_thresholds": &me.PerformanceThresholds,
 		"primary_grail_tags":     &me.PrimaryGrailTags,
 		"security_context":       &me.SecurityContext,
 		"steps":                  &me.Steps,
-		"frequency_min":          &me.FrequencyMin,
-		"locations":              &me.Locations,
-		"outage_handling":        &me.OutageHandling,
-		"performance_thresholds": &me.PerformanceThresholds,
+		"tags":                   &me.Tags,
 	})
 }

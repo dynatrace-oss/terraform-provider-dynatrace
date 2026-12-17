@@ -50,36 +50,36 @@ func (me *Constraints) UnmarshalHCL(decoder hcl.Decoder) error {
 }
 
 type Constraint struct {
-	Type       string            `json:"type"`       // Constraint type
 	Properties map[string]string `json:"properties"` // Key/value pairs of constraint properties
+	Type       string            `json:"type"`       // Constraint type
 }
 
 func (me *Constraint) Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
-		"type": {
-			Type:        schema.TypeString,
-			Description: "Constraint type",
-			Required:    true,
-		},
 		"properties": {
 			Type:        schema.TypeMap,
 			Description: "Key/value pairs of constraint properties",
 			Required:    true,
 			Elem:        &schema.Schema{Type: schema.TypeString},
 		},
+		"type": {
+			Type:        schema.TypeString,
+			Description: "Constraint type",
+			Required:    true,
+		},
 	}
 }
 
 func (me Constraint) MarshalHCL(properties hcl.Properties) error {
 	return properties.EncodeAll(map[string]any{
-		"type":       me.Type,
 		"properties": me.Properties,
+		"type":       me.Type,
 	})
 }
 
 func (me *Constraint) UnmarshalHCL(decoder hcl.Decoder) error {
 	return decoder.DecodeAll(map[string]any{
-		"type":       &me.Type,
 		"properties": &me.Properties,
+		"type":       &me.Type,
 	})
 }
