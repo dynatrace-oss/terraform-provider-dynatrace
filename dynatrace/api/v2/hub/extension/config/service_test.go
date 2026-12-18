@@ -33,6 +33,10 @@ func TestAccExtensionConfiguration(t *testing.T) {
 	api.TestAcc(t)
 }
 
+func TestAccCustomExtensionVersionChange(t *testing.T) {
+	api.TestAccTestCase(t, "testcases/custom-extension-version-change")
+}
+
 func TestAccExtensionsCustomScope(t *testing.T) {
 	api.AccEnvsGiven(t)
 
