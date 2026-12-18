@@ -25,5 +25,5 @@ import (
 )
 
 func TestAccLambdaAgentVersion(t *testing.T) {
-	api.TestAccClassicHybrid(t)
+	api.TestAccPlatform(t)
 }
