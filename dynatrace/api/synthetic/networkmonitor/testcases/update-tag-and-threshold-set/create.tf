@@ -81,6 +81,20 @@ resource "dynatrace_synthetic_v2_network_monitor" "tcp" {
       }
     }
   }
+  tags {
+    tag {
+      key   = "Key1"
+      value = "Value1"
+    }
+    tag {
+      key   = "Key2"
+      value = "Value2"
+    }
+    tag {
+      key   = "Key3"
+      value = "Value3"
+    }
+  }
   performance_thresholds {
     enabled = true
     thresholds {

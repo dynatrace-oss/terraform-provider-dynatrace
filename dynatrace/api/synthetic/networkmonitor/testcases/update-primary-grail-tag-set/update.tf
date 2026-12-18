@@ -28,14 +28,18 @@ resource "dynatrace_synthetic_v2_network_monitor" "tcp" {
     }
   }
   primary_grail_tags {
+    # unchanged
     tag {
       key   = "team"
       value = "synthetic"
     }
+    # edited: the value changes, so the set item is replaced
     tag {
       key   = "env"
       value = "test edit"
     }
+    # removed: region
+    # added
     tag {
       key   = "owner"
       value = "platform"

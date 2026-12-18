@@ -27,34 +27,6 @@ resource "dynatrace_synthetic_v2_network_monitor" "tcp" {
       }
     }
   }
-  tags {
-    tag {
-      key   = "Key1"
-      value = "Value1"
-    }
-    tag {
-      key   = "Key2"
-      value = "Value2"
-    }
-  }
-  primary_grail_tags {
-    tag {
-      key   = "team"
-      value = "synthetic"
-    }
-    tag {
-      key   = "env"
-      value = "test"
-    }
-  }
-  performance_thresholds {
-    enabled = true
-    thresholds {
-      threshold {
-        threshold = 100
-      }
-    }
-  }
   outage_handling {
     global_outages                            = true
     global_consecutive_outage_count_threshold = 1

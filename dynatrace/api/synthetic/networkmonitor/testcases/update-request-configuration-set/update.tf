@@ -27,6 +27,7 @@ resource "dynatrace_synthetic_v2_network_monitor" "icmp" {
         }
       }
       request_configurations {
+        # unchanged
         request_configuration {
           constraints {
             constraint {
@@ -38,6 +39,7 @@ resource "dynatrace_synthetic_v2_network_monitor" "icmp" {
             }
           }
         }
+        # edited: value 90 -> 95, so the set item is replaced
         request_configuration {
           constraints {
             constraint {
@@ -49,6 +51,8 @@ resource "dynatrace_synthetic_v2_network_monitor" "icmp" {
             }
           }
         }
+        # removed: value 80
+        # added: value 70
         request_configuration {
           constraints {
             constraint {

@@ -3,7 +3,8 @@ data "dynatrace_synthetic_v2_location" "location" {
 }
 
 resource "dynatrace_synthetic_v2_network_monitor" "tcp" {
-  name          = "#name#"
+  name = "#name#"
+  # added
   description   = "updated"
   enabled       = false
   frequency_min = 15
@@ -12,7 +13,8 @@ resource "dynatrace_synthetic_v2_network_monitor" "tcp" {
     step {
       name         = "TCP Test"
       request_type = "TCP"
-      target_list  = ["example.com", "example.org"]
+      # added: "example.org"
+      target_list = ["example.com", "example.org"]
       properties = {
         "TCP_PORT_RANGES"   = "443"
         "EXECUTION_TIMEOUT" = "PT2S"
@@ -21,6 +23,7 @@ resource "dynatrace_synthetic_v2_network_monitor" "tcp" {
         constraint {
           type = "SUCCESS_RATE_PERCENT"
           properties = {
+            # edited: 90 -> 95
             "value"    = "95"
             "operator" = ">="
           }
@@ -28,34 +31,7 @@ resource "dynatrace_synthetic_v2_network_monitor" "tcp" {
       }
     }
   }
-  tags {
-    tag {
-      key   = "Key1"
-      value = "Value1"
-    }
-    tag {
-      key   = "Key2"
-      value = "Value2"
-    }
-  }
-  primary_grail_tags {
-    tag {
-      key   = "team"
-      value = "synthetic"
-    }
-    tag {
-      key   = "env"
-      value = "test"
-    }
-  }
-  performance_thresholds {
-    enabled = true
-    thresholds {
-      threshold {
-        threshold = 100
-      }
-    }
-  }
+  # edited: global_consecutive 1 -> 3, local_consecutive 3 -> 2, local_location 1 -> 2
   outage_handling {
     global_outages                            = true
     global_consecutive_outage_count_threshold = 3
@@ -63,5 +39,6 @@ resource "dynatrace_synthetic_v2_network_monitor" "tcp" {
     local_consecutive_outage_count_threshold  = 2
     local_location_outage_count_threshold     = 2
   }
+  # added: "context-b"
   security_context = ["context-a", "context-b"]
 }
