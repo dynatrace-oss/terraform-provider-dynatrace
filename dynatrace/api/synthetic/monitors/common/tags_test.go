@@ -45,3 +45,28 @@ func TestTagsWithSourceInfo_UnmarshalHCL_DropsPhantomEmptyTag(t *testing.T) {
 		{Key: "protocol", Value: new("TCP")},
 	}, tags)
 }
+
+func TestTagsWithSourceInfo_SchemaIsValid(t *testing.T) {
+	res := &schema.Resource{Schema: new(TagsWithSourceInfo).Schema()}
+	assert.NoError(t, res.InternalValidate(nil, true))
+}
+
+func TestTagsWithSourceInfo_MarshalHCL(t *testing.T) {
+	tags := TagsWithSourceInfo{{Key: "protocol", Value: new("TCP")}}
+
+	properties := hcl.Properties{}
+	assert.NoError(t, tags.MarshalHCL(properties))
+
+	assert.Contains(t, properties, "tag")
+}
+
+func TestTagWithSourceInfo_MarshalHCL_OmitsSourceAndContext(t *testing.T) {
+	tag := TagWithSourceInfo{Key: "protocol", Value: new("TCP"), Source: &TagSources.User, Context: new("CONTEXTLESS")}
+
+	properties := hcl.Properties{}
+	assert.NoError(t, tag.MarshalHCL(properties))
+
+	assert.Equal(t, "protocol", properties["key"])
+	assert.NotContains(t, properties, "source")
+	assert.NotContains(t, properties, "context")
+}

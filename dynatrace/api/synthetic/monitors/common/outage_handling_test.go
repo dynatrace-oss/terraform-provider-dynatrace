@@ -22,7 +22,10 @@ package common
 import (
 	"testing"
 
+	"github.com/dynatrace-oss/terraform-provider-dynatrace/terraform/hcl"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestOutageHandling_HandlePreconditions_ValidConfigurations(t *testing.T) {
@@ -88,4 +91,72 @@ func TestOutageHandling_HandlePreconditions_OutagesWithoutThreshold_Error(t *tes
 			assert.ErrorContains(t, tc.oh.HandlePreconditions(), tc.expected)
 		})
 	}
+}
+
+func TestOutageHandling_SchemaIsValid(t *testing.T) {
+	res := &schema.Resource{Schema: new(OutageHandling).Schema()}
+	assert.NoError(t, res.InternalValidate(nil, true))
+}
+
+func TestOutageHandling_Schema_ConsecutiveThresholdValidation(t *testing.T) {
+	s := new(OutageHandling).Schema()
+
+	for _, key := range []string{"global_consecutive_outage_count_threshold", "local_consecutive_outage_count_threshold"} {
+		for _, valid := range []int{1, 2, 3, 5} {
+			_, errs := s[key].ValidateFunc(valid, key)
+			assert.Empty(t, errs, "%s=%d", key, valid)
+		}
+		for _, invalid := range []int{-1, 0, 4, 100} {
+			_, errs := s[key].ValidateFunc(invalid, key)
+			assert.NotEmpty(t, errs, "%s=%d", key, invalid)
+		}
+	}
+}
+
+func TestOutageHandling_Schema_LocalLocationThresholdValidation(t *testing.T) {
+	validate := new(OutageHandling).Schema()["local_location_outage_count_threshold"].ValidateFunc
+
+	for _, valid := range []int{0, 1, 100} {
+		_, errs := validate(valid, "local_location_outage_count_threshold")
+		assert.Empty(t, errs, "value=%d", valid)
+	}
+	_, errs := validate(-1, "local_location_outage_count_threshold")
+	assert.NotEmpty(t, errs)
+}
+
+func TestOutageHandling_UnmarshalHCL(t *testing.T) {
+	d := schema.TestResourceDataRaw(t, new(OutageHandling).Schema(), map[string]any{
+		"global_outages": true,
+		"global_consecutive_outage_count_threshold": 2,
+		"local_outages": true,
+		"local_consecutive_outage_count_threshold": 3,
+		"local_location_outage_count_threshold":    1,
+		"retry_on_error":                           true,
+	})
+
+	var oh OutageHandling
+	require.NoError(t, oh.UnmarshalHCL(hcl.DecoderFrom(d)))
+
+	assert.True(t, oh.GlobalOutages)
+	assert.Equal(t, 2, *oh.GlobalConsecutiveOutageCountThreshold)
+	assert.True(t, oh.LocalOutages)
+	assert.Equal(t, 3, *oh.LocalConsecutiveOutageCountThreshold)
+	assert.Equal(t, 1, *oh.LocalLocationOutageCountThreshold)
+	assert.True(t, *oh.RetryOnError)
+}
+
+func TestOutageHandling_MarshalHCL(t *testing.T) {
+	oh := &OutageHandling{
+		GlobalOutages:                         true,
+		GlobalConsecutiveOutageCountThreshold: new(1),
+		Origin:                                new("MONITOR"),
+	}
+
+	properties := hcl.Properties{}
+	require.NoError(t, oh.MarshalHCL(properties))
+
+	assert.Equal(t, true, properties["global_outages"])
+	assert.Equal(t, 1, properties["global_consecutive_outage_count_threshold"])
+	assert.Equal(t, "MONITOR", properties["origin"])
+	assert.Equal(t, false, properties["local_outages"])
 }

@@ -29,6 +29,7 @@ import (
 	monitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/networkmonitor/settings"
 	testing2 "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/testing"
 	coreapi "github.com/dynatrace/dynatrace-configuration-as-code-core/api"
+	corerest "github.com/dynatrace/dynatrace-configuration-as-code-core/api/rest"
 	"github.com/dynatrace/dynatrace-configuration-as-code-core/clients/synthetic"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -155,4 +156,89 @@ func TestUpdateAndDelete(t *testing.T) {
 	require.NoError(t, service.Delete(t.Context(), monitorID))
 
 	assert.Equal(t, []string{"update " + monitorID, "delete " + monitorID}, calls)
+}
+
+func TestSchemaIDAndSkipReadAfterWrite(t *testing.T) {
+	service := networkmonitor.ServiceWithClient(&testing2.MockSyntheticMonitorsClient{})
+
+	assert.Equal(t, "platform:synthetic:monitors:network", service.SchemaID())
+	skipper, ok := service.(interface{ SkipReadAfterWrite() bool })
+	require.True(t, ok)
+	assert.True(t, skipper.SkipReadAfterWrite())
+}
+
+func TestService_Success(t *testing.T) {
+	service, err := networkmonitor.Service(&testing2.MockClientSet{PlatformClientValue: &corerest.Client{}})
+	require.NoError(t, err)
+	assert.NotNil(t, service)
+}
+
+func TestListErrors(t *testing.T) {
+	t.Run("Returns the client error", func(t *testing.T) {
+		client := &testing2.MockSyntheticMonitorsClient{
+			ListMonitorsFn: func(context.Context, synthetic.ListMonitorsOptions) (coreapi.ListResponse, error) {
+				return coreapi.ListResponse{}, assert.AnError
+			},
+		}
+		_, err := networkmonitor.ServiceWithClient(client).List(t.Context())
+		require.ErrorIs(t, err, assert.AnError)
+	})
+
+	t.Run("Fails on an invalid list entry", func(t *testing.T) {
+		client := &testing2.MockSyntheticMonitorsClient{
+			ListMonitorsFn: func(context.Context, synthetic.ListMonitorsOptions) (coreapi.ListResponse, error) {
+				return coreapi.ListResponse{Objects: [][]byte{[]byte("not json")}}, nil
+			},
+		}
+		_, err := networkmonitor.ServiceWithClient(client).List(t.Context())
+		require.Error(t, err)
+	})
+}
+
+func TestGet_InvalidJSON(t *testing.T) {
+	client := &testing2.MockSyntheticMonitorsClient{
+		GetMonitorFn: func(context.Context, string) (coreapi.Response, error) {
+			return coreapi.Response{Data: []byte("not json")}, nil
+		},
+	}
+	err := networkmonitor.ServiceWithClient(client).Get(t.Context(), monitorID, &monitor.Settings{})
+	require.Error(t, err)
+}
+
+func TestCreateErrors(t *testing.T) {
+	settings := &monitor.Settings{Name: "n", Type: monitor.MonitorTypes.NetworkAvailability}
+
+	t.Run("Returns the client error", func(t *testing.T) {
+		client := &testing2.MockSyntheticMonitorsClient{
+			CreateMonitorFn: func(context.Context, []byte) (coreapi.Response, error) {
+				return coreapi.Response{}, assert.AnError
+			},
+		}
+		stub, err := networkmonitor.ServiceWithClient(client).Create(t.Context(), settings)
+		require.ErrorIs(t, err, assert.AnError)
+		assert.Nil(t, stub)
+	})
+
+	t.Run("Fails on an invalid response", func(t *testing.T) {
+		client := &testing2.MockSyntheticMonitorsClient{
+			CreateMonitorFn: func(context.Context, []byte) (coreapi.Response, error) {
+				return coreapi.Response{Data: []byte("not json")}, nil
+			},
+		}
+		_, err := networkmonitor.ServiceWithClient(client).Create(t.Context(), settings)
+		require.Error(t, err)
+	})
+}
+
+func TestUpdateAndDeleteErrors(t *testing.T) {
+	client := &testing2.MockSyntheticMonitorsClient{
+		UpdateMonitorFn: func(context.Context, string, []byte) (coreapi.Response, error) {
+			return coreapi.Response{}, assert.AnError
+		},
+		DeleteMonitorFn: func(context.Context, string) error { return assert.AnError },
+	}
+	service := networkmonitor.ServiceWithClient(client)
+
+	require.ErrorIs(t, service.Update(t.Context(), monitorID, &monitor.Settings{}), assert.AnError)
+	require.ErrorIs(t, service.Delete(t.Context(), monitorID), assert.AnError)
 }
