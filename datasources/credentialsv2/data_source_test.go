@@ -27,16 +27,12 @@ import (
 )
 
 func TestAccDataSourceCredentialsV2_Example(t *testing.T) {
-	t.Skip("Test is skipped until the dynatrace_credentials_v2 resource, which the examples create credentials with, is enabled again")
-
 	api.TestAccSingle(t, "testdata/terraform/example.tf", api.TestAccOptions{
 		Check: onlyItemIs("data.dynatrace_credentials_v2.office365", "dynatrace_credentials_v2.office365"),
 	})
 }
 
 func TestAccDataSourceCredentialsV2_AllFilters(t *testing.T) {
-	t.Skip("Test is skipped until the dynatrace_credentials_v2 resource, which the examples create credentials with, is enabled again")
-
 	api.TestAccSingle(t, "testdata/terraform/example-all-filters.tf", api.TestAccOptions{
 		Check: onlyItemIs("data.dynatrace_credentials_v2.by_name_type_and_scope", "dynatrace_credentials_v2.token"),
 	})
