@@ -110,3 +110,7 @@ func TestMonitoringConfiguration_Update_Recreate(t *testing.T) {
 	assert.NotEqual(t, resourceIDCreate, resourceIDUpdate, "Resource was updated instead of recreated")
 	assert.Equal(t, 2 /*data source + resource*/, resourceCount, "Expected exactly two resources in the state after update")
 }
+
+func TestAccMonitoringConfiguration_CustomExtensionVersionChange(t *testing.T) {
+	api.TestAccTestCase(t, "testcases/custom-extension-version-change")
+}
