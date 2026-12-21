@@ -17,7 +17,7 @@
 * limitations under the License.
  */
 
-package networkmonitor_test
+package network_test
 
 import (
 	"context"
@@ -25,8 +25,8 @@ import (
 	"testing"
 
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/common"
-	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/networkmonitor"
-	monitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/networkmonitor/settings"
+	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/network"
+	monitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/network/settings"
 	testing2 "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/testing"
 	coreapi "github.com/dynatrace/dynatrace-configuration-as-code-core/api"
 	corerest "github.com/dynatrace/dynatrace-configuration-as-code-core/api/rest"
@@ -45,7 +45,7 @@ func mustMarshal(t *testing.T, v any) []byte {
 }
 
 func TestServiceCreationFailsIfClientUnavailable(t *testing.T) {
-	service, err := networkmonitor.Service(&testing2.MockClientSet{PlatformClientErr: assert.AnError})
+	service, err := network.Service(&testing2.MockClientSet{PlatformClientErr: assert.AnError})
 	require.Nil(t, service)
 	require.ErrorIs(t, err, assert.AnError)
 }
@@ -75,7 +75,7 @@ func TestGet(t *testing.T) {
 		}
 
 		var result monitor.Settings
-		require.NoError(t, networkmonitor.ServiceWithClient(client).Get(t.Context(), monitorID, &result))
+		require.NoError(t, network.ServiceWithClient(client).Get(t.Context(), monitorID, &result))
 
 		assert.Equal(t, "my monitor", result.Name)
 		assert.Equal(t, []string{"ctx"}, result.SecurityContext)
@@ -94,7 +94,7 @@ func TestGet(t *testing.T) {
 				return coreapi.Response{}, assert.AnError
 			},
 		}
-		err := networkmonitor.ServiceWithClient(client).Get(t.Context(), monitorID, &monitor.Settings{})
+		err := network.ServiceWithClient(client).Get(t.Context(), monitorID, &monitor.Settings{})
 		require.ErrorIs(t, err, assert.AnError)
 	})
 }
@@ -111,7 +111,7 @@ func TestList(t *testing.T) {
 		},
 	}
 
-	stubs, err := networkmonitor.ServiceWithClient(client).List(t.Context())
+	stubs, err := network.ServiceWithClient(client).List(t.Context())
 	require.NoError(t, err)
 
 	assert.Equal(t, "type(NETWORK_AVAILABILITY)", gotOpts.MonitorSelector)
@@ -130,7 +130,7 @@ func TestCreate(t *testing.T) {
 	}
 	settings := &monitor.Settings{Name: "n", Type: monitor.MonitorTypes.NetworkAvailability}
 
-	stub, err := networkmonitor.ServiceWithClient(client).Create(t.Context(), settings)
+	stub, err := network.ServiceWithClient(client).Create(t.Context(), settings)
 	require.NoError(t, err)
 
 	assert.Equal(t, monitorID, stub.ID)
@@ -150,7 +150,7 @@ func TestUpdateAndDelete(t *testing.T) {
 			return nil
 		},
 	}
-	service := networkmonitor.ServiceWithClient(client)
+	service := network.ServiceWithClient(client)
 
 	require.NoError(t, service.Update(t.Context(), monitorID, &monitor.Settings{Name: "n", Type: monitor.MonitorTypes.NetworkAvailability}))
 	require.NoError(t, service.Delete(t.Context(), monitorID))
@@ -159,7 +159,7 @@ func TestUpdateAndDelete(t *testing.T) {
 }
 
 func TestSchemaIDAndSkipReadAfterWrite(t *testing.T) {
-	service := networkmonitor.ServiceWithClient(&testing2.MockSyntheticMonitorsClient{})
+	service := network.ServiceWithClient(&testing2.MockSyntheticMonitorsClient{})
 
 	assert.Equal(t, "platform:synthetic:monitors:network", service.SchemaID())
 	skipper, ok := service.(interface{ SkipReadAfterWrite() bool })
@@ -168,7 +168,7 @@ func TestSchemaIDAndSkipReadAfterWrite(t *testing.T) {
 }
 
 func TestService_Success(t *testing.T) {
-	service, err := networkmonitor.Service(&testing2.MockClientSet{PlatformClientValue: &corerest.Client{}})
+	service, err := network.Service(&testing2.MockClientSet{PlatformClientValue: &corerest.Client{}})
 	require.NoError(t, err)
 	assert.NotNil(t, service)
 }
@@ -180,7 +180,7 @@ func TestListErrors(t *testing.T) {
 				return coreapi.ListResponse{}, assert.AnError
 			},
 		}
-		_, err := networkmonitor.ServiceWithClient(client).List(t.Context())
+		_, err := network.ServiceWithClient(client).List(t.Context())
 		require.ErrorIs(t, err, assert.AnError)
 	})
 
@@ -190,7 +190,7 @@ func TestListErrors(t *testing.T) {
 				return coreapi.ListResponse{Objects: [][]byte{[]byte("not json")}}, nil
 			},
 		}
-		_, err := networkmonitor.ServiceWithClient(client).List(t.Context())
+		_, err := network.ServiceWithClient(client).List(t.Context())
 		require.Error(t, err)
 	})
 }
@@ -201,7 +201,7 @@ func TestGet_InvalidJSON(t *testing.T) {
 			return coreapi.Response{Data: []byte("not json")}, nil
 		},
 	}
-	err := networkmonitor.ServiceWithClient(client).Get(t.Context(), monitorID, &monitor.Settings{})
+	err := network.ServiceWithClient(client).Get(t.Context(), monitorID, &monitor.Settings{})
 	require.Error(t, err)
 }
 
@@ -214,7 +214,7 @@ func TestCreateErrors(t *testing.T) {
 				return coreapi.Response{}, assert.AnError
 			},
 		}
-		stub, err := networkmonitor.ServiceWithClient(client).Create(t.Context(), settings)
+		stub, err := network.ServiceWithClient(client).Create(t.Context(), settings)
 		require.ErrorIs(t, err, assert.AnError)
 		assert.Nil(t, stub)
 	})
@@ -225,7 +225,7 @@ func TestCreateErrors(t *testing.T) {
 				return coreapi.Response{Data: []byte("not json")}, nil
 			},
 		}
-		_, err := networkmonitor.ServiceWithClient(client).Create(t.Context(), settings)
+		_, err := network.ServiceWithClient(client).Create(t.Context(), settings)
 		require.Error(t, err)
 	})
 }
@@ -237,7 +237,7 @@ func TestUpdateAndDeleteErrors(t *testing.T) {
 		},
 		DeleteMonitorFn: func(context.Context, string) error { return assert.AnError },
 	}
-	service := networkmonitor.ServiceWithClient(client)
+	service := network.ServiceWithClient(client)
 
 	require.ErrorIs(t, service.Update(t.Context(), monitorID, &monitor.Settings{}), assert.AnError)
 	require.ErrorIs(t, service.Delete(t.Context(), monitorID), assert.AnError)

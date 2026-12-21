@@ -21,9 +21,10 @@ package settings_test
 
 import (
 	"encoding/json"
+	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/common"
 	"testing"
 
-	monitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/networkmonitor/settings"
+	monitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/network/settings"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/terraform/hcl"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/stretchr/testify/assert"
@@ -126,7 +127,7 @@ func TestSettings_MarshalHCL(t *testing.T) {
 }
 
 func TestStep_MarshalHCL(t *testing.T) {
-	withConstraint := monitor.Constraints{{Type: "SUCCESS_RATE", Properties: map[string]string{"threshold": "100"}}}
+	withConstraint := common.Constraints{{Type: "SUCCESS_RATE", Properties: map[string]string{"threshold": "100"}}}
 
 	cases := []struct {
 		name                  string
@@ -173,7 +174,7 @@ func TestStep_UnmarshalHCL_DefaultsToSingleEmptyRequestConfiguration(t *testing.
 
 func TestConstraint_MarshalHCL(t *testing.T) {
 	properties := hcl.Properties{}
-	require.NoError(t, monitor.Constraint{Type: "SUCCESS_RATE", Properties: map[string]string{"threshold": "100"}}.MarshalHCL(properties))
+	require.NoError(t, common.Constraint{Type: "SUCCESS_RATE", Properties: map[string]string{"threshold": "100"}}.MarshalHCL(properties))
 
 	assert.Equal(t, "SUCCESS_RATE", properties["type"])
 	assert.Equal(t, map[string]string{"threshold": "100"}, properties["properties"])
@@ -188,7 +189,7 @@ func TestRequestConfigurations_MarshalHCL(t *testing.T) {
 
 	t.Run("entries are emitted as request_configuration", func(t *testing.T) {
 		properties := hcl.Properties{}
-		configurations := monitor.RequestConfigurations{{Constraints: monitor.Constraints{{Type: "t", Properties: map[string]string{}}}}}
+		configurations := monitor.RequestConfigurations{{Constraints: common.Constraints{{Type: "t", Properties: map[string]string{}}}}}
 		require.NoError(t, configurations.MarshalHCL(properties))
 		assert.Len(t, properties["request_configuration"], 1)
 	})

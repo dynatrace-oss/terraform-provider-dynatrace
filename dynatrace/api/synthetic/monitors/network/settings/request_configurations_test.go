@@ -20,9 +20,10 @@
 package settings_test
 
 import (
+	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/common"
 	"testing"
 
-	monitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/networkmonitor/settings"
+	monitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/network/settings"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/terraform/hcl"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/stretchr/testify/assert"
@@ -65,14 +66,14 @@ func TestRequestConfiguration_UnmarshalHCL_WithoutConstraints(t *testing.T) {
 }
 
 func TestConstraints_UnmarshalHCL(t *testing.T) {
-	d := schema.TestResourceDataRaw(t, new(monitor.Constraints).Schema(), map[string]any{
+	d := schema.TestResourceDataRaw(t, new(common.Constraints).Schema(), map[string]any{
 		"constraint": []any{
 			map[string]any{"type": "SUCCESS_RATE_PERCENT", "properties": map[string]any{"operator": ">=", "value": "90"}},
 			map[string]any{"type": "DNS_STATUS_CODE", "properties": map[string]any{"status": "NOERROR"}},
 		},
 	})
 
-	var constraints monitor.Constraints
+	var constraints common.Constraints
 	require.NoError(t, constraints.UnmarshalHCL(hcl.DecoderFrom(d)))
 
 	require.Len(t, constraints, 2)

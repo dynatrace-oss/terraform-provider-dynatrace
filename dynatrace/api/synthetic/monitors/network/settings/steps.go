@@ -18,6 +18,7 @@
 package settings
 
 import (
+	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/common"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/terraform/hcl"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 )
@@ -44,7 +45,7 @@ func (me *Steps) UnmarshalHCL(decoder hcl.Decoder) error {
 }
 
 type Step struct {
-	Constraints           Constraints           `json:"constraints"`            // The list of constraints which apply to all requests in the step
+	Constraints           common.Constraints    `json:"constraints"`            // The list of constraints which apply to all requests in the step
 	Name                  string                `json:"name"`                   // Step name
 	Properties            map[string]string     `json:"properties"`             // Key/value pairs of properties which apply to all requests in the step
 	RequestConfigurations RequestConfigurations `json:"requestConfigurations"`  // Request configurations
@@ -59,7 +60,7 @@ func (me *Step) Schema() map[string]*schema.Schema {
 			Type:        schema.TypeList,
 			Description: "The list of constraints which apply to all requests in the step",
 			Required:    true,
-			Elem:        &schema.Resource{Schema: new(Constraints).Schema()},
+			Elem:        &schema.Resource{Schema: new(common.Constraints).Schema()},
 		},
 		"name": {
 			Type:        schema.TypeString,

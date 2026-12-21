@@ -17,7 +17,7 @@
 * limitations under the License.
  */
 
-package networkmonitor_test
+package network_test
 
 import (
 	"testing"
