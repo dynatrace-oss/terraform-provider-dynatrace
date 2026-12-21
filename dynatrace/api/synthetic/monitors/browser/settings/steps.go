@@ -112,6 +112,7 @@ func (me *Step) Schema() map[string]*schema.Schema {
 			Type:        schema.TypeBool,
 			Description: "If `true`, a blur event is simulated. Only applicable for the `KEYSTROKES` type",
 			Optional:    true,
+			Computed:    true,
 		},
 		"simulate_return_key": {
 			Type:        schema.TypeBool,
@@ -172,6 +173,11 @@ func (me Step) MarshalHCL(properties hcl.Properties) error {
 }
 
 func (me *Step) UnmarshalHCL(decoder hcl.Decoder) error {
+	// The API defaults the blur event to `true` for keystroke steps, so an explicit `false` must be sent
+	if value, ok := decoder.GetOkExists("simulate_blur_event"); ok {
+		simulateBlurEvent := value.(bool)
+		me.SimulateBlurEvent = &simulateBlurEvent
+	}
 	return decoder.DecodeAll(map[string]any{
 		"authentication":      &me.Authentication,
 		"button":              &me.Button,
@@ -180,7 +186,6 @@ func (me *Step) UnmarshalHCL(decoder hcl.Decoder) error {
 		"java_script":         &me.JavaScript,
 		"name":                &me.Name,
 		"selections":          &me.Selections,
-		"simulate_blur_event": &me.SimulateBlurEvent,
 		"simulate_return_key": &me.SimulateReturnKey,
 		"target":              &me.Target,
 		"type":                &me.Type,
