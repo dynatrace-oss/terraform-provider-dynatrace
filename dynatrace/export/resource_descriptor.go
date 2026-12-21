@@ -30,6 +30,7 @@ import (
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/iam/permissions"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/configuration"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/location"
+	browsermonitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/browser"
 	httpmonitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/http"
 	networkmonitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/network"
 	settingsPermissions "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/v2/settings/objects/permissions"
@@ -2059,6 +2060,10 @@ var AllResources = map[ResourceType]ResourceDescriptor{
 	),
 	ResourceTypes.SyntheticV2HTTPMonitor: NewResourceDescriptor(
 		httpmonitor.Service,
+		Dependencies.ID(ResourceTypes.SyntheticV2Location),
+	),
+	ResourceTypes.SyntheticV2BrowserMonitor: NewResourceDescriptor(
+		browsermonitor.Service,
 		Dependencies.ID(ResourceTypes.SyntheticV2Location),
 	),
 	ResourceTypes.RumMobileCaptureProperties: NewResourceDescriptor(

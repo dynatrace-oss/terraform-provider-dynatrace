@@ -563,6 +563,7 @@ var ResourceTypes = struct {
 	SyntheticV2Location                            ResourceType
 	SyntheticV2NetworkMonitor                      ResourceType
 	SyntheticV2HTTPMonitor                         ResourceType
+	SyntheticV2BrowserMonitor                      ResourceType
 	RumMobileCaptureProperties                     ResourceType
 	RumWebCaptureProperties                        ResourceType
 }{
@@ -1006,6 +1007,7 @@ var ResourceTypes = struct {
 	"dynatrace_synthetic_v2_location",
 	"dynatrace_synthetic_v2_network_monitor",
 	"dynatrace_synthetic_v2_http_monitor",
+	"dynatrace_synthetic_v2_browser_monitor",
 	"dynatrace_rum_mobile_capture_properties",
 	"dynatrace_rum_web_capture_properties",
 }

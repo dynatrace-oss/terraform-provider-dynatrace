@@ -438,3 +438,4 @@ Dynatrace Configuration as Code via Terraform supports the following resources, 
 | dynatrace_synthetic_v2_location | /platform/synthetic/v1/locations| synthetic:locations:read, synthetic:locations:write |
 | dynatrace_synthetic_v2_network_monitor | /platform/synthetic/v1/monitors | synthetic:monitors:read, synthetic:monitors:write |
 | dynatrace_synthetic_v2_http_monitor | /platform/synthetic/v1/monitors | synthetic:monitors:read, synthetic:monitors:write |
+| dynatrace_synthetic_v2_browser_monitor | /platform/synthetic/v1/monitors | synthetic:monitors:read, synthetic:monitors:write |
