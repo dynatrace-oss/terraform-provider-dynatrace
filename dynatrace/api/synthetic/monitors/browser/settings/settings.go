@@ -26,7 +26,6 @@ import (
 // Settings is a browser monitor of the Synthetic platform API.
 type Settings struct {
 	Configuration            *Configuration                    `json:"configuration"`                      // The configuration of the monitor
-	Description              *string                           `json:"description,omitempty"`              // Description of the monitor
 	Enabled                  bool                              `json:"enabled"`                            // If true, the monitor is enabled
 	FrequencyMin             *int64                            `json:"frequencyMin,omitempty"`             // Frequency of the monitor, in minutes
 	KeyPerformanceMetrics    *KeyPerformanceMetrics            `json:"keyPerformanceMetrics,omitempty"`    // The key performance metrics configuration
@@ -51,11 +50,6 @@ func (me *Settings) Schema() map[string]*schema.Schema {
 			MinItems:    1,
 			MaxItems:    1,
 			Elem:        &schema.Resource{Schema: new(Configuration).Schema()},
-		},
-		"description": {
-			Type:        schema.TypeString,
-			Description: "Description of the monitor",
-			Optional:    true,
 		},
 		"enabled": {
 			Type:        schema.TypeBool,
@@ -148,7 +142,6 @@ func (me *Settings) Schema() map[string]*schema.Schema {
 func (me *Settings) MarshalHCL(properties hcl.Properties) error {
 	return properties.EncodeAll(map[string]any{
 		"configuration":              me.Configuration,
-		"description":                me.Description,
 		"enabled":                    me.Enabled,
 		"frequency_min":              me.FrequencyMin,
 		"key_performance_metrics":    me.KeyPerformanceMetrics,
@@ -168,7 +161,6 @@ func (me *Settings) UnmarshalHCL(decoder hcl.Decoder) error {
 	me.Type = MonitorTypes.Browser
 	return decoder.DecodeAll(map[string]any{
 		"configuration":              &me.Configuration,
-		"description":                &me.Description,
 		"enabled":                    &me.Enabled,
 		"frequency_min":              &me.FrequencyMin,
 		"key_performance_metrics":    &me.KeyPerformanceMetrics,

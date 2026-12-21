@@ -4,7 +4,6 @@ data "dynatrace_synthetic_v2_location" "location" {
 
 resource "dynatrace_synthetic_v2_browser_monitor" "example" {
   name          = "Browser Test"
-  description   = "This is an example browser monitor"
   enabled       = false
   frequency_min = 15
   locations     = [data.dynatrace_synthetic_v2_location.location.id]
