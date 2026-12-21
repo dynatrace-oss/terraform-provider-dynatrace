@@ -17,7 +17,6 @@
 * limitations under the License.
  */
 
-
 package settings_test
 
 import (
@@ -35,9 +34,6 @@ func rawSettings() map[string]any {
 	return map[string]any{
 		"name":      "my monitor",
 		"locations": []any{"SYNTHETIC_LOCATION-1"},
-		"advanced_settings": []any{map[string]any{
-			"request_timeout": 30000,
-		}},
 		"cookies": []any{map[string]any{
 			"cookie": []any{map[string]any{"domain": "example.com", "name": "session", "value": "abc"}},
 		}},
@@ -89,8 +85,6 @@ func TestSettings_UnmarshalHCL(t *testing.T) {
 	assert.True(t, settings.Enabled)
 	assert.Equal(t, "my monitor", settings.Name)
 	assert.Equal(t, []string{"SYNTHETIC_LOCATION-1"}, settings.Locations)
-	require.NotNil(t, settings.AdvancedSettings)
-	assert.EqualValues(t, 30000, *settings.AdvancedSettings.RequestTimeout)
 	require.Len(t, settings.Cookies, 1)
 	assert.Equal(t, "session", settings.Cookies[0].Name)
 
@@ -120,7 +114,6 @@ func TestSettings_JSONUsesAPIFieldNames(t *testing.T) {
 	var result map[string]any
 	require.NoError(t, json.Unmarshal(data, &result))
 	assert.Equal(t, "HTTP", result["type"])
-	assert.Contains(t, result, "advancedSettings")
 	assert.NotContains(t, result, "outageHandling")
 	step := result["steps"].([]any)[0].(map[string]any)
 	assert.Equal(t, "POST", step["methodType"])

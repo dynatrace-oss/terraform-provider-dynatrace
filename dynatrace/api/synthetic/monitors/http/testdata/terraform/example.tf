@@ -8,11 +8,6 @@ resource "dynatrace_synthetic_v2_http_monitor" "example" {
   enabled       = false
   frequency_min = 15
   locations     = [data.dynatrace_synthetic_v2_location.location.id]
-  advanced_settings {
-    connect_timeout           = 10000
-    monitor_execution_timeout = 60000
-    request_timeout           = 30000
-  }
   cookies {
     cookie {
       domain = "example.com"
@@ -32,12 +27,8 @@ resource "dynatrace_synthetic_v2_http_monitor" "example" {
     enabled = true
     thresholds {
       threshold {
-        aggregation        = "AVG"
-        dealerting_samples = 5
-        samples            = 5
-        step_index         = 0
-        threshold          = 5
-        violating_samples  = 3
+        step_index = 1
+        threshold  = 5
       }
     }
   }

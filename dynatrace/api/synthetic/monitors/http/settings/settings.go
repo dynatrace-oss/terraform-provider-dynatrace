@@ -25,33 +25,24 @@ import (
 
 // Settings is an HTTP monitor of the Synthetic platform API.
 type Settings struct {
-	AdvancedSettings         *AdvancedSettings             `json:"advancedSettings,omitempty"`         // Advanced settings of the monitor
-	Cookies                  common.Cookies                `json:"cookies,omitempty"`                  // The cookies of the monitor
-	Description              *string                       `json:"description,omitempty"`              // Description of the monitor
-	Enabled                  bool                          `json:"enabled"`                            // If true, the monitor is enabled
-	FrequencyMin             *int64                        `json:"frequencyMin,omitempty"`             // Frequency of the monitor, in minutes
-	Locations                []string                      `json:"locations"`                          // The locations to which the monitor is assigned
-	ManuallyAssignedEntities []string                      `json:"manuallyAssignedEntities,omitempty"` // Manually assigned entities
-	Name                     string                        `json:"name"`                               // Name of the monitor
-	OutageHandling           *common.OutageHandling        `json:"outageHandling,omitempty"`           // Outage handling configuration
-	PerformanceThresholds    *common.PerformanceThresholds `json:"performanceThresholds,omitempty"`    // Performance thresholds configuration
-	PrimaryGrailTags         common.PrimaryGrailTags       `json:"primaryGrailTags,omitempty"`         // Primary Grail tags, up to 20
-	SecurityContext          []string                      `json:"securityContext,omitempty"`          // Security context, up to 10 values
-	Steps                    Steps                         `json:"steps"`                              // The steps of the monitor
-	Tags                     common.TagsWithSourceInfo     `json:"tags,omitempty"`                     // A set of tags assigned to the monitor
-	Type                     MonitorType                   `json:"type"`                               // Always `HTTP`, not exposed in the schema
+	Cookies                  common.Cookies                    `json:"cookies,omitempty"`                  // The cookies of the monitor
+	Description              *string                           `json:"description,omitempty"`              // Description of the monitor
+	Enabled                  bool                              `json:"enabled"`                            // If true, the monitor is enabled
+	FrequencyMin             *int64                            `json:"frequencyMin,omitempty"`             // Frequency of the monitor, in minutes
+	Locations                []string                          `json:"locations"`                          // The locations to which the monitor is assigned
+	ManuallyAssignedEntities []string                          `json:"manuallyAssignedEntities,omitempty"` // Manually assigned entities
+	Name                     string                            `json:"name"`                               // Name of the monitor
+	OutageHandling           *common.OutageHandling            `json:"outageHandling,omitempty"`           // Outage handling configuration
+	PerformanceThresholds    *common.StepPerformanceThresholds `json:"performanceThresholds,omitempty"`    // Performance thresholds configuration
+	PrimaryGrailTags         common.PrimaryGrailTags           `json:"primaryGrailTags,omitempty"`         // Primary Grail tags, up to 20
+	SecurityContext          []string                          `json:"securityContext,omitempty"`          // Security context, up to 10 values
+	Steps                    Steps                             `json:"steps"`                              // The steps of the monitor
+	Tags                     common.TagsWithSourceInfo         `json:"tags,omitempty"`                     // A set of tags assigned to the monitor
+	Type                     MonitorType                       `json:"type"`                               // Always `HTTP`, not exposed in the schema
 }
 
 func (me *Settings) Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
-		"advanced_settings": {
-			Type:        schema.TypeList,
-			Description: "Advanced settings of the monitor",
-			Optional:    true,
-			Computed:    true,
-			MaxItems:    1,
-			Elem:        &schema.Resource{Schema: new(AdvancedSettings).Schema()},
-		},
 		"cookies": {
 			Type:        schema.TypeList,
 			Description: "The cookies of the monitor",
@@ -107,7 +98,7 @@ func (me *Settings) Schema() map[string]*schema.Schema {
 			Type:        schema.TypeList,
 			Description: "Performance thresholds configuration",
 			Optional:    true,
-			Elem:        &schema.Resource{Schema: new(common.PerformanceThresholds).Schema()},
+			Elem:        &schema.Resource{Schema: new(common.StepPerformanceThresholds).Schema()},
 			MinItems:    1,
 			MaxItems:    1,
 			Computed:    true,
@@ -146,7 +137,6 @@ func (me *Settings) Schema() map[string]*schema.Schema {
 
 func (me *Settings) MarshalHCL(properties hcl.Properties) error {
 	return properties.EncodeAll(map[string]any{
-		"advanced_settings":          me.AdvancedSettings,
 		"cookies":                    me.Cookies,
 		"description":                me.Description,
 		"enabled":                    me.Enabled,
@@ -166,7 +156,6 @@ func (me *Settings) MarshalHCL(properties hcl.Properties) error {
 func (me *Settings) UnmarshalHCL(decoder hcl.Decoder) error {
 	me.Type = MonitorTypes.Http
 	return decoder.DecodeAll(map[string]any{
-		"advanced_settings":          &me.AdvancedSettings,
 		"cookies":                    &me.Cookies,
 		"description":                &me.Description,
 		"enabled":                    &me.Enabled,

@@ -78,6 +78,7 @@ func (me *OutageHandling) Schema() map[string]*schema.Schema {
 			Type:        schema.TypeBool,
 			Description: "Only Browser Monitor property. If set to `true`, execution retry will take place in case the monitor fails",
 			Optional:    true,
+			Computed:    true,
 		},
 	}
 }

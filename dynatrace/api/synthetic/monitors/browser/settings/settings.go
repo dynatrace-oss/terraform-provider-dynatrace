@@ -25,21 +25,21 @@ import (
 
 // Settings is a browser monitor of the Synthetic platform API.
 type Settings struct {
-	Configuration            *Configuration                `json:"configuration"`                      // The configuration of the monitor
-	Description              *string                       `json:"description,omitempty"`              // Description of the monitor
-	Enabled                  bool                          `json:"enabled"`                            // If true, the monitor is enabled
-	FrequencyMin             *int64                        `json:"frequencyMin,omitempty"`             // Frequency of the monitor, in minutes
-	KeyPerformanceMetrics    *KeyPerformanceMetrics        `json:"keyPerformanceMetrics,omitempty"`    // The key performance metrics configuration
-	Locations                []string                      `json:"locations"`                          // The locations to which the monitor is assigned
-	ManuallyAssignedEntities []string                      `json:"manuallyAssignedEntities,omitempty"` // Manually assigned entities
-	Name                     string                        `json:"name"`                               // Name of the monitor
-	OutageHandling           *common.OutageHandling        `json:"outageHandling,omitempty"`           // Outage handling configuration
-	PerformanceThresholds    *common.PerformanceThresholds `json:"performanceThresholds,omitempty"`    // Performance thresholds configuration
-	PrimaryGrailTags         common.PrimaryGrailTags       `json:"primaryGrailTags,omitempty"`         // Primary Grail tags, up to 20
-	SecurityContext          []string                      `json:"securityContext,omitempty"`          // Security context, up to 10 values
-	Steps                    Steps                         `json:"steps"`                              // The steps of the monitor
-	Tags                     common.TagsWithSourceInfo     `json:"tags,omitempty"`                     // A set of tags assigned to the monitor
-	Type                     MonitorType                   `json:"type"`                               // Always `BROWSER`, not exposed in the schema
+	Configuration            *Configuration                    `json:"configuration"`                      // The configuration of the monitor
+	Description              *string                           `json:"description,omitempty"`              // Description of the monitor
+	Enabled                  bool                              `json:"enabled"`                            // If true, the monitor is enabled
+	FrequencyMin             *int64                            `json:"frequencyMin,omitempty"`             // Frequency of the monitor, in minutes
+	KeyPerformanceMetrics    *KeyPerformanceMetrics            `json:"keyPerformanceMetrics,omitempty"`    // The key performance metrics configuration
+	Locations                []string                          `json:"locations"`                          // The locations to which the monitor is assigned
+	ManuallyAssignedEntities []string                          `json:"manuallyAssignedEntities,omitempty"` // Manually assigned entities
+	Name                     string                            `json:"name"`                               // Name of the monitor
+	OutageHandling           *common.OutageHandling            `json:"outageHandling,omitempty"`           // Outage handling configuration
+	PerformanceThresholds    *common.StepPerformanceThresholds `json:"performanceThresholds,omitempty"`    // Performance thresholds configuration
+	PrimaryGrailTags         common.PrimaryGrailTags           `json:"primaryGrailTags,omitempty"`         // Primary Grail tags, up to 20
+	SecurityContext          []string                          `json:"securityContext,omitempty"`          // Security context, up to 10 values
+	Steps                    Steps                             `json:"steps"`                              // The steps of the monitor
+	Tags                     common.TagsWithSourceInfo         `json:"tags,omitempty"`                     // A set of tags assigned to the monitor
+	Type                     MonitorType                       `json:"type"`                               // Always `BROWSER`, not exposed in the schema
 }
 
 func (me *Settings) Schema() map[string]*schema.Schema {
@@ -108,7 +108,7 @@ func (me *Settings) Schema() map[string]*schema.Schema {
 			Type:        schema.TypeList,
 			Description: "Performance thresholds configuration",
 			Optional:    true,
-			Elem:        &schema.Resource{Schema: new(common.PerformanceThresholds).Schema()},
+			Elem:        &schema.Resource{Schema: new(common.StepPerformanceThresholds).Schema()},
 			MinItems:    1,
 			MaxItems:    1,
 			Computed:    true,

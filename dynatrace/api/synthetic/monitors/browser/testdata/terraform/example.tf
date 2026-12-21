@@ -23,9 +23,9 @@ resource "dynatrace_synthetic_v2_browser_monitor" "example" {
       experimental_values = false
     }
     network_throttling {
-      download = -1
-      latency  = 0
-      upload   = -1
+      download = 1500000
+      latency  = 40
+      upload   = 750000
     }
     user_agent = "terraform"
   }
