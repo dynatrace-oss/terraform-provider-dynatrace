@@ -374,6 +374,19 @@ func (me *ExperimentalProperties) Schema() map[string]*schema.Schema {
 	}
 }
 
+const apiAddedExperimentalProperty = "report3rdGenData"
+
+func (me ExperimentalProperties) withoutAPIAdded() ExperimentalProperties {
+	var result ExperimentalProperties
+	for _, property := range me {
+		if property.Name == apiAddedExperimentalProperty && property.Value == "true" {
+			continue
+		}
+		result = append(result, property)
+	}
+	return result
+}
+
 func (me ExperimentalProperties) MarshalHCL(properties hcl.Properties) error {
 	return properties.EncodeSlice("property", me)
 }

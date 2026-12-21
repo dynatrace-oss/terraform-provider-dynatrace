@@ -41,6 +41,7 @@ type Configuration struct {
 	NetworkThrottling        *NetworkThrottling     `json:"networkThrottling,omitempty"`        // Network throttling
 	Proxy                    *Proxy                 `json:"proxy,omitempty"`                    // Proxy
 	RequestHeaderOptions     *RequestHeaderOptions  `json:"requestHeaderOptions,omitempty"`     // Header options
+	TrustedEvents            *bool                  `json:"trustedEvents,omitempty"`            // Trusted events
 	UseIESupportedAgent      bool                   `json:"useIESupportedAgent"`                // Use the agent which supports Internet Explorer
 	UserAgent                *string                `json:"userAgent,omitempty"`                // User agent
 }
@@ -108,9 +109,8 @@ func (me *Configuration) Schema() map[string]*schema.Schema {
 		},
 		"experimental_properties": {
 			Type:        schema.TypeList,
-			Description: "Experimental properties",
+			Description: "Experimental properties. The API always adds `report3rdGenData` with the value `true`, which is omitted here",
 			Optional:    true,
-			Computed:    true,
 			MaxItems:    1,
 			Elem:        &schema.Resource{Schema: new(ExperimentalProperties).Schema()},
 		},
@@ -146,7 +146,7 @@ func (me *Configuration) Schema() map[string]*schema.Schema {
 			Type:        schema.TypeBool,
 			Description: "Capture performance metrics for pages loaded in frames",
 			Optional:    true,
-			Default:     false,
+			Default:     true,
 		},
 		"network_throttling": {
 			Type:        schema.TypeList,
@@ -169,6 +169,12 @@ func (me *Configuration) Schema() map[string]*schema.Schema {
 			Optional:    true,
 			MaxItems:    1,
 			Elem:        &schema.Resource{Schema: new(RequestHeaderOptions).Schema()},
+		},
+		"trusted_events": {
+			Type:        schema.TypeBool,
+			Description: "If `true`, events are dispatched as trusted events",
+			Optional:    true,
+			Computed:    true,
 		},
 		"use_ie_supported_agent": {
 			Type:        schema.TypeBool,
@@ -194,7 +200,7 @@ func (me *Configuration) MarshalHCL(properties hcl.Properties) error {
 		"cookies":                     me.Cookies,
 		"device":                      me.Device,
 		"enablement":                  me.Enablement,
-		"experimental_properties":     me.ExperimentalProperties,
+		"experimental_properties":     me.ExperimentalProperties.withoutAPIAdded(),
 		"filtered_requests":           me.FilteredRequests,
 		"ignored_error_codes":         me.IgnoredErrorCodes,
 		"java_script_settings":        me.JavaScriptSettings,
@@ -203,6 +209,7 @@ func (me *Configuration) MarshalHCL(properties hcl.Properties) error {
 		"network_throttling":          me.NetworkThrottling,
 		"proxy":                       me.Proxy,
 		"request_header_options":      me.RequestHeaderOptions,
+		"trusted_events":              me.TrustedEvents,
 		"use_ie_supported_agent":      me.UseIESupportedAgent,
 		"user_agent":                  me.UserAgent,
 	})
@@ -227,6 +234,7 @@ func (me *Configuration) UnmarshalHCL(decoder hcl.Decoder) error {
 		"network_throttling":          &me.NetworkThrottling,
 		"proxy":                       &me.Proxy,
 		"request_header_options":      &me.RequestHeaderOptions,
+		"trusted_events":              &me.TrustedEvents,
 		"use_ie_supported_agent":      &me.UseIESupportedAgent,
 		"user_agent":                  &me.UserAgent,
 	})
