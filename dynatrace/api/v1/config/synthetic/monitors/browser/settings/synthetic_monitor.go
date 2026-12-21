@@ -66,6 +66,10 @@ func (me *SyntheticMonitor) GetType() monitors.Type {
 	return monitors.Types.Browser
 }
 
+func (me *SyntheticMonitor) Deprecated() string {
+	return "This resource has been deprecated, please use `dynatrace_synthetic_v2_browser_monitor` instead."
+}
+
 func (me *SyntheticMonitor) Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
 		"name": {

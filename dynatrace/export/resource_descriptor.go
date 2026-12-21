@@ -2087,6 +2087,8 @@ type ResourceExclusionGroup struct {
 }
 
 const replacedByNetworkMonitor = "Replaced by dynatrace_synthetic_v2_network_monitor"
+const replacedByHTTPMonitor = "Replaced by dynatrace_synthetic_v2_http_monitor"
+const replacedByBrowserMonitor = "Replaced by dynatrace_synthetic_v2_browser_monitor"
 
 var excludeListedResourceGroups = []ResourceExclusionGroup{
 	// ResourceTypes.SpanAttribute, // Replaced by dynatrace_attribute_allow_list and dynatrace_attribute_masking. Commenting out of the excludeList temporarily..
@@ -2127,6 +2129,14 @@ var excludeListedResourceGroups = []ResourceExclusionGroup{
 			{ResourceTypes.NetworkMonitor, replacedByNetworkMonitor},
 			{ResourceTypes.NetworkMonitorOutageHandling, replacedByNetworkMonitor},
 			{ResourceTypes.SyntheticPrimarygrailtags, replacedByNetworkMonitor},
+			{ResourceTypes.HTTPMonitor, replacedByHTTPMonitor},
+			{ResourceTypes.HTTPMonitorScript, replacedByHTTPMonitor},
+			{ResourceTypes.HttpMonitorCookies, replacedByHTTPMonitor},
+			{ResourceTypes.HttpMonitorOutageHandling, replacedByHTTPMonitor},
+			{ResourceTypes.HttpMonitorPerformanceThresholds, replacedByHTTPMonitor},
+			{ResourceTypes.BrowserMonitor, replacedByBrowserMonitor},
+			{ResourceTypes.BrowserMonitorOutageHandling, replacedByBrowserMonitor},
+			{ResourceTypes.BrowserMonitorPerformanceThresholds, replacedByBrowserMonitor},
 		},
 	},
 	{
