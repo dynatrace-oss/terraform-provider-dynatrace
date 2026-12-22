@@ -43,28 +43,28 @@ func TestWIFAudienceIsParsed(t *testing.T) {
 	assert.Equal(t, "https://dynatrace.com", cfg.Platform.WorkloadIdentityFederationAudience)
 }
 
-func TestPlatformValidationAcceptsWIFWithoutOAuth(t *testing.T) {
+func TestOAuthValidationAcceptsWIFWithoutOAuth(t *testing.T) {
 	cfg := configuredWith(t, map[string]any{"wif_audience": "dynatrace"})
 
-	_, err := config.ClientSet(cfg, config.CredValPlatform)
+	_, err := config.ClientSet(cfg, config.CredValOAuth)
 
 	assert.NoError(t, err)
 }
 
-func TestPlatformValidationRejectsWIFWithoutEnvironmentURL(t *testing.T) {
+func TestOAuthValidationRejectsWIFWithoutEnvironmentURL(t *testing.T) {
 	cfg := config.ProviderConfigureGeneric(t.Context(), mockResourceData{"wif_audience": "dynatrace"})
 
-	_, err := config.ClientSet(cfg, config.CredValPlatform)
+	_, err := config.ClientSet(cfg, config.CredValOAuth)
 
 	assert.EqualError(t, err, " No Environment URL for the Automation API has been specified. Use either the environment variable `DT_AUTOMATION_ENVIRONMENT_URL` or the configuration attribute `automation_env_url` of the provider for that")
 }
 
 // The counterpart of the test above, differing only in the absence of the audience: without it there
 // is nothing left to authenticate a platform request with.
-func TestPlatformValidationRejectsMissingCredentials(t *testing.T) {
+func TestOAuthValidationRejectsMissingCredentials(t *testing.T) {
 	cfg := configuredWith(t, map[string]any{})
 
-	_, err := config.ClientSet(cfg, config.CredValPlatform)
+	_, err := config.ClientSet(cfg, config.CredValOAuth)
 
 	assert.EqualError(t, err, " No OAuth Client ID for the Automation API has been specified. Use either the environment variable `DT_AUTOMATION_CLIENT_ID` or the configuration attribute `automation_client_id` of the provider for that")
 }
