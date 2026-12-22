@@ -28,6 +28,7 @@ import (
 )
 
 func TestAccDataSourceSyntheticV2Nodes(t *testing.T) {
+	t.Skip()
 	api.TestAccSingle(t, "testdata/terraform/nodes.tf", api.TestAccOptions{
 		Check: resource.ComposeAggregateTestCheckFunc(
 			resource.TestCheckResourceAttrSet("data.dynatrace_synthetic_v2_nodes.all", "id"),

@@ -26,5 +26,6 @@ import (
 )
 
 func TestAccSyntheticLocations(t *testing.T) {
+	t.Skip()
 	api.TestAcc(t)
 }

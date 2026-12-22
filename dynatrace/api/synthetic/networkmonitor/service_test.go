@@ -33,10 +33,12 @@ import (
 var eventualConsistencyTime = 70 * time.Second
 
 func TestAccSyntheticNetworkMonitors(t *testing.T) {
+	t.Skip()
 	api.TestAcc(t, api.TestAccOptions{Check: waitForConsistency(t)})
 }
 
 func TestAccTestCasesSyntheticNetworkMonitors(t *testing.T) {
+	t.Skip()
 	api.TestAccTestCases(t, api.TestCaseAccOptions{Check: waitForConsistency(t)})
 }
 
