@@ -124,6 +124,7 @@ func (me *OutageHandling) MarshalHCL(properties hcl.Properties) error {
 }
 
 func (me *OutageHandling) UnmarshalHCL(decoder hcl.Decoder) error {
+	DecodeOptionalBool(decoder, "retry_on_error", &me.RetryOnError)
 	return decoder.DecodeAll(map[string]any{
 		"global_consecutive_outage_count_threshold": &me.GlobalConsecutiveOutageCountThreshold,
 		"global_outages": &me.GlobalOutages,
@@ -131,6 +132,5 @@ func (me *OutageHandling) UnmarshalHCL(decoder hcl.Decoder) error {
 		"local_location_outage_count_threshold":    &me.LocalLocationOutageCountThreshold,
 		"local_outages":                            &me.LocalOutages,
 		"origin":                                   &me.Origin,
-		"retry_on_error":                           &me.RetryOnError,
 	})
 }

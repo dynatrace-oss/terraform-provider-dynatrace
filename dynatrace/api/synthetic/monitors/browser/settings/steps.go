@@ -174,23 +174,20 @@ func (me Step) MarshalHCL(properties hcl.Properties) error {
 
 func (me *Step) UnmarshalHCL(decoder hcl.Decoder) error {
 	// The API defaults the blur event to `true` for keystroke steps, so an explicit `false` must be sent
-	if value, ok := decoder.GetOkExists("simulate_blur_event"); ok {
-		simulateBlurEvent := value.(bool)
-		me.SimulateBlurEvent = &simulateBlurEvent
-	}
+	common.DecodeOptionalBool(decoder, "simulate_blur_event", &me.SimulateBlurEvent)
+	common.DecodeOptionalBool(decoder, "simulate_return_key", &me.SimulateReturnKey)
 	return decoder.DecodeAll(map[string]any{
-		"authentication":      &me.Authentication,
-		"button":              &me.Button,
-		"cookies":             &me.Cookies,
-		"input":               &me.Input,
-		"java_script":         &me.JavaScript,
-		"name":                &me.Name,
-		"selections":          &me.Selections,
-		"simulate_return_key": &me.SimulateReturnKey,
-		"target":              &me.Target,
-		"type":                &me.Type,
-		"url":                 &me.URL,
-		"validation_rules":    &me.ValidationRules,
-		"wait_condition":      &me.WaitCondition,
+		"authentication":   &me.Authentication,
+		"button":           &me.Button,
+		"cookies":          &me.Cookies,
+		"input":            &me.Input,
+		"java_script":      &me.JavaScript,
+		"name":             &me.Name,
+		"selections":       &me.Selections,
+		"target":           &me.Target,
+		"type":             &me.Type,
+		"url":              &me.URL,
+		"validation_rules": &me.ValidationRules,
+		"wait_condition":   &me.WaitCondition,
 	})
 }

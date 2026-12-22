@@ -190,3 +190,42 @@ func TestSettings_MarshalHCL(t *testing.T) {
 	device := configuration["device"].([]any)[0].(hcl.Properties)
 	assert.Equal(t, "Desktop", device["name"])
 }
+
+func TestSettings_UnmarshalHCL_ExplicitFalse(t *testing.T) {
+	raw := rawSettings()
+	raw["outage_handling"] = []any{map[string]any{
+		"global_outages": true, "global_consecutive_outage_count_threshold": 1, "retry_on_error": false,
+	}}
+	configuration := raw["configuration"].([]any)[0].(map[string]any)
+	configuration["monitor_cross_origin_frames"] = false
+	configuration["chromium_startup_flags"] = []any{map[string]any{
+		"ignore_certificate_errors":     false,
+		"disable_site_isolation_trials": false,
+		"test_type":                     false,
+	}}
+	keystrokes := raw["steps"].([]any)[0].(map[string]any)["step"].([]any)[2].(map[string]any)
+	keystrokes["simulate_return_key"] = false
+	keystrokes["simulate_blur_event"] = false
+	keystrokes["input"] = []any{map[string]any{"type": "PLAIN", "text_value": "x", "masked": false}}
+
+	var settings monitor.Settings
+	d := schema.TestResourceDataRaw(t, new(monitor.Settings).Schema(), raw)
+	require.NoError(t, settings.UnmarshalHCL(hcl.DecoderFrom(d)))
+
+	data, err := json.Marshal(&settings)
+	require.NoError(t, err)
+	var payload map[string]any
+	require.NoError(t, json.Unmarshal(data, &payload))
+
+	assert.Equal(t, false, payload["outageHandling"].(map[string]any)["retryOnError"])
+	configurationJSON := payload["configuration"].(map[string]any)
+	assert.Equal(t, false, configurationJSON["monitorCrossOriginFrames"])
+	flags := configurationJSON["chromiumStartupFlags"].(map[string]any)
+	assert.Equal(t, false, flags["ignore-certificate-errors"])
+	assert.Equal(t, false, flags["disable-site-isolation-trials"])
+	assert.Equal(t, false, flags["test-type"])
+	step := payload["steps"].([]any)[2].(map[string]any)
+	assert.Equal(t, false, step["simulateReturnKey"])
+	assert.Equal(t, false, step["simulateBlurEvent"])
+	assert.Equal(t, false, step["input"].(map[string]any)["masked"])
+}

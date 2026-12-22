@@ -18,6 +18,7 @@
 package settings
 
 import (
+	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/common"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/terraform/hcl"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 )
@@ -383,10 +384,10 @@ func (me *Input) MarshalHCL(properties hcl.Properties) error {
 }
 
 func (me *Input) UnmarshalHCL(decoder hcl.Decoder) error {
+	common.DecodeOptionalBool(decoder, "masked", &me.Masked)
 	return decoder.DecodeAll(map[string]any{
 		"credential_field": &me.CredentialField,
 		"credential_id":    &me.CredentialID,
-		"masked":           &me.Masked,
 		"text_value":       &me.TextValue,
 		"type":             &me.Type,
 	})

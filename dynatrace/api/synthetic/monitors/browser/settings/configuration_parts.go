@@ -167,17 +167,17 @@ func (me *ChromiumStartupFlags) MarshalHCL(properties hcl.Properties) error {
 }
 
 func (me *ChromiumStartupFlags) UnmarshalHCL(decoder hcl.Decoder) error {
+	common.DecodeOptionalBool(decoder, "disable_site_isolation_trials", &me.DisableSiteIsolationTrials)
+	common.DecodeOptionalBool(decoder, "ignore_certificate_errors", &me.IgnoreCertificateErrors)
+	common.DecodeOptionalBool(decoder, "test_type", &me.TestType)
 	var disableFeatures map[string]string
 	if err := decoder.DecodeAll(map[string]any{
-		"autoplay_policy":               &me.AutoplayPolicy,
-		"disable_features":              &disableFeatures,
-		"disable_site_isolation_trials": &me.DisableSiteIsolationTrials,
-		"disable_web_security":          &me.DisableWebSecurity,
-		"host_resolver_rules":           &me.HostResolverRules,
-		"ignore_certificate_errors":     &me.IgnoreCertificateErrors,
-		"ssl_version_max":               &me.SSLVersionMax,
-		"ssl_version_min":               &me.SSLVersionMin,
-		"test_type":                     &me.TestType,
+		"autoplay_policy":      &me.AutoplayPolicy,
+		"disable_features":     &disableFeatures,
+		"disable_web_security": &me.DisableWebSecurity,
+		"host_resolver_rules":  &me.HostResolverRules,
+		"ssl_version_max":      &me.SSLVersionMax,
+		"ssl_version_min":      &me.SSLVersionMin,
 	}); err != nil {
 		return err
 	}
