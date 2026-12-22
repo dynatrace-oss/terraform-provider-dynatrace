@@ -108,7 +108,7 @@ const (
 	CredValDefault = iota
 	CredValIAM
 	CredValCluster
-	CredValPlatform
+	CredValOAuth
 	CredValNone
 	CredValExport
 	CredValExportIAM
@@ -208,7 +208,7 @@ func validateCredentials(conf *ProviderConfiguration, CredentialValidation int) 
 		if len(conf.ClusterAPIV2URL) == 0 {
 			return fmt.Errorf(" No Cluster URL has been specified. Use either the environment variable `DT_CLUSTER_URL` or the configuration attribute `dt_cluster_url` of the provider for that")
 		}
-	case CredValPlatform:
+	case CredValOAuth:
 		if !conf.Platform.ContainsWorkloadIdentityFederation() {
 			if len(conf.Platform.ClientID) == 0 {
 				return fmt.Errorf(" No OAuth Client ID for the Automation API has been specified. Use either the environment variable `DT_AUTOMATION_CLIENT_ID` or the configuration attribute `automation_client_id` of the provider for that")
@@ -227,7 +227,7 @@ func validateCredentials(conf *ProviderConfiguration, CredentialValidation int) 
 		if len(conf.EnvironmentURL) == 0 {
 			return fmt.Errorf(" No Environment URL has been specified. Use either the environment variable `DYNATRACE_ENV_URL` or the configuration attribute `dt_env_url` of the provider for that")
 		}
-		if len(conf.APIToken) == 0 && len(conf.Platform.PlatformToken) == 0 && validateCredentials(conf, CredValPlatform) != nil {
+		if len(conf.APIToken) == 0 && len(conf.Platform.PlatformToken) == 0 && validateCredentials(conf, CredValOAuth) != nil {
 			return fmt.Errorf(" No API Token, Platform Token, Workload Identity Federation, or OAuth has been specified for export. More detailed information can be found in the documentation at https://registry.terraform.io/providers/dynatrace-oss/dynatrace/latest/docs#configure-the-dynatrace-provider")
 		}
 	case CredValExportIAM:
