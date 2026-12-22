@@ -1,3 +1,4 @@
+# A property is added
 data "dynatrace_synthetic_v2_location" "location" {
   name = "Location"
 }
@@ -8,8 +9,6 @@ resource "dynatrace_synthetic_v2_browser_monitor" "browser" {
   frequency_min = 15
   locations     = [data.dynatrace_synthetic_v2_location.location.id]
   configuration {
-    # A property is added and the trusted events are enabled
-    trusted_events = true
     experimental_properties {
       property {
         name  = "first"

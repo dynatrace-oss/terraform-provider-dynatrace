@@ -384,7 +384,9 @@ func (me *Input) MarshalHCL(properties hcl.Properties) error {
 }
 
 func (me *Input) UnmarshalHCL(decoder hcl.Decoder) error {
-	common.DecodeOptionalBool(decoder, "masked", &me.Masked)
+	if decoder.Get("type") == "PLAIN" {
+		common.DecodeOptionalBool(decoder, "masked", &me.Masked)
+	}
 	return decoder.DecodeAll(map[string]any{
 		"credential_field": &me.CredentialField,
 		"credential_id":    &me.CredentialID,

@@ -173,9 +173,11 @@ func (me Step) MarshalHCL(properties hcl.Properties) error {
 }
 
 func (me *Step) UnmarshalHCL(decoder hcl.Decoder) error {
-	// The API defaults the blur event to `true` for keystroke steps, so an explicit `false` must be sent
-	common.DecodeOptionalBool(decoder, "simulate_blur_event", &me.SimulateBlurEvent)
-	common.DecodeOptionalBool(decoder, "simulate_return_key", &me.SimulateReturnKey)
+	// Only keystroke steps accept the flags, the API defaults the blur event to `true`, so an explicit `false` must be sent
+	if decoder.Get("type") == string(StepTypes.Keystrokes) {
+		common.DecodeOptionalBool(decoder, "simulate_blur_event", &me.SimulateBlurEvent)
+		common.DecodeOptionalBool(decoder, "simulate_return_key", &me.SimulateReturnKey)
+	}
 	return decoder.DecodeAll(map[string]any{
 		"authentication":   &me.Authentication,
 		"button":           &me.Button,

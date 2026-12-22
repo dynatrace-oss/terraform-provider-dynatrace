@@ -41,7 +41,6 @@ type Configuration struct {
 	NetworkThrottling        *NetworkThrottling     `json:"networkThrottling,omitempty"`        // Network throttling
 	Proxy                    *Proxy                 `json:"proxy,omitempty"`                    // Proxy
 	RequestHeaderOptions     *RequestHeaderOptions  `json:"requestHeaderOptions,omitempty"`     // Header options
-	TrustedEvents            *bool                  `json:"trustedEvents,omitempty"`            // Trusted events
 	UseIESupportedAgent      bool                   `json:"useIESupportedAgent"`                // Use the agent which supports Internet Explorer
 	UserAgent                *string                `json:"userAgent,omitempty"`                // User agent
 }
@@ -170,12 +169,6 @@ func (me *Configuration) Schema() map[string]*schema.Schema {
 			MaxItems:    1,
 			Elem:        &schema.Resource{Schema: new(RequestHeaderOptions).Schema()},
 		},
-		"trusted_events": {
-			Type:        schema.TypeBool,
-			Description: "If `true`, events are dispatched as trusted events",
-			Optional:    true,
-			Computed:    true,
-		},
 		"use_ie_supported_agent": {
 			Type:        schema.TypeBool,
 			Description: "Use the agent which supports Internet Explorer",
@@ -209,7 +202,6 @@ func (me *Configuration) MarshalHCL(properties hcl.Properties) error {
 		"network_throttling":          me.NetworkThrottling,
 		"proxy":                       me.Proxy,
 		"request_header_options":      me.RequestHeaderOptions,
-		"trusted_events":              me.TrustedEvents,
 		"use_ie_supported_agent":      me.UseIESupportedAgent,
 		"user_agent":                  me.UserAgent,
 	})
@@ -234,7 +226,6 @@ func (me *Configuration) UnmarshalHCL(decoder hcl.Decoder) error {
 		"network_throttling":      &me.NetworkThrottling,
 		"proxy":                   &me.Proxy,
 		"request_header_options":  &me.RequestHeaderOptions,
-		"trusted_events":          &me.TrustedEvents,
 		"use_ie_supported_agent":  &me.UseIESupportedAgent,
 		"user_agent":              &me.UserAgent,
 	})
