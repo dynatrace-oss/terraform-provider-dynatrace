@@ -59,7 +59,7 @@ func TestGet(t *testing.T) {
 			Locations:        []string{"SYNTHETIC_LOCATION-1"},
 			SecurityContext:  []string{"ctx"},
 			PrimaryGrailTags: common.PrimaryGrailTags{{Key: "team", Value: "synthetic"}},
-			OutageHandling:   &common.OutageHandling{GlobalOutages: true, GlobalConsecutiveOutageCountThreshold: new(1)},
+			OutageHandling:   &monitor.OutageHandling{OutageHandling: common.OutageHandling{GlobalOutages: true, GlobalConsecutiveOutageCountThreshold: new(1)}},
 			Tags: common.TagsWithSourceInfo{
 				{Key: "user-tag", Value: new("v"), Context: new("CONTEXTLESS"), Source: &common.TagSources.User},
 				{Key: "rule-tag", Value: new("v"), Context: new("CONTEXTLESS"), Source: &common.TagSources.RuleBased},

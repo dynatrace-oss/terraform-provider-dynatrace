@@ -32,7 +32,7 @@ type Settings struct {
 	Locations                []string                          `json:"locations"`                          // The locations to which the monitor is assigned
 	ManuallyAssignedEntities []string                          `json:"manuallyAssignedEntities,omitempty"` // Manually assigned entities
 	Name                     string                            `json:"name"`                               // Name of the monitor
-	OutageHandling           *common.OutageHandling            `json:"outageHandling,omitempty"`           // Outage handling configuration
+	OutageHandling           *OutageHandling                   `json:"outageHandling,omitempty"`           // Outage handling configuration
 	PerformanceThresholds    *common.StepPerformanceThresholds `json:"performanceThresholds,omitempty"`    // Performance thresholds configuration
 	PrimaryGrailTags         common.PrimaryGrailTags           `json:"primaryGrailTags,omitempty"`         // Primary Grail tags, up to 20
 	SecurityContext          []string                          `json:"securityContext,omitempty"`          // Security context, up to 10 values
@@ -93,7 +93,7 @@ func (me *Settings) Schema() map[string]*schema.Schema {
 			Type:        schema.TypeList,
 			Description: "Outage handling configuration",
 			Optional:    true,
-			Elem:        &schema.Resource{Schema: new(common.OutageHandling).Schema()},
+			Elem:        &schema.Resource{Schema: new(OutageHandling).Schema()},
 			MinItems:    1,
 			MaxItems:    1,
 			Computed:    true,

@@ -35,7 +35,6 @@ type OutageHandling struct {
 	LocalLocationOutageCountThreshold     *int    `json:"localLocationOutageCountThreshold,omitempty"`     // Number of failing locations
 	LocalOutages                          bool    `json:"localOutages"`                                    // Generate a problem and send an alert when the monitor is unavailable for one or more consecutive runs at any location
 	Origin                                *string `json:"origin,omitempty"`                                // Indicates the origin of these settings
-	RetryOnError                          *bool   `json:"retryOnError,omitempty"`                          // Only Browser Monitor property. If set to true, execution retry will take place in case the monitor fails
 }
 
 func (me *OutageHandling) Schema() map[string]*schema.Schema {
@@ -71,12 +70,6 @@ func (me *OutageHandling) Schema() map[string]*schema.Schema {
 		"origin": {
 			Type:        schema.TypeString,
 			Description: "Indicates the origin of these settings. Possible values are `MONITOR`, `TENANT`, `DEFAULT` and `UNKNOWN`",
-			Optional:    true,
-			Computed:    true,
-		},
-		"retry_on_error": {
-			Type:        schema.TypeBool,
-			Description: "Only Browser Monitor property. If set to `true`, execution retry will take place in case the monitor fails",
 			Optional:    true,
 			Computed:    true,
 		},
@@ -119,12 +112,10 @@ func (me *OutageHandling) MarshalHCL(properties hcl.Properties) error {
 		"local_location_outage_count_threshold":    me.LocalLocationOutageCountThreshold,
 		"local_outages":                            me.LocalOutages,
 		"origin":                                   me.Origin,
-		"retry_on_error":                           me.RetryOnError,
 	})
 }
 
 func (me *OutageHandling) UnmarshalHCL(decoder hcl.Decoder) error {
-	DecodeOptionalBool(decoder, "retry_on_error", &me.RetryOnError)
 	return decoder.DecodeAll(map[string]any{
 		"global_consecutive_outage_count_threshold": &me.GlobalConsecutiveOutageCountThreshold,
 		"global_outages": &me.GlobalOutages,
