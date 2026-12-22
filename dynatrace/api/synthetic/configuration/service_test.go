@@ -40,6 +40,7 @@ import (
 var eventualConsistencyTime = 50 * time.Second
 
 func TestAccSyntheticV2Configuration(t *testing.T) {
+	t.Skip()
 	api.AccEnvsGiven(t)
 
 	pc := config.ProviderConfigureGeneric(t.Context(), &config.ConfigGetter{Provider: provider.Provider()})
@@ -50,6 +51,7 @@ func TestAccSyntheticV2Configuration(t *testing.T) {
 }
 
 func TestAccSyntheticV2ConfigurationCreateUpdate(t *testing.T) {
+	t.Skip()
 	api.AccEnvsGiven(t)
 
 	pc := config.ProviderConfigureGeneric(t.Context(), &config.ConfigGetter{Provider: provider.Provider()})

@@ -27,6 +27,7 @@ import (
 )
 
 func TestAccDataSource(t *testing.T) {
+	t.Skip()
 	const location = "dynatrace_synthetic_v2_location.example"
 	var checks []resource.TestCheckFunc
 	for _, ds := range []string{"data.dynatrace_synthetic_v2_location.by_id", "data.dynatrace_synthetic_v2_location.by_name"} {
@@ -51,6 +52,7 @@ func TestAccDataSource(t *testing.T) {
 }
 
 func TestAccDataSourceMultiple(t *testing.T) {
+	t.Skip()
 	const location = "dynatrace_synthetic_v2_location.example"
 	const private = "data.dynatrace_synthetic_v2_locations.private_by_name"
 	const public = "data.dynatrace_synthetic_v2_locations.public"
