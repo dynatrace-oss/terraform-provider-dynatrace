@@ -72,8 +72,6 @@ import (
 	platformslo "github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/slo/platform"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/synthetic/locations"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/synthetic/nodes"
-	syntheticv2locations "github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/syntheticv2/locations"
-	syntheticv2nodes "github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/syntheticv2/nodes"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/tenant"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/updatewindows"
 	v2alerting "github.com/dynatrace-oss/terraform-provider-dynatrace/datasources/v2alerting"
@@ -283,7 +281,6 @@ func Provider() *schema.Provider {
 			"dynatrace_aws_credentials":                 aws_credentials.DataSource(),
 			"dynatrace_azure_credentials":               azure_credentials.DataSource(),
 			"dynatrace_synthetic_nodes":                 nodes.DataSource(),
-			"dynatrace_synthetic_v2_nodes":              syntheticv2nodes.DataSourceMultiple(),
 			"dynatrace_tenant":                          tenant.DataSource(),
 			"dynatrace_vulnerability_alerting":          vulnerabilityalerting.DataSource(),
 			"dynatrace_attack_alerting":                 attackalerting.DataSource(),
@@ -307,8 +304,6 @@ func Provider() *schema.Provider {
 			"dynatrace_hub_extension_v2_active_version": active_version.DataSource(),
 			"dynatrace_hub_extension_v2_latest_version": latest_version.DataSource(),
 			"dynatrace_hub_extension_v2_configs":        extension_config.DataSource(),
-			"dynatrace_synthetic_v2_locations":          syntheticv2locations.DataSourceMultiple(),
-			"dynatrace_synthetic_v2_location":           syntheticv2locations.DataSource(),
 		},
 		ResourcesMap: map[string]*schema.Resource{
 			"dynatrace_custom_service":                                       resources.NewGeneric(export.ResourceTypes.CustomService).Resource(),
@@ -756,9 +751,6 @@ func Provider() *schema.Provider {
 			"dynatrace_openpipeline_v2_smartscape_events_pipelinegroups":     resources.NewGeneric(export.ResourceTypes.OpenpipelineSmartscapeEventsPipelinegroups).Resource(),
 			"dynatrace_openpipeline_v2_smartscape_events_pipelines":          resources.NewGeneric(export.ResourceTypes.OpenpipelineSmartscapeEventsPipelines).Resource(),
 			"dynatrace_openpipeline_v2_smartscape_events_routing":            resources.NewGeneric(export.ResourceTypes.OpenpipelineSmartscapeEventsRouting).Resource(),
-			"dynatrace_synthetic_v2_location":                                resources.NewGeneric(export.ResourceTypes.SyntheticV2Location).Resource(),
-			"dynatrace_synthetic_v2_configuration":                           resources.NewGeneric(export.ResourceTypes.SyntheticV2Configuration).Resource(),
-			"dynatrace_synthetic_v2_network_monitor":                         resources.NewGeneric(export.ResourceTypes.SyntheticV2NetworkMonitor).Resource(),
 			"dynatrace_rum_mobile_capture_properties":                        resources.NewGeneric(export.ResourceTypes.RumMobileCaptureProperties).Resource(),
 			"dynatrace_rum_web_capture_properties":                           resources.NewGeneric(export.ResourceTypes.RumWebCaptureProperties).Resource(),
 		},
