@@ -2185,6 +2185,7 @@ var excludeListedResourceGroups = []ResourceExclusionGroup{
 			{ResourceTypes.PlatformSLO, ""},
 			{ResourceTypes.SettingsPermissions, ""},
 			{ResourceTypes.SyntheticV2Location, ""},
+			{ResourceTypes.SyntheticV2NetworkMonitor, ""},
 		},
 	},
 	{
