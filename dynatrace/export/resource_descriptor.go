@@ -28,9 +28,6 @@ import (
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/extensions/monitoringconfigurations"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/grail/segments"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/iam/permissions"
-	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/configuration"
-	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/location"
-	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/networkmonitor"
 	settingsPermissions "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/v2/settings/objects/permissions"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/rest"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/provider/config"
@@ -2050,12 +2047,6 @@ var AllResources = map[ResourceType]ResourceDescriptor{
 		openpipelinesmartscapeeventsrouting.Service,
 		Dependencies.ID(ResourceTypes.OpenpipelineSmartscapeEventsPipelines),
 	),
-	ResourceTypes.SyntheticV2Location:      NewResourceDescriptor(location.Service),
-	ResourceTypes.SyntheticV2Configuration: NewResourceDescriptor(configuration.Service),
-	ResourceTypes.SyntheticV2NetworkMonitor: NewResourceDescriptor(
-		networkmonitor.Service,
-		Dependencies.ID(ResourceTypes.SyntheticV2Location),
-	),
 	ResourceTypes.RumMobileCaptureProperties: NewResourceDescriptor(
 		rummobilecaptureproperties.Service,
 		Dependencies.ID(ResourceTypes.MobileApplication),
@@ -2181,11 +2172,8 @@ var excludeListedResourceGroups = []ResourceExclusionGroup{
 			{ResourceTypes.HubExtensionV2Config, ""},
 			{ResourceTypes.PlatformBucket, ""},
 			{ResourceTypes.Segments, ""},
-			{ResourceTypes.SyntheticV2Configuration, ""},
 			{ResourceTypes.PlatformSLO, ""},
 			{ResourceTypes.SettingsPermissions, ""},
-			{ResourceTypes.SyntheticV2Location, ""},
-			{ResourceTypes.SyntheticV2NetworkMonitor, ""},
 		},
 	},
 	{
