@@ -1,4 +1,4 @@
-//go:build integration
+//go:build integration && classic
 
 /**
 * @license
@@ -25,14 +25,14 @@ import (
 
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/v1/config/synthetic/locations"
 	locsettings "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/v1/config/synthetic/locations/settings"
-	testing2 "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/testing"
+	testingapi "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/testing/api"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/provider/config"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 func TestSyntheticLocations(t *testing.T) {
-	pc := config.ProviderConfigureGeneric(t.Context(), testing2.EnvironmentGetter(t))
+	pc := config.ProviderConfigureGeneric(t.Context(), testingapi.EnvironmentGetter(t))
 	service, err := locations.Service(pc)
 	require.NoError(t, err)
 

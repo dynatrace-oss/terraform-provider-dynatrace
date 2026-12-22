@@ -1,4 +1,4 @@
-//go:build integration
+//go:build integration && classic
 
 // even though it's multiObject: false, we don't need the sequential_integration tag,
 // as this is 1 object "per entity" (e.g., two synthetic monitors are possible)
