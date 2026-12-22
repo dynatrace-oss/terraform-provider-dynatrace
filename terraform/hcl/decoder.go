@@ -591,7 +591,7 @@ func (d *decoder) GetOkExists(key string) (any, bool) {
 		res, ok := d.parent.GetOkExists(key)
 		return res, ok
 	}
-	return d.parent.GetOk(d.address + "." + key)
+	return d.parent.GetOkExists(d.address + "." + key)
 }
 
 func (d *decoder) Get(key string) any {
