@@ -228,4 +228,9 @@ func TestSettings_UnmarshalHCL_ExplicitFalse(t *testing.T) {
 	assert.Equal(t, false, step["simulateReturnKey"])
 	assert.Equal(t, false, step["simulateBlurEvent"])
 	assert.Equal(t, false, step["input"].(map[string]any)["masked"])
+
+	for _, other := range payload["steps"].([]any)[:2] {
+		assert.NotContains(t, other, "simulateBlurEvent")
+		assert.NotContains(t, other, "simulateReturnKey")
+	}
 }
