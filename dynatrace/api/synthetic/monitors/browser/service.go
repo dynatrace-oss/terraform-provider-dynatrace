@@ -15,15 +15,15 @@
 * limitations under the License.
  */
 
-package networkmonitor
+package browser
 
 import (
 	"context"
 	"encoding/json"
 
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api"
+	monitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/browser/settings"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/common"
-	monitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/networkmonitor/settings"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/rest"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/settings"
 
@@ -31,7 +31,7 @@ import (
 	"github.com/dynatrace/dynatrace-configuration-as-code-core/clients/synthetic"
 )
 
-const SchemaID = "platform:synthetic:monitors:network"
+const SchemaID = "platform:synthetic:monitors:browser"
 
 type monitorsClient interface {
 	ListMonitors(ctx context.Context, opts synthetic.ListMonitorsOptions) (coreapi.ListResponse, error)
@@ -69,7 +69,7 @@ func (me *service) SchemaID() string {
 
 func (me *service) List(ctx context.Context) (api.Stubs, error) {
 	listResponse, err := me.client.ListMonitors(ctx, synthetic.ListMonitorsOptions{
-		MonitorSelector: "type(" + string(monitor.MonitorTypes.NetworkAvailability) + ")",
+		MonitorSelector: "type(" + string(monitor.MonitorTypes.Browser) + ")",
 	})
 	if err != nil {
 		return nil, err

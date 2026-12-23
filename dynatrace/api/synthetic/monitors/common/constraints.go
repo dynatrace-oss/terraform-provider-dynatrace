@@ -15,7 +15,7 @@
 * limitations under the License.
  */
 
-package settings
+package common
 
 import (
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/terraform/hcl"
@@ -28,7 +28,7 @@ func (me *Constraints) Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
 		"constraint": {
 			Type:        schema.TypeSet,
-			Description: "The network availability monitor constraint",
+			Description: "The monitor constraint",
 			Required:    true,
 			MinItems:    1,
 			Elem:        &schema.Resource{Schema: new(Constraint).Schema()},
@@ -51,7 +51,7 @@ func (me *Constraints) UnmarshalHCL(decoder hcl.Decoder) error {
 
 type Constraint struct {
 	Properties map[string]string `json:"properties"` // Key/value pairs of constraint properties, most constraint types use `operator` and `value`
-	Type       string            `json:"type"`       // Constraint type, allowed values depend on the step or request context
+	Type       string            `json:"type"`       // Constraint type, allowed values depend on the monitor type and the step or request context
 }
 
 func (me *Constraint) Schema() map[string]*schema.Schema {
@@ -64,7 +64,7 @@ func (me *Constraint) Schema() map[string]*schema.Schema {
 		},
 		"type": {
 			Type:        schema.TypeString,
-			Description: "Constraint type. Allowed values depend on the step or request context. Step constraints: `SUCCESS_RATE_PERCENT`. Request configuration constraints are specific to the request type, for example `ICMP_SUCCESS_RATE_PERCENT` (ICMP) and `DNS_STATUS_CODE` (DNS)",
+			Description: "Constraint type. Allowed values depend on the monitor type and the step or request context. For example `SUCCESS_RATE_PERCENT` and `ICMP_SUCCESS_RATE_PERCENT` for network availability monitors or `HTTP_STATUSES` for HTTP monitors",
 			Required:    true,
 		},
 	}

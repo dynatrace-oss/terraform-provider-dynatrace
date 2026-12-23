@@ -34,6 +34,10 @@ func (me *Settings) Name() string {
 	return me.HttpId
 }
 
+func (me *Settings) Deprecated() string {
+	return "This resource has been deprecated, please use `dynatrace_synthetic_v2_http_monitor` instead."
+}
+
 func (me *Settings) Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
 		"http_id": {

@@ -30,7 +30,9 @@ import (
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/iam/permissions"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/configuration"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/location"
-	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/networkmonitor"
+	browsermonitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/browser"
+	httpmonitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/http"
+	networkmonitor "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/synthetic/monitors/network"
 	settingsPermissions "github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/api/v2/settings/objects/permissions"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/dynatrace/rest"
 	"github.com/dynatrace-oss/terraform-provider-dynatrace/provider/config"
@@ -2056,6 +2058,14 @@ var AllResources = map[ResourceType]ResourceDescriptor{
 		networkmonitor.Service,
 		Dependencies.ID(ResourceTypes.SyntheticV2Location),
 	),
+	ResourceTypes.SyntheticV2HTTPMonitor: NewResourceDescriptor(
+		httpmonitor.Service,
+		Dependencies.ID(ResourceTypes.SyntheticV2Location),
+	),
+	ResourceTypes.SyntheticV2BrowserMonitor: NewResourceDescriptor(
+		browsermonitor.Service,
+		Dependencies.ID(ResourceTypes.SyntheticV2Location),
+	),
 	ResourceTypes.RumMobileCaptureProperties: NewResourceDescriptor(
 		rummobilecaptureproperties.Service,
 		Dependencies.ID(ResourceTypes.MobileApplication),
@@ -2077,6 +2087,8 @@ type ResourceExclusionGroup struct {
 }
 
 const replacedByNetworkMonitor = "Replaced by dynatrace_synthetic_v2_network_monitor"
+const replacedByHTTPMonitor = "Replaced by dynatrace_synthetic_v2_http_monitor"
+const replacedByBrowserMonitor = "Replaced by dynatrace_synthetic_v2_browser_monitor"
 
 var excludeListedResourceGroups = []ResourceExclusionGroup{
 	// ResourceTypes.SpanAttribute, // Replaced by dynatrace_attribute_allow_list and dynatrace_attribute_masking. Commenting out of the excludeList temporarily..
@@ -2117,6 +2129,14 @@ var excludeListedResourceGroups = []ResourceExclusionGroup{
 			{ResourceTypes.NetworkMonitor, replacedByNetworkMonitor},
 			{ResourceTypes.NetworkMonitorOutageHandling, replacedByNetworkMonitor},
 			{ResourceTypes.SyntheticPrimarygrailtags, replacedByNetworkMonitor},
+			{ResourceTypes.HTTPMonitor, replacedByHTTPMonitor},
+			{ResourceTypes.HTTPMonitorScript, replacedByHTTPMonitor},
+			{ResourceTypes.HttpMonitorCookies, replacedByHTTPMonitor},
+			{ResourceTypes.HttpMonitorOutageHandling, replacedByHTTPMonitor},
+			{ResourceTypes.HttpMonitorPerformanceThresholds, replacedByHTTPMonitor},
+			{ResourceTypes.BrowserMonitor, replacedByBrowserMonitor},
+			{ResourceTypes.BrowserMonitorOutageHandling, replacedByBrowserMonitor},
+			{ResourceTypes.BrowserMonitorPerformanceThresholds, replacedByBrowserMonitor},
 		},
 	},
 	{

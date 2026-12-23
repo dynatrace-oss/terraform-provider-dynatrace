@@ -64,6 +64,10 @@ func (me *SyntheticMonitor) MarshalJSON() ([]byte, error) {
 	})
 }
 
+func (me *SyntheticMonitor) Deprecated() string {
+	return "This resource has been deprecated, please use `dynatrace_synthetic_v2_http_monitor` instead."
+}
+
 func (me *SyntheticMonitor) Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
 		"name": {

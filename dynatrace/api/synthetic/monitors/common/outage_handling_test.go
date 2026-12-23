@@ -131,7 +131,6 @@ func TestOutageHandling_UnmarshalHCL(t *testing.T) {
 		"local_outages": true,
 		"local_consecutive_outage_count_threshold": 3,
 		"local_location_outage_count_threshold":    1,
-		"retry_on_error":                           true,
 	})
 
 	var oh OutageHandling
@@ -142,7 +141,6 @@ func TestOutageHandling_UnmarshalHCL(t *testing.T) {
 	assert.True(t, oh.LocalOutages)
 	assert.Equal(t, 3, *oh.LocalConsecutiveOutageCountThreshold)
 	assert.Equal(t, 1, *oh.LocalLocationOutageCountThreshold)
-	assert.True(t, *oh.RetryOnError)
 }
 
 func TestOutageHandling_MarshalHCL(t *testing.T) {
