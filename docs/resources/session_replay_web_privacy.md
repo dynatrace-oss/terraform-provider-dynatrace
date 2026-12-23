@@ -64,8 +64,8 @@ resource "dynatrace_session_replay_web_privacy" "#name#" {
 
 Required:
 
-- `playback_masking_preset` (String) (Field has overlap with `dynatrace_application_data_privacy`) Possible Values: `MASK_ALL`, `MASK_USER_INPUT`, `ALLOW_LIST`, `BLOCK_LIST`
-- `recording_masking_preset` (String) (Field has overlap with `dynatrace_application_data_privacy`) Possible Values: `MASK_USER_INPUT`, `ALLOW_LIST`, `BLOCK_LIST`, `MASK_ALL`
+- `playback_masking_preset` (String) (Field has overlap with `dynatrace_application_data_privacy`) Playback masking settings are applied during playback of recorded sessions, including playback of sessions that were recorded before these settings were applied. Possible values: `ALLOW_LIST`, `BLOCK_LIST`, `MASK_ALL`, `MASK_USER_INPUT`
+- `recording_masking_preset` (String) (Field has overlap with `dynatrace_application_data_privacy`) Recording masking settings are applied at record time. When you set these settings to a more restrictive option, the same option is also enabled for the playback masking settings. Possible values: `ALLOW_LIST`, `BLOCK_LIST`, `MASK_ALL`, `MASK_USER_INPUT`
 
 Optional:
 
@@ -86,7 +86,7 @@ Required:
 
 Required:
 
-- `target` (String) Possible Values: `ATTRIBUTE`, `ELEMENT`
+- `target` (String) Choose the masking rule target type. Possible values: `ATTRIBUTE`, `ELEMENT`
 
 Optional:
 
@@ -107,7 +107,7 @@ Required:
 
 Required:
 
-- `target` (String) Possible Values: `ELEMENT`, `ATTRIBUTE`
+- `target` (String) Choose the masking rule target type. Possible values: `ATTRIBUTE`, `ELEMENT`
 
 Optional:
 
@@ -129,7 +129,7 @@ Required:
 
 Required:
 
-- `target` (String) Possible Values: `ATTRIBUTE`, `ELEMENT`
+- `target` (String) Choose the masking rule target type. Possible values: `ATTRIBUTE`, `ELEMENT`
 
 Optional:
 
@@ -150,7 +150,7 @@ Required:
 
 Required:
 
-- `target` (String) Possible Values: `ELEMENT`, `ATTRIBUTE`
+- `target` (String) Choose the masking rule target type. Possible values: `ATTRIBUTE`, `ELEMENT`
 
 Optional:
 

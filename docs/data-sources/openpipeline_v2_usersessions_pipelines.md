@@ -104,6 +104,7 @@ Read-Only:
 - `histogram_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--cost_allocation--processors--processor--histogram_metric))
 - `id` (String)
 - `inline_lookup` (List of Object) (see [below for nested schema](#nestedobjatt--items--cost_allocation--processors--processor--inline_lookup))
+- `json_extraction` (List of Object) (see [below for nested schema](#nestedobjatt--items--cost_allocation--processors--processor--json_extraction))
 - `matcher` (String)
 - `product_allocation` (List of Object) (see [below for nested schema](#nestedobjatt--items--cost_allocation--processors--processor--product_allocation))
 - `sample_data` (String)
@@ -119,6 +120,7 @@ Read-Only:
 - `technology` (List of Object) (see [below for nested schema](#nestedobjatt--items--cost_allocation--processors--processor--technology))
 - `type` (String)
 - `value_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--cost_allocation--processors--processor--value_metric))
+- `vulnerability_security_problem` (List of Object) (see [below for nested schema](#nestedobjatt--items--cost_allocation--processors--processor--vulnerability_security_problem))
 
 <a id="nestedobjatt--items--cost_allocation--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `items.cost_allocation.processors.processor.azure_log_forwarding`
@@ -390,6 +392,7 @@ Read-Only:
 
 Read-Only:
 
+- `multi_value` (List of String)
 - `name` (String)
 - `value` (String)
 - `value_type` (String)
@@ -482,6 +485,15 @@ Read-Only:
 - `destination_field` (String)
 - `inline_lookup_table` (String)
 - `source_field` (String)
+
+
+<a id="nestedobjatt--items--cost_allocation--processors--processor--json_extraction"></a>
+### Nested Schema for `items.cost_allocation.processors.processor.json_extraction`
+
+Read-Only:
+
+- `max_nesting_depth` (Number)
+- `max_objects_to_unwrap` (Number)
 
 
 <a id="nestedobjatt--items--cost_allocation--processors--processor--product_allocation"></a>
@@ -815,8 +827,10 @@ Read-Only:
 Read-Only:
 
 - `category` (String)
+- `fields_copied_from_record` (List of String)
 - `id_components` (List of Object) (see [below for nested schema](#nestedobjatt--items--cost_allocation--processors--processor--security_problem_extraction--id_components))
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--cost_allocation--processors--processor--security_problem_extraction--node_name))
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--cost_allocation--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedobjatt--items--cost_allocation--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `items.cost_allocation.processors.processor.security_problem_extraction.id_components`
@@ -855,6 +869,15 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--cost_allocation--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `items.cost_allocation.processors.processor.security_problem_extraction.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
 
 <a id="nestedobjatt--items--cost_allocation--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `items.cost_allocation.processors.processor.smartscape_edge`
@@ -879,6 +902,7 @@ Read-Only:
 - `node_id_field_name` (String)
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--cost_allocation--processors--processor--smartscape_node--node_name))
 - `node_type` (String)
+- `node_validity_duration_minutes` (Number)
 - `static_edges_to_extract` (List of Object) (see [below for nested schema](#nestedobjatt--items--cost_allocation--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedobjatt--items--cost_allocation--processors--processor--smartscape_node--fields_to_extract"></a>
@@ -997,6 +1021,23 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--cost_allocation--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `items.cost_allocation.processors.processor.vulnerability_security_problem`
+
+Read-Only:
+
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--cost_allocation--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedobjatt--items--cost_allocation--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `items.cost_allocation.processors.processor.vulnerability_security_problem.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
+
 
 
 
@@ -1036,6 +1077,7 @@ Read-Only:
 - `histogram_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--data_extraction--processors--processor--histogram_metric))
 - `id` (String)
 - `inline_lookup` (List of Object) (see [below for nested schema](#nestedobjatt--items--data_extraction--processors--processor--inline_lookup))
+- `json_extraction` (List of Object) (see [below for nested schema](#nestedobjatt--items--data_extraction--processors--processor--json_extraction))
 - `matcher` (String)
 - `product_allocation` (List of Object) (see [below for nested schema](#nestedobjatt--items--data_extraction--processors--processor--product_allocation))
 - `sample_data` (String)
@@ -1051,6 +1093,7 @@ Read-Only:
 - `technology` (List of Object) (see [below for nested schema](#nestedobjatt--items--data_extraction--processors--processor--technology))
 - `type` (String)
 - `value_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--data_extraction--processors--processor--value_metric))
+- `vulnerability_security_problem` (List of Object) (see [below for nested schema](#nestedobjatt--items--data_extraction--processors--processor--vulnerability_security_problem))
 
 <a id="nestedobjatt--items--data_extraction--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `items.data_extraction.processors.processor.azure_log_forwarding`
@@ -1322,6 +1365,7 @@ Read-Only:
 
 Read-Only:
 
+- `multi_value` (List of String)
 - `name` (String)
 - `value` (String)
 - `value_type` (String)
@@ -1414,6 +1458,15 @@ Read-Only:
 - `destination_field` (String)
 - `inline_lookup_table` (String)
 - `source_field` (String)
+
+
+<a id="nestedobjatt--items--data_extraction--processors--processor--json_extraction"></a>
+### Nested Schema for `items.data_extraction.processors.processor.json_extraction`
+
+Read-Only:
+
+- `max_nesting_depth` (Number)
+- `max_objects_to_unwrap` (Number)
 
 
 <a id="nestedobjatt--items--data_extraction--processors--processor--product_allocation"></a>
@@ -1747,8 +1800,10 @@ Read-Only:
 Read-Only:
 
 - `category` (String)
+- `fields_copied_from_record` (List of String)
 - `id_components` (List of Object) (see [below for nested schema](#nestedobjatt--items--data_extraction--processors--processor--security_problem_extraction--id_components))
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--data_extraction--processors--processor--security_problem_extraction--node_name))
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--data_extraction--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedobjatt--items--data_extraction--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `items.data_extraction.processors.processor.security_problem_extraction.id_components`
@@ -1787,6 +1842,15 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--data_extraction--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `items.data_extraction.processors.processor.security_problem_extraction.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
 
 <a id="nestedobjatt--items--data_extraction--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `items.data_extraction.processors.processor.smartscape_edge`
@@ -1811,6 +1875,7 @@ Read-Only:
 - `node_id_field_name` (String)
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--data_extraction--processors--processor--smartscape_node--node_name))
 - `node_type` (String)
+- `node_validity_duration_minutes` (Number)
 - `static_edges_to_extract` (List of Object) (see [below for nested schema](#nestedobjatt--items--data_extraction--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedobjatt--items--data_extraction--processors--processor--smartscape_node--fields_to_extract"></a>
@@ -1929,6 +1994,23 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--data_extraction--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `items.data_extraction.processors.processor.vulnerability_security_problem`
+
+Read-Only:
+
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--data_extraction--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedobjatt--items--data_extraction--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `items.data_extraction.processors.processor.vulnerability_security_problem.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
+
 
 
 
@@ -1968,6 +2050,7 @@ Read-Only:
 - `histogram_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--davis--processors--processor--histogram_metric))
 - `id` (String)
 - `inline_lookup` (List of Object) (see [below for nested schema](#nestedobjatt--items--davis--processors--processor--inline_lookup))
+- `json_extraction` (List of Object) (see [below for nested schema](#nestedobjatt--items--davis--processors--processor--json_extraction))
 - `matcher` (String)
 - `product_allocation` (List of Object) (see [below for nested schema](#nestedobjatt--items--davis--processors--processor--product_allocation))
 - `sample_data` (String)
@@ -1983,6 +2066,7 @@ Read-Only:
 - `technology` (List of Object) (see [below for nested schema](#nestedobjatt--items--davis--processors--processor--technology))
 - `type` (String)
 - `value_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--davis--processors--processor--value_metric))
+- `vulnerability_security_problem` (List of Object) (see [below for nested schema](#nestedobjatt--items--davis--processors--processor--vulnerability_security_problem))
 
 <a id="nestedobjatt--items--davis--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `items.davis.processors.processor.azure_log_forwarding`
@@ -2254,6 +2338,7 @@ Read-Only:
 
 Read-Only:
 
+- `multi_value` (List of String)
 - `name` (String)
 - `value` (String)
 - `value_type` (String)
@@ -2346,6 +2431,15 @@ Read-Only:
 - `destination_field` (String)
 - `inline_lookup_table` (String)
 - `source_field` (String)
+
+
+<a id="nestedobjatt--items--davis--processors--processor--json_extraction"></a>
+### Nested Schema for `items.davis.processors.processor.json_extraction`
+
+Read-Only:
+
+- `max_nesting_depth` (Number)
+- `max_objects_to_unwrap` (Number)
 
 
 <a id="nestedobjatt--items--davis--processors--processor--product_allocation"></a>
@@ -2679,8 +2773,10 @@ Read-Only:
 Read-Only:
 
 - `category` (String)
+- `fields_copied_from_record` (List of String)
 - `id_components` (List of Object) (see [below for nested schema](#nestedobjatt--items--davis--processors--processor--security_problem_extraction--id_components))
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--davis--processors--processor--security_problem_extraction--node_name))
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--davis--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedobjatt--items--davis--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `items.davis.processors.processor.security_problem_extraction.id_components`
@@ -2719,6 +2815,15 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--davis--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `items.davis.processors.processor.security_problem_extraction.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
 
 <a id="nestedobjatt--items--davis--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `items.davis.processors.processor.smartscape_edge`
@@ -2743,6 +2848,7 @@ Read-Only:
 - `node_id_field_name` (String)
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--davis--processors--processor--smartscape_node--node_name))
 - `node_type` (String)
+- `node_validity_duration_minutes` (Number)
 - `static_edges_to_extract` (List of Object) (see [below for nested schema](#nestedobjatt--items--davis--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedobjatt--items--davis--processors--processor--smartscape_node--fields_to_extract"></a>
@@ -2861,6 +2967,23 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--davis--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `items.davis.processors.processor.vulnerability_security_problem`
+
+Read-Only:
+
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--davis--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedobjatt--items--davis--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `items.davis.processors.processor.vulnerability_security_problem.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
+
 
 
 
@@ -2917,6 +3040,7 @@ Read-Only:
 - `histogram_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--metric_extraction--processors--processor--histogram_metric))
 - `id` (String)
 - `inline_lookup` (List of Object) (see [below for nested schema](#nestedobjatt--items--metric_extraction--processors--processor--inline_lookup))
+- `json_extraction` (List of Object) (see [below for nested schema](#nestedobjatt--items--metric_extraction--processors--processor--json_extraction))
 - `matcher` (String)
 - `product_allocation` (List of Object) (see [below for nested schema](#nestedobjatt--items--metric_extraction--processors--processor--product_allocation))
 - `sample_data` (String)
@@ -2932,6 +3056,7 @@ Read-Only:
 - `technology` (List of Object) (see [below for nested schema](#nestedobjatt--items--metric_extraction--processors--processor--technology))
 - `type` (String)
 - `value_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--metric_extraction--processors--processor--value_metric))
+- `vulnerability_security_problem` (List of Object) (see [below for nested schema](#nestedobjatt--items--metric_extraction--processors--processor--vulnerability_security_problem))
 
 <a id="nestedobjatt--items--metric_extraction--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `items.metric_extraction.processors.processor.azure_log_forwarding`
@@ -3203,6 +3328,7 @@ Read-Only:
 
 Read-Only:
 
+- `multi_value` (List of String)
 - `name` (String)
 - `value` (String)
 - `value_type` (String)
@@ -3295,6 +3421,15 @@ Read-Only:
 - `destination_field` (String)
 - `inline_lookup_table` (String)
 - `source_field` (String)
+
+
+<a id="nestedobjatt--items--metric_extraction--processors--processor--json_extraction"></a>
+### Nested Schema for `items.metric_extraction.processors.processor.json_extraction`
+
+Read-Only:
+
+- `max_nesting_depth` (Number)
+- `max_objects_to_unwrap` (Number)
 
 
 <a id="nestedobjatt--items--metric_extraction--processors--processor--product_allocation"></a>
@@ -3628,8 +3763,10 @@ Read-Only:
 Read-Only:
 
 - `category` (String)
+- `fields_copied_from_record` (List of String)
 - `id_components` (List of Object) (see [below for nested schema](#nestedobjatt--items--metric_extraction--processors--processor--security_problem_extraction--id_components))
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--metric_extraction--processors--processor--security_problem_extraction--node_name))
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--metric_extraction--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedobjatt--items--metric_extraction--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `items.metric_extraction.processors.processor.security_problem_extraction.id_components`
@@ -3668,6 +3805,15 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--metric_extraction--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `items.metric_extraction.processors.processor.security_problem_extraction.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
 
 <a id="nestedobjatt--items--metric_extraction--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `items.metric_extraction.processors.processor.smartscape_edge`
@@ -3692,6 +3838,7 @@ Read-Only:
 - `node_id_field_name` (String)
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--metric_extraction--processors--processor--smartscape_node--node_name))
 - `node_type` (String)
+- `node_validity_duration_minutes` (Number)
 - `static_edges_to_extract` (List of Object) (see [below for nested schema](#nestedobjatt--items--metric_extraction--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedobjatt--items--metric_extraction--processors--processor--smartscape_node--fields_to_extract"></a>
@@ -3810,6 +3957,23 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--metric_extraction--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `items.metric_extraction.processors.processor.vulnerability_security_problem`
+
+Read-Only:
+
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--metric_extraction--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedobjatt--items--metric_extraction--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `items.metric_extraction.processors.processor.vulnerability_security_problem.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
+
 
 
 
@@ -3849,6 +4013,7 @@ Read-Only:
 - `histogram_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--processing--processors--processor--histogram_metric))
 - `id` (String)
 - `inline_lookup` (List of Object) (see [below for nested schema](#nestedobjatt--items--processing--processors--processor--inline_lookup))
+- `json_extraction` (List of Object) (see [below for nested schema](#nestedobjatt--items--processing--processors--processor--json_extraction))
 - `matcher` (String)
 - `product_allocation` (List of Object) (see [below for nested schema](#nestedobjatt--items--processing--processors--processor--product_allocation))
 - `sample_data` (String)
@@ -3864,6 +4029,7 @@ Read-Only:
 - `technology` (List of Object) (see [below for nested schema](#nestedobjatt--items--processing--processors--processor--technology))
 - `type` (String)
 - `value_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--processing--processors--processor--value_metric))
+- `vulnerability_security_problem` (List of Object) (see [below for nested schema](#nestedobjatt--items--processing--processors--processor--vulnerability_security_problem))
 
 <a id="nestedobjatt--items--processing--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `items.processing.processors.processor.azure_log_forwarding`
@@ -4135,6 +4301,7 @@ Read-Only:
 
 Read-Only:
 
+- `multi_value` (List of String)
 - `name` (String)
 - `value` (String)
 - `value_type` (String)
@@ -4227,6 +4394,15 @@ Read-Only:
 - `destination_field` (String)
 - `inline_lookup_table` (String)
 - `source_field` (String)
+
+
+<a id="nestedobjatt--items--processing--processors--processor--json_extraction"></a>
+### Nested Schema for `items.processing.processors.processor.json_extraction`
+
+Read-Only:
+
+- `max_nesting_depth` (Number)
+- `max_objects_to_unwrap` (Number)
 
 
 <a id="nestedobjatt--items--processing--processors--processor--product_allocation"></a>
@@ -4560,8 +4736,10 @@ Read-Only:
 Read-Only:
 
 - `category` (String)
+- `fields_copied_from_record` (List of String)
 - `id_components` (List of Object) (see [below for nested schema](#nestedobjatt--items--processing--processors--processor--security_problem_extraction--id_components))
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--processing--processors--processor--security_problem_extraction--node_name))
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--processing--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedobjatt--items--processing--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `items.processing.processors.processor.security_problem_extraction.id_components`
@@ -4600,6 +4778,15 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--processing--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `items.processing.processors.processor.security_problem_extraction.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
 
 <a id="nestedobjatt--items--processing--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `items.processing.processors.processor.smartscape_edge`
@@ -4624,6 +4811,7 @@ Read-Only:
 - `node_id_field_name` (String)
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--processing--processors--processor--smartscape_node--node_name))
 - `node_type` (String)
+- `node_validity_duration_minutes` (Number)
 - `static_edges_to_extract` (List of Object) (see [below for nested schema](#nestedobjatt--items--processing--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedobjatt--items--processing--processors--processor--smartscape_node--fields_to_extract"></a>
@@ -4742,6 +4930,23 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--processing--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `items.processing.processors.processor.vulnerability_security_problem`
+
+Read-Only:
+
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--processing--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedobjatt--items--processing--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `items.processing.processors.processor.vulnerability_security_problem.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
+
 
 
 
@@ -4781,6 +4986,7 @@ Read-Only:
 - `histogram_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--product_allocation--processors--processor--histogram_metric))
 - `id` (String)
 - `inline_lookup` (List of Object) (see [below for nested schema](#nestedobjatt--items--product_allocation--processors--processor--inline_lookup))
+- `json_extraction` (List of Object) (see [below for nested schema](#nestedobjatt--items--product_allocation--processors--processor--json_extraction))
 - `matcher` (String)
 - `product_allocation` (List of Object) (see [below for nested schema](#nestedobjatt--items--product_allocation--processors--processor--product_allocation))
 - `sample_data` (String)
@@ -4796,6 +5002,7 @@ Read-Only:
 - `technology` (List of Object) (see [below for nested schema](#nestedobjatt--items--product_allocation--processors--processor--technology))
 - `type` (String)
 - `value_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--product_allocation--processors--processor--value_metric))
+- `vulnerability_security_problem` (List of Object) (see [below for nested schema](#nestedobjatt--items--product_allocation--processors--processor--vulnerability_security_problem))
 
 <a id="nestedobjatt--items--product_allocation--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `items.product_allocation.processors.processor.azure_log_forwarding`
@@ -5067,6 +5274,7 @@ Read-Only:
 
 Read-Only:
 
+- `multi_value` (List of String)
 - `name` (String)
 - `value` (String)
 - `value_type` (String)
@@ -5159,6 +5367,15 @@ Read-Only:
 - `destination_field` (String)
 - `inline_lookup_table` (String)
 - `source_field` (String)
+
+
+<a id="nestedobjatt--items--product_allocation--processors--processor--json_extraction"></a>
+### Nested Schema for `items.product_allocation.processors.processor.json_extraction`
+
+Read-Only:
+
+- `max_nesting_depth` (Number)
+- `max_objects_to_unwrap` (Number)
 
 
 <a id="nestedobjatt--items--product_allocation--processors--processor--product_allocation"></a>
@@ -5492,8 +5709,10 @@ Read-Only:
 Read-Only:
 
 - `category` (String)
+- `fields_copied_from_record` (List of String)
 - `id_components` (List of Object) (see [below for nested schema](#nestedobjatt--items--product_allocation--processors--processor--security_problem_extraction--id_components))
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--product_allocation--processors--processor--security_problem_extraction--node_name))
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--product_allocation--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedobjatt--items--product_allocation--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `items.product_allocation.processors.processor.security_problem_extraction.id_components`
@@ -5532,6 +5751,15 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--product_allocation--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `items.product_allocation.processors.processor.security_problem_extraction.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
 
 <a id="nestedobjatt--items--product_allocation--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `items.product_allocation.processors.processor.smartscape_edge`
@@ -5556,6 +5784,7 @@ Read-Only:
 - `node_id_field_name` (String)
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--product_allocation--processors--processor--smartscape_node--node_name))
 - `node_type` (String)
+- `node_validity_duration_minutes` (Number)
 - `static_edges_to_extract` (List of Object) (see [below for nested schema](#nestedobjatt--items--product_allocation--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedobjatt--items--product_allocation--processors--processor--smartscape_node--fields_to_extract"></a>
@@ -5674,6 +5903,23 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--product_allocation--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `items.product_allocation.processors.processor.vulnerability_security_problem`
+
+Read-Only:
+
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--product_allocation--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedobjatt--items--product_allocation--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `items.product_allocation.processors.processor.vulnerability_security_problem.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
+
 
 
 
@@ -5713,6 +5959,7 @@ Read-Only:
 - `histogram_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--security--processors--processor--histogram_metric))
 - `id` (String)
 - `inline_lookup` (List of Object) (see [below for nested schema](#nestedobjatt--items--security--processors--processor--inline_lookup))
+- `json_extraction` (List of Object) (see [below for nested schema](#nestedobjatt--items--security--processors--processor--json_extraction))
 - `matcher` (String)
 - `product_allocation` (List of Object) (see [below for nested schema](#nestedobjatt--items--security--processors--processor--product_allocation))
 - `sample_data` (String)
@@ -5728,6 +5975,7 @@ Read-Only:
 - `technology` (List of Object) (see [below for nested schema](#nestedobjatt--items--security--processors--processor--technology))
 - `type` (String)
 - `value_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--security--processors--processor--value_metric))
+- `vulnerability_security_problem` (List of Object) (see [below for nested schema](#nestedobjatt--items--security--processors--processor--vulnerability_security_problem))
 
 <a id="nestedobjatt--items--security--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `items.security.processors.processor.azure_log_forwarding`
@@ -5999,6 +6247,7 @@ Read-Only:
 
 Read-Only:
 
+- `multi_value` (List of String)
 - `name` (String)
 - `value` (String)
 - `value_type` (String)
@@ -6091,6 +6340,15 @@ Read-Only:
 - `destination_field` (String)
 - `inline_lookup_table` (String)
 - `source_field` (String)
+
+
+<a id="nestedobjatt--items--security--processors--processor--json_extraction"></a>
+### Nested Schema for `items.security.processors.processor.json_extraction`
+
+Read-Only:
+
+- `max_nesting_depth` (Number)
+- `max_objects_to_unwrap` (Number)
 
 
 <a id="nestedobjatt--items--security--processors--processor--product_allocation"></a>
@@ -6424,8 +6682,10 @@ Read-Only:
 Read-Only:
 
 - `category` (String)
+- `fields_copied_from_record` (List of String)
 - `id_components` (List of Object) (see [below for nested schema](#nestedobjatt--items--security--processors--processor--security_problem_extraction--id_components))
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--security--processors--processor--security_problem_extraction--node_name))
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--security--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedobjatt--items--security--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `items.security.processors.processor.security_problem_extraction.id_components`
@@ -6464,6 +6724,15 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--security--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `items.security.processors.processor.security_problem_extraction.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
 
 <a id="nestedobjatt--items--security--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `items.security.processors.processor.smartscape_edge`
@@ -6488,6 +6757,7 @@ Read-Only:
 - `node_id_field_name` (String)
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--security--processors--processor--smartscape_node--node_name))
 - `node_type` (String)
+- `node_validity_duration_minutes` (Number)
 - `static_edges_to_extract` (List of Object) (see [below for nested schema](#nestedobjatt--items--security--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedobjatt--items--security--processors--processor--smartscape_node--fields_to_extract"></a>
@@ -6606,6 +6876,23 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--security--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `items.security.processors.processor.vulnerability_security_problem`
+
+Read-Only:
+
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--security--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedobjatt--items--security--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `items.security.processors.processor.vulnerability_security_problem.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
+
 
 
 
@@ -6645,6 +6932,7 @@ Read-Only:
 - `histogram_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--security_context--processors--processor--histogram_metric))
 - `id` (String)
 - `inline_lookup` (List of Object) (see [below for nested schema](#nestedobjatt--items--security_context--processors--processor--inline_lookup))
+- `json_extraction` (List of Object) (see [below for nested schema](#nestedobjatt--items--security_context--processors--processor--json_extraction))
 - `matcher` (String)
 - `product_allocation` (List of Object) (see [below for nested schema](#nestedobjatt--items--security_context--processors--processor--product_allocation))
 - `sample_data` (String)
@@ -6660,6 +6948,7 @@ Read-Only:
 - `technology` (List of Object) (see [below for nested schema](#nestedobjatt--items--security_context--processors--processor--technology))
 - `type` (String)
 - `value_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--security_context--processors--processor--value_metric))
+- `vulnerability_security_problem` (List of Object) (see [below for nested schema](#nestedobjatt--items--security_context--processors--processor--vulnerability_security_problem))
 
 <a id="nestedobjatt--items--security_context--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `items.security_context.processors.processor.azure_log_forwarding`
@@ -6931,6 +7220,7 @@ Read-Only:
 
 Read-Only:
 
+- `multi_value` (List of String)
 - `name` (String)
 - `value` (String)
 - `value_type` (String)
@@ -7023,6 +7313,15 @@ Read-Only:
 - `destination_field` (String)
 - `inline_lookup_table` (String)
 - `source_field` (String)
+
+
+<a id="nestedobjatt--items--security_context--processors--processor--json_extraction"></a>
+### Nested Schema for `items.security_context.processors.processor.json_extraction`
+
+Read-Only:
+
+- `max_nesting_depth` (Number)
+- `max_objects_to_unwrap` (Number)
 
 
 <a id="nestedobjatt--items--security_context--processors--processor--product_allocation"></a>
@@ -7356,8 +7655,10 @@ Read-Only:
 Read-Only:
 
 - `category` (String)
+- `fields_copied_from_record` (List of String)
 - `id_components` (List of Object) (see [below for nested schema](#nestedobjatt--items--security_context--processors--processor--security_problem_extraction--id_components))
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--security_context--processors--processor--security_problem_extraction--node_name))
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--security_context--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedobjatt--items--security_context--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `items.security_context.processors.processor.security_problem_extraction.id_components`
@@ -7396,6 +7697,15 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--security_context--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `items.security_context.processors.processor.security_problem_extraction.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
 
 <a id="nestedobjatt--items--security_context--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `items.security_context.processors.processor.smartscape_edge`
@@ -7420,6 +7730,7 @@ Read-Only:
 - `node_id_field_name` (String)
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--security_context--processors--processor--smartscape_node--node_name))
 - `node_type` (String)
+- `node_validity_duration_minutes` (Number)
 - `static_edges_to_extract` (List of Object) (see [below for nested schema](#nestedobjatt--items--security_context--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedobjatt--items--security_context--processors--processor--smartscape_node--fields_to_extract"></a>
@@ -7538,6 +7849,23 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--security_context--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `items.security_context.processors.processor.vulnerability_security_problem`
+
+Read-Only:
+
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--security_context--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedobjatt--items--security_context--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `items.security_context.processors.processor.vulnerability_security_problem.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
+
 
 
 
@@ -7577,6 +7905,7 @@ Read-Only:
 - `histogram_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_edge_extraction--processors--processor--histogram_metric))
 - `id` (String)
 - `inline_lookup` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_edge_extraction--processors--processor--inline_lookup))
+- `json_extraction` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_edge_extraction--processors--processor--json_extraction))
 - `matcher` (String)
 - `product_allocation` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_edge_extraction--processors--processor--product_allocation))
 - `sample_data` (String)
@@ -7592,6 +7921,7 @@ Read-Only:
 - `technology` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_edge_extraction--processors--processor--technology))
 - `type` (String)
 - `value_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_edge_extraction--processors--processor--value_metric))
+- `vulnerability_security_problem` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_edge_extraction--processors--processor--vulnerability_security_problem))
 
 <a id="nestedobjatt--items--smartscape_edge_extraction--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `items.smartscape_edge_extraction.processors.processor.azure_log_forwarding`
@@ -7863,6 +8193,7 @@ Read-Only:
 
 Read-Only:
 
+- `multi_value` (List of String)
 - `name` (String)
 - `value` (String)
 - `value_type` (String)
@@ -7955,6 +8286,15 @@ Read-Only:
 - `destination_field` (String)
 - `inline_lookup_table` (String)
 - `source_field` (String)
+
+
+<a id="nestedobjatt--items--smartscape_edge_extraction--processors--processor--json_extraction"></a>
+### Nested Schema for `items.smartscape_edge_extraction.processors.processor.json_extraction`
+
+Read-Only:
+
+- `max_nesting_depth` (Number)
+- `max_objects_to_unwrap` (Number)
 
 
 <a id="nestedobjatt--items--smartscape_edge_extraction--processors--processor--product_allocation"></a>
@@ -8288,8 +8628,10 @@ Read-Only:
 Read-Only:
 
 - `category` (String)
+- `fields_copied_from_record` (List of String)
 - `id_components` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_edge_extraction--processors--processor--security_problem_extraction--id_components))
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_edge_extraction--processors--processor--security_problem_extraction--node_name))
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_edge_extraction--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedobjatt--items--smartscape_edge_extraction--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `items.smartscape_edge_extraction.processors.processor.security_problem_extraction.id_components`
@@ -8328,6 +8670,15 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--smartscape_edge_extraction--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `items.smartscape_edge_extraction.processors.processor.security_problem_extraction.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
 
 <a id="nestedobjatt--items--smartscape_edge_extraction--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `items.smartscape_edge_extraction.processors.processor.smartscape_edge`
@@ -8352,6 +8703,7 @@ Read-Only:
 - `node_id_field_name` (String)
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_edge_extraction--processors--processor--smartscape_node--node_name))
 - `node_type` (String)
+- `node_validity_duration_minutes` (Number)
 - `static_edges_to_extract` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_edge_extraction--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedobjatt--items--smartscape_edge_extraction--processors--processor--smartscape_node--fields_to_extract"></a>
@@ -8470,6 +8822,23 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--smartscape_edge_extraction--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `items.smartscape_edge_extraction.processors.processor.vulnerability_security_problem`
+
+Read-Only:
+
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_edge_extraction--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedobjatt--items--smartscape_edge_extraction--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `items.smartscape_edge_extraction.processors.processor.vulnerability_security_problem.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
+
 
 
 
@@ -8509,6 +8878,7 @@ Read-Only:
 - `histogram_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_node_extraction--processors--processor--histogram_metric))
 - `id` (String)
 - `inline_lookup` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_node_extraction--processors--processor--inline_lookup))
+- `json_extraction` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_node_extraction--processors--processor--json_extraction))
 - `matcher` (String)
 - `product_allocation` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_node_extraction--processors--processor--product_allocation))
 - `sample_data` (String)
@@ -8524,6 +8894,7 @@ Read-Only:
 - `technology` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_node_extraction--processors--processor--technology))
 - `type` (String)
 - `value_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_node_extraction--processors--processor--value_metric))
+- `vulnerability_security_problem` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_node_extraction--processors--processor--vulnerability_security_problem))
 
 <a id="nestedobjatt--items--smartscape_node_extraction--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `items.smartscape_node_extraction.processors.processor.azure_log_forwarding`
@@ -8795,6 +9166,7 @@ Read-Only:
 
 Read-Only:
 
+- `multi_value` (List of String)
 - `name` (String)
 - `value` (String)
 - `value_type` (String)
@@ -8887,6 +9259,15 @@ Read-Only:
 - `destination_field` (String)
 - `inline_lookup_table` (String)
 - `source_field` (String)
+
+
+<a id="nestedobjatt--items--smartscape_node_extraction--processors--processor--json_extraction"></a>
+### Nested Schema for `items.smartscape_node_extraction.processors.processor.json_extraction`
+
+Read-Only:
+
+- `max_nesting_depth` (Number)
+- `max_objects_to_unwrap` (Number)
 
 
 <a id="nestedobjatt--items--smartscape_node_extraction--processors--processor--product_allocation"></a>
@@ -9220,8 +9601,10 @@ Read-Only:
 Read-Only:
 
 - `category` (String)
+- `fields_copied_from_record` (List of String)
 - `id_components` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_node_extraction--processors--processor--security_problem_extraction--id_components))
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_node_extraction--processors--processor--security_problem_extraction--node_name))
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_node_extraction--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedobjatt--items--smartscape_node_extraction--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `items.smartscape_node_extraction.processors.processor.security_problem_extraction.id_components`
@@ -9260,6 +9643,15 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--smartscape_node_extraction--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `items.smartscape_node_extraction.processors.processor.security_problem_extraction.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
 
 <a id="nestedobjatt--items--smartscape_node_extraction--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `items.smartscape_node_extraction.processors.processor.smartscape_edge`
@@ -9284,6 +9676,7 @@ Read-Only:
 - `node_id_field_name` (String)
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_node_extraction--processors--processor--smartscape_node--node_name))
 - `node_type` (String)
+- `node_validity_duration_minutes` (Number)
 - `static_edges_to_extract` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_node_extraction--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedobjatt--items--smartscape_node_extraction--processors--processor--smartscape_node--fields_to_extract"></a>
@@ -9402,6 +9795,23 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--smartscape_node_extraction--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `items.smartscape_node_extraction.processors.processor.vulnerability_security_problem`
+
+Read-Only:
+
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--smartscape_node_extraction--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedobjatt--items--smartscape_node_extraction--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `items.smartscape_node_extraction.processors.processor.vulnerability_security_problem.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
+
 
 
 
@@ -9441,6 +9851,7 @@ Read-Only:
 - `histogram_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--storage--processors--processor--histogram_metric))
 - `id` (String)
 - `inline_lookup` (List of Object) (see [below for nested schema](#nestedobjatt--items--storage--processors--processor--inline_lookup))
+- `json_extraction` (List of Object) (see [below for nested schema](#nestedobjatt--items--storage--processors--processor--json_extraction))
 - `matcher` (String)
 - `product_allocation` (List of Object) (see [below for nested schema](#nestedobjatt--items--storage--processors--processor--product_allocation))
 - `sample_data` (String)
@@ -9456,6 +9867,7 @@ Read-Only:
 - `technology` (List of Object) (see [below for nested schema](#nestedobjatt--items--storage--processors--processor--technology))
 - `type` (String)
 - `value_metric` (List of Object) (see [below for nested schema](#nestedobjatt--items--storage--processors--processor--value_metric))
+- `vulnerability_security_problem` (List of Object) (see [below for nested schema](#nestedobjatt--items--storage--processors--processor--vulnerability_security_problem))
 
 <a id="nestedobjatt--items--storage--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `items.storage.processors.processor.azure_log_forwarding`
@@ -9727,6 +10139,7 @@ Read-Only:
 
 Read-Only:
 
+- `multi_value` (List of String)
 - `name` (String)
 - `value` (String)
 - `value_type` (String)
@@ -9819,6 +10232,15 @@ Read-Only:
 - `destination_field` (String)
 - `inline_lookup_table` (String)
 - `source_field` (String)
+
+
+<a id="nestedobjatt--items--storage--processors--processor--json_extraction"></a>
+### Nested Schema for `items.storage.processors.processor.json_extraction`
+
+Read-Only:
+
+- `max_nesting_depth` (Number)
+- `max_objects_to_unwrap` (Number)
 
 
 <a id="nestedobjatt--items--storage--processors--processor--product_allocation"></a>
@@ -10152,8 +10574,10 @@ Read-Only:
 Read-Only:
 
 - `category` (String)
+- `fields_copied_from_record` (List of String)
 - `id_components` (List of Object) (see [below for nested schema](#nestedobjatt--items--storage--processors--processor--security_problem_extraction--id_components))
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--storage--processors--processor--security_problem_extraction--node_name))
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--storage--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedobjatt--items--storage--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `items.storage.processors.processor.security_problem_extraction.id_components`
@@ -10192,6 +10616,15 @@ Read-Only:
 
 
 
+<a id="nestedobjatt--items--storage--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `items.storage.processors.processor.security_problem_extraction.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)
+
+
 
 <a id="nestedobjatt--items--storage--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `items.storage.processors.processor.smartscape_edge`
@@ -10216,6 +10649,7 @@ Read-Only:
 - `node_id_field_name` (String)
 - `node_name` (List of Object) (see [below for nested schema](#nestedobjatt--items--storage--processors--processor--smartscape_node--node_name))
 - `node_type` (String)
+- `node_validity_duration_minutes` (Number)
 - `static_edges_to_extract` (List of Object) (see [below for nested schema](#nestedobjatt--items--storage--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedobjatt--items--storage--processors--processor--smartscape_node--fields_to_extract"></a>
@@ -10330,3 +10764,21 @@ Read-Only:
 - `extraction_type` (String)
 - `source_field_name` (String)
 - `strategy` (String)
+
+
+
+
+<a id="nestedobjatt--items--storage--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `items.storage.processors.processor.vulnerability_security_problem`
+
+Read-Only:
+
+- `security_context` (List of Object) (see [below for nested schema](#nestedobjatt--items--storage--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedobjatt--items--storage--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `items.storage.processors.processor.vulnerability_security_problem.security_context`
+
+Read-Only:
+
+- `type` (String)
+- `values` (List of String)

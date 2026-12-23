@@ -57,7 +57,7 @@ resource "dynatrace_servicenow_connection" "user_password" {
 ### Required
 
 - `name` (String) A unique and clearly identifiable connection name to your ServiceNow instance.
-- `type` (String) Possible Values: `basic`, `client-credentials`
+- `type` (String) Type of authentication method that should be used. Possible values: `basic`, `client-credentials`
 - `url` (String) URL of the ServiceNow instance.
 
 ### Optional

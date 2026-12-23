@@ -68,6 +68,7 @@ Optional:
 
 - `access_key` (String) the access key
 - `account_id` (String) the ID of the Amazon account
+- `credential_process_path` (String) The command line of the process which returns the AWS credentials, like the `credential_process` setting of the AWS CLI
 - `iam_role` (String) the IAM role to be used by Dynatrace to get monitoring data
 - `secret_key` (String, Sensitive) the secret access key
 - `unknowns` (String) Any attributes that aren't yet supported by this provider

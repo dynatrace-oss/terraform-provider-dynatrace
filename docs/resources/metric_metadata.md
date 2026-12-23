@@ -29,6 +29,9 @@ resource "dynatrace_metric_metadata" "#name#" {
   display_name = "#name#"
   metric_id    = "metric-func:slo.terraform-test"
   unit         = "percent"
+  metric_properties {
+    value_type = "unknown"
+  }
 }
 ```
 
@@ -50,11 +53,11 @@ resource "dynatrace_metric_metadata" "#name#" {
 - `tags` (Set of String) Tags
 - `unit_display_format` (String) The raw value is stored in bits or bytes. The user interface can display it in these numeral systems:
 
-Binary: 1 MiB = 1024 KiB = 1,048,576 bytes
+  Binary: 1 MiB = 1024 KiB = 1,048,576 bytes
 
-Decimal: 1 MB = 1000 kB = 1,000,000 bytes
+  Decimal: 1 MB = 1000 kB = 1,000,000 bytes
 
-If not set, the decimal system is used.
+  If not set, the decimal system is used. Possible values: `binary`, `decimal`
 
 ### Read-Only
 
@@ -85,21 +88,25 @@ Optional:
 
 Required:
 
-- `value_type` (String) Possible Values: `Error`, `Score`, `Unknown`
+- `value_type` (String) The type of the metric's value. You have these options:
+
+  score: A score metric is a metric where high values indicate a good situation, while low values indicate trouble. An example of such a metric is a success rate.
+
+  error: An error metric is a metric where high values indicate trouble, while low values indicate a good situation. An example of such a metric is an error count. Possible values: `error`, `score`, `unknown`
 
 Optional:
 
 - `impact_relevant` (Boolean) Whether (true or false) the metric is relevant to a problem's impact.
 
-An impact-relevant metric is highly dependent on other metrics and changes because an underlying root-cause metric has changed.
+  An impact-relevant metric is highly dependent on other metrics and changes because an underlying root-cause metric has changed.
 - `latency` (Number) The latency of the metric, in minutes. 
 
- The latency is the expected reporting delay (for example, caused by constraints of cloud vendors or other third-party data sources) between the observation of a metric data point and its availability in Dynatrace. 
+   The latency is the expected reporting delay (for example, caused by constraints of cloud vendors or other third-party data sources) between the observation of a metric data point and its availability in Dynatrace. 
 
-The allowed value range is from 1 to 60 minutes.
+  The allowed value range is from 1 to 60 minutes.
 - `max_value` (Number) The maximum allowed value of the metric.
 - `min_value` (Number) The minimum allowed value of the metric.
 - `root_cause_relevant` (Boolean) Whether (true or false) the metric is related to a root cause of a problem.
 
-A root-cause relevant metric represents a strong indicator for a faulty component.
+  A root-cause relevant metric represents a strong indicator for a faulty component.
  

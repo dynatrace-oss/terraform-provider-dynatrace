@@ -1,12 +1,14 @@
 ---
 layout: ""
 page_title: "dynatrace_credentials Resource - terraform-provider-dynatrace"
-subcategory: "Credentials"
+subcategory: "Deprecated"
 description: |-
   The resource `dynatrace_credentials` covers configuration for credentials
 ---
 
 # dynatrace_credentials (Resource)
+
+!> This resource has been deprecated, please use [dynatrace_credentials_v2](https://registry.terraform.io/providers/dynatrace-oss/dynatrace/latest/docs/resources/credentials_v2) instead.
 
 ~> **Destroy Warning** Credentials **cannot be deleted** if they are still associated with active synthetic monitors.
 Terraform will proceed with the destroy operation, but the credential will **not** be removed if any associations remain. **Action Required:** Before destroying this resource, ensure the credential is removed from all associated monitors.
@@ -137,16 +139,16 @@ data "dynatrace_synthetic_location" "location" {
 
 - `allow_contextless_requests` (Boolean) Allow ad-hoc functions to access the credential details (requires the APP_ENGINE scope).
 - `allowed_entities` (Block List, Max: 1) The set of entities allowed to use the credential. (see [below for nested schema](#nestedblock--allowed_entities))
-- `certificate` (String) The certificate in the string format.
+- `certificate` (String, Sensitive) The certificate in the string format.
 - `credential_usage_summary` (Block List, Max: 2, Deprecated) The list contains summary data related to the use of credentials (see [below for nested schema](#nestedblock--credential_usage_summary))
 - `description` (String) A short description of the credentials set
 - `external` (Block List, Max: 1) External Vault Configuration (see [below for nested schema](#nestedblock--external))
-- `format` (String) The certificate format. Possible values are `PEM`, `PKCS12` and `UNKNOWN`.
+- `format` (String, Sensitive) The certificate format. Possible values are `PEM`, `PKCS12` and `UNKNOWN`.
 - `owner_access_only` (Boolean) The credentials set is available to every user (`false`) or to owner only (`true`)
 - `password` (String, Sensitive) The password of the credential. Note: Terraform treats an empty string for a value as if the attribute was absent. If you want to set an empty password, use the value `--empty--`.
 - `public` (Boolean) For certificate authentication specifies whether it's public certificate auth (`true`) or not (`false`).
-- `scope` (String, Deprecated) The scope of the credentials set. Possible values are `ALL`, `APP_ENGINE`, `EXTENSION` and `SYNTHETIC`
-- `scopes` (Set of String) The set of scopes of the credentials set. Possible values are `APP_ENGINE` and `SYNTHETIC`
+- `scope` (String, Deprecated) The scope of the credentials set. Possible values are `ALL`, `APP_ENGINE`, `EXTENSION`, EXTENSION_AUTHENTICATION and `SYNTHETIC`
+- `scopes` (Set of String) The set of scopes of the credentials set. Possible values are `APP_ENGINE`, `EXTENSION`, `EXTENSION_AUTHENTICATION` and `SYNTHETIC`. `APP_ENGINE` is only available on the new Dynatrace SaaS platform.
 - `token` (String, Sensitive) Token in the string format. Specifying a token implies `Token Authentication`.
 - `username` (String, Sensitive) The username of the credentials set.
 

@@ -25,7 +25,8 @@ The full documentation of the export feature is available [here](https://dt-url.
 ## Resource Example Usage
 
 ```terraform
-resource "dynatrace_log_oneagent" "#name#" {
+resource "dynatrace_log_oneagent" "example" {
+  binary_detection_algorithm           = "FindBinaryZeroes"
   container_timezone_heuristic_enabled = true
   containers_logs_detection_enabled    = true
   date_search_limit_bytes              = 64
@@ -66,6 +67,7 @@ resource "dynatrace_log_oneagent" "#name#" {
 
 ### Optional
 
+- `binary_detection_algorithm` (String) Specifies the algorithm used for binary log file detection. 'Find binary zeroes' checks for null bytes, 'Printable characters fraction' evaluates the ratio of printable characters. Possible values: `FindBinaryZeroes`, `PrintableCharactersFraction`
 - `binary_detection_mode` (String) Specifies the granularity at which binary log files are detected. 'Per log source' applies binary detection at the log source level, 'Per log file' evaluates each log file individually. Possible values: `BinaryPerLogFile`, `BinaryPerLogSource`
 - `scope` (String) The scope of this setting (HOST, KUBERNETES_CLUSTER, HOST_GROUP). Omit this property if you want to cover the whole environment.
 

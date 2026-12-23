@@ -25,8 +25,9 @@ The full documentation of the export feature is available [here](https://dt-url.
 ## Resource Example Usage
 
 ```terraform
-resource "dynatrace_process_group_detection_flags" "#name#" {
+resource "dynatrace_process_group_detection_flags" "example" {
   scope                                       = "environment"
+  add_ruby_bundle_exec_command_to_pg          = true
   add_node_js_script_name                     = false
   auto_detect_cassandra_clusters              = true
   auto_detect_spring_boot                     = true
@@ -60,16 +61,17 @@ resource "dynatrace_process_group_detection_flags" "#name#" {
 - `group_ibmmqby_instance_name` (Boolean) Enable to group and separately analyze the processes of each IBM MQ Queue manager instance. Each process group receives a unique name based on the queue manager instance name.
 - `identify_jboss_server_by_system_property` (Boolean) Enabling this flag will detect the JBoss server name from the system property jboss.server.name=<server-name>, only if -D[Server:<server-name>] is not set.
 - `ignore_unique_identifiers` (Boolean) To determine the unique identity of each detected process, and to generate a unique name for each detected process, Dynatrace evaluates the name of the directory that each process binary is contained within. For application containers like Tomcat and JBoss, Dynatrace evaluates important directories like CATALINA_HOME and JBOSS_HOME for this information. In some automated deployment scenarios such directory names are updated automatically with new version numbers, build numbers, dates, or GUIDs. Enable this setting to ensure that automated directory name changes don't result in Dynatrace registering pre-existing processes as new processes.
-- `short_lived_processes_monitoring` (Boolean) Enable to monitor CPU and memory usage of short lived processes, otherwise being lost by traditional monitoring. Disabling this flag blocks passing data to cluster only, it does not stop data collection and has no effect on performance.
+- `short_lived_processes_monitoring` (Boolean) Enable to monitor CPU and memory usage of short lived processes, otherwise being lost by traditional monitoring.
 - `split_oracle_database_pg` (Boolean) Enable to group and separately analyze the processes of each Oracle DB. Each process group receives a unique name based on the Oracle DB SID.
-- `split_oracle_listener_pg` (Boolean) Enable to group and separately analyze the processes of each Oracle Listener. Each process group receives a unique name based on the Oracle Listener name.
+- `split_oracle_listener_pg` (Boolean) Enable to group and separately analyze the processes of each Oracle Listener. Each process group receives a unique name based on the Oracle Listener name. On Windows, this option supports listeners launched manually or running on a Windows virtual account.
 - `use_catalina_base` (Boolean) By default, Tomcat clusters are identified and named based on the CATALINA_HOME directory name. This setting results in the use of the CATALINA_BASE directory name to identify multiple Tomcat nodes within each Tomcat cluster. If this setting is not enabled, each CATALINA_HOME+CATALINA_BASE combination will be considered a separate Tomcat cluster. In other words, Tomcat clusters can't have multiple nodes on a single host.
-- `use_docker_container_name` (Boolean) By default, Dynatrace uses image names as identifiers for individual process groups, with one process-group instance per host. Normally Docker container names can't serve as stable identifiers of process group instances because they are variable and auto-generated. You can however manually assign proper container names to their Docker instances. Such manually-assigned container names can serve as reliable process-group instance identifiers. This flag instructs Dynatrace to use Docker-provided names to distinguish between multiple instances of the same image. If this flag is not applied and you run multiple containers of the same image on the same host, the resulting processes will be consolidated into a single process view. Use this flag with caution!
+- `use_docker_container_name` (Boolean) **For Docker outside container platforms only.** By default, Dynatrace uses image names as identifiers for individual process groups, with one process-group instance per host. Normally Docker container names can't serve as stable identifiers of process group instances because they are variable and auto-generated. You can however manually assign proper container names to their Docker instances. Such manually-assigned container names can serve as reliable process-group instance identifiers. This flag instructs Dynatrace to use Docker-provided names to distinguish between multiple instances of the same image. If this flag is not applied and you run multiple containers of the same image on the same host, the resulting processes will be consolidated into a single process view. **Use this flag with caution!**
 
 ### Optional
 
+- `add_ruby_bundle_exec_command_to_pg` (Boolean) Enable to group and separately analyze the processes started by each Ruby `bundle exec` command. Each process group receives a unique name based on the command passed to `bundle exec`, for example `rails` or `sidekiq`. When disabled, all `bundle exec` processes are grouped together based on the bundler executable instead. Applies to both CRuby and JRuby.
 - `scope` (String) The scope of this setting (HOST, HOST_GROUP). Omit this property if you want to cover the whole environment.
-- `security_software_detection_enabled` (Boolean) This flag enables the detection of security software such as anti-malware protection.
+- `security_software_detection_enabled` (Boolean) This flag enables the detection of security software, such as anti-malware protection. The currently detected utilities are Carbon Black EDR (on Windows only), CrowdStrike Falcon XDR and Trellix Endpoint Security (former McAfee).
 - `split_db_2_grouping_by_instances` (Boolean) Enable to group and separately analyze the processes of each DB2 Instance. Each process receives a unique name based on the DB2 Instance name.
 
 ### Read-Only

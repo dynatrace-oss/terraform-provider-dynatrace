@@ -35,6 +35,7 @@ resource "dynatrace_builtin_process_monitoring" "monitoring" {
   exe_caddy                     = false
   exe_schedular                 = false
   exe_silkdaemon                = false
+  exe_flexctl                   = false
   go_static                     = false
   node_nodegyp                  = false
   cmd_foreverbinmonitor         = false
@@ -72,6 +73,7 @@ resource "dynatrace_builtin_process_monitoring" "monitoring" {
 - `exe_conda` (Boolean) Rule id: 78 - Do not monitor processes if Python script equals 'conda'
 - `exe_doppler` (Boolean) Rule id: 11 - Do monitor processes if EXE name equals 'doppler'
 - `exe_filebeat` (Boolean) Rule id: 49 - Do not monitor processes if EXE name equals 'filebeat'
+- `exe_flexctl` (Boolean) Rule id: 87 - Do not monitor processes if EXE name equals 'flexctl'
 - `exe_flexnetjobexecutorservice` (Boolean) Rule id: 65 - Do not monitor processes if EXE name equals 'FlexNetJobExecutorService'
 - `exe_flexnetmaintenanceremotingservice` (Boolean) Rule id: 66 - Do not monitor processes if EXE name equals 'FlexNetMaintenanceRemotingService'
 - `exe_functionbeat` (Boolean) Rule id: 54 - Do not monitor processes if EXE name equals 'functionbeat'

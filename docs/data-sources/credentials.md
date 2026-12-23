@@ -1,12 +1,14 @@
 ---
 layout: ""
 page_title: "dynatrace_credentials Data Source - terraform-provider-dynatrace"
-subcategory: "Credentials"
+subcategory: "Deprecated"
 description: |-
   The data source `dynatrace_credentials` covers queries for credentials
 ---
 
 # dynatrace_credentials (Data Source)
+
+!> This data source has been deprecated, please use [dynatrace_credentials_v2](https://registry.terraform.io/providers/dynatrace-oss/dynatrace/latest/docs/data-sources/credentials_v2) instead.
 
 The `dynatrace_credentials` data source queries for Credentials stored within the Credentials Vault using the properties `name`, `scope` and `type`. At least one of `name`, `scope` or `type` needs to be specified as a non empty value. Combinations of the three properties are also possible.
 

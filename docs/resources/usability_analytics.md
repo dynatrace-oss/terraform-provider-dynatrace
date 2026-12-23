@@ -41,7 +41,7 @@ resource "dynatrace_usability_analytics" "for_app" {
 ### Required
 
 - `detect_rage_clicks` (Boolean) Three or more rapid clicks within the same area of a web page are considered to be rage clicks. Rage clicks commonly reflect slow-loading or failed page resources. Rage click counts are compiled for each session and considered in the [User Experience Score](https://dt-url.net/39034wt) .
-With this setting enabled, a rage click count is compiled for each monitored user session.
+ With this setting enabled, a rage click count is compiled for each monitored user session.
 
 ### Optional
 
