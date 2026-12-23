@@ -147,7 +147,7 @@ data "dynatrace_synthetic_location" "location" {
 - `owner_access_only` (Boolean) The credentials set is available to every user (`false`) or to owner only (`true`)
 - `password` (String, Sensitive) The password of the credential. Note: Terraform treats an empty string for a value as if the attribute was absent. If you want to set an empty password, use the value `--empty--`.
 - `public` (Boolean) For certificate authentication specifies whether it's public certificate auth (`true`) or not (`false`).
-- `scope` (String, Deprecated) The scope of the credentials set. Possible values are `ALL`, `APP_ENGINE`, `EXTENSION`, EXTENSION_AUTHENTICATION and `SYNTHETIC`
+- `scope` (String, Deprecated) The scope of the credentials set. Possible values are `ALL`, `APP_ENGINE`, `EXTENSION`, `EXTENSION_AUTHENTICATION` and `SYNTHETIC`
 - `scopes` (Set of String) The set of scopes of the credentials set. Possible values are `APP_ENGINE`, `EXTENSION`, `EXTENSION_AUTHENTICATION` and `SYNTHETIC`. `APP_ENGINE` is only available on the new Dynatrace SaaS platform.
 - `token` (String, Sensitive) Token in the string format. Specifying a token implies `Token Authentication`.
 - `username` (String, Sensitive) The username of the credentials set.
