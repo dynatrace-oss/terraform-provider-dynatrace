@@ -25,6 +25,7 @@ import (
 
 // Settings is an HTTP monitor of the Synthetic platform API.
 type Settings struct {
+	AdvancedSettings         *AdvancedSettings                 `json:"advancedSettings,omitempty"`         // Advanced settings of the monitor
 	Cookies                  common.Cookies                    `json:"cookies,omitempty"`                  // The cookies of the monitor
 	Description              *string                           `json:"description,omitempty"`              // Description of the monitor
 	Enabled                  bool                              `json:"enabled"`                            // If true, the monitor is enabled
@@ -43,6 +44,14 @@ type Settings struct {
 
 func (me *Settings) Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
+		"advanced_settings": {
+			Type:        schema.TypeList,
+			Description: "Advanced settings of the monitor",
+			Optional:    true,
+			Computed:    true,
+			MaxItems:    1,
+			Elem:        &schema.Resource{Schema: new(AdvancedSettings).Schema()},
+		},
 		"cookies": {
 			Type:        schema.TypeList,
 			Description: "The cookies of the monitor",
@@ -137,6 +146,7 @@ func (me *Settings) Schema() map[string]*schema.Schema {
 
 func (me *Settings) MarshalHCL(properties hcl.Properties) error {
 	return properties.EncodeAll(map[string]any{
+		"advanced_settings":          me.AdvancedSettings,
 		"cookies":                    me.Cookies,
 		"description":                me.Description,
 		"enabled":                    me.Enabled,
@@ -156,6 +166,7 @@ func (me *Settings) MarshalHCL(properties hcl.Properties) error {
 func (me *Settings) UnmarshalHCL(decoder hcl.Decoder) error {
 	me.Type = MonitorTypes.Http
 	return decoder.DecodeAll(map[string]any{
+		"advanced_settings":          &me.AdvancedSettings,
 		"cookies":                    &me.Cookies,
 		"description":                &me.Description,
 		"enabled":                    &me.Enabled,

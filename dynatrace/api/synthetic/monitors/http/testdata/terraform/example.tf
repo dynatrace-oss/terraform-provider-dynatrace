@@ -8,6 +8,9 @@ resource "dynatrace_synthetic_v2_http_monitor" "example" {
   enabled       = false
   frequency_min = 15
   locations     = [data.dynatrace_synthetic_v2_location.location.id]
+  advanced_settings {
+    request_timeout = 30000
+  }
   cookies {
     cookie {
       domain = "example.com"
@@ -56,7 +59,6 @@ resource "dynatrace_synthetic_v2_http_monitor" "example" {
           }
         }
       }
-      request_timeout = 30
     }
   }
   tags {
