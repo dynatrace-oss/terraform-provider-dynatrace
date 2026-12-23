@@ -2067,8 +2067,6 @@ type ResourceExclusionGroup struct {
 	Exclusions []ResourceExclusion
 }
 
-const replacedByNetworkMonitor = "Replaced by dynatrace_synthetic_v2_network_monitor"
-
 var excludeListedResourceGroups = []ResourceExclusionGroup{
 	// ResourceTypes.SpanAttribute, // Replaced by dynatrace_attribute_allow_list and dynatrace_attribute_masking. Commenting out of the excludeList temporarily..
 	// ResourceTypes.SpanEvents, // Replaced by dynatrace_attribute_allow_list and dynatrace_attribute_masking. Commenting out of the excludeList temporarily..
@@ -2102,12 +2100,7 @@ var excludeListedResourceGroups = []ResourceExclusionGroup{
 			{ResourceTypes.ServiceAnomalies, "Replaced by dynatrace_service_anomalies_v2"},
 			{ResourceTypes.SLO, "Replaced by dynatrace_slo_v2"},
 			{ResourceTypes.Maintenance, "Replaced by dynatrace_maintenance_windows"},
-			{ResourceTypes.SyntheticLocation, "Replaced by dynatrace_synthetic_v2_location"},
-			{ResourceTypes.SyntheticAvailability, "Replaced by dynatrace_synthetic_v2_configuration"},
 			{ResourceTypes.Credentials, "Replaced by dynatrace_credentials_v2"},
-			{ResourceTypes.NetworkMonitor, replacedByNetworkMonitor},
-			{ResourceTypes.NetworkMonitorOutageHandling, replacedByNetworkMonitor},
-			{ResourceTypes.SyntheticPrimarygrailtags, replacedByNetworkMonitor},
 		},
 	},
 	{
