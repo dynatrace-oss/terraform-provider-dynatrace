@@ -12,7 +12,7 @@ description: |-
 
 ## Dynatrace Documentation
 
-- Maintenance windows - https://docs.dynatrace.com/docs/analyze-explore-automate/notifications-and-alerting/maintenance-windows/define-maintenance-window
+- Maintenance windows - https://docs.dynatrace.com/docs/analyze-explore-automate/alerting-and-notifications/maintenance-windows
 
 - Settings API - https://www.dynatrace.com/support/help/dynatrace-api/environment-api/settings (schemaId: `builtin:maintenance-windows`)
 
@@ -153,6 +153,10 @@ Required:
 
 - `synthetic_monitors` (Block List, Min: 1, Max: 1) Synthetic monitors (see [below for nested schema](#nestedblock--object_scopes--synthetic_monitors))
 
+Optional:
+
+- `suppress_problems` (Boolean) When enabled, Davis does not open new problems in the window's scope while the maintenance window is running.
+
 <a id="nestedblock--object_scopes--synthetic_monitors"></a>
 ### Nested Schema for `object_scopes.synthetic_monitors`
 
@@ -162,4 +166,4 @@ Required:
 
 Optional:
 
-- `disable_synthetic_monitor_filter` (String) DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled. Supported fields: monitor.id, monitor.name, pg.tag, security.context.
+- `disable_synthetic_monitor_filter` (String) DQL filter selecting which synthetic monitors to pause. Required when synthetic monitors are disabled. Supported fields: id, name, primary_tags.<key>, dt.security_context.

@@ -57,12 +57,8 @@ resource "dynatrace_automation_workflow_k8s_connections" "connection" {
 
 - `name` (String) The name of the EdgeConnect deployment
 - `namespace` (String) The namespace where EdgeConnect is deployed
-- `token` (String, Sensitive) Token
+- `token` (String, Sensitive) The token required by EdgeConnect to access the ServiceAccount token.
 - `uid` (String) A pseudo-ID for the cluster, set to the UID of the kube-system namespace
-
-### Optional
-
-- `insert_after` (String, Deprecated) Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
 
 ### Read-Only
 

@@ -44,9 +44,9 @@ resource "dynatrace_extension_execution_controller" "#name#" {
 ### Optional
 
 - `ingest_active` (Boolean) Enable local HTTP Metric, Log and Event Ingest API
-- `performance_profile` (String) Possible Values: `DEFAULT`, `HIGH`
+- `performance_profile` (String) Select performance profile for Extension Execution Controller [Documentation](https://www.dynatrace.com/support/help/shortlink/extensions-concepts#resource-consumption "More about performance profiles"). Possible values: `DEFAULT`, `HIGH`
 - `scope` (String) The scope of this setting (HOST, HOST_GROUP). Omit this property if you want to cover the whole environment.
-- `statsd_active` (Boolean) Enable Dynatrace StatsD
+- `statsd_active` (Boolean) This is applicable only to non-containerized Linux and Windows hosts
 
 ### Read-Only
 

@@ -50,11 +50,14 @@ resource "dynatrace_platform_bucket" "#name#" {
 
 - `name` (String) The name / id of the bucket definition
 - `retention` (Number) The retention of stored data in days
-- `table` (String) The table the bucket definition applies to. Possible values are `logs`, `spans`,	`events` and `bizevents`. Changing this attribute will result in deleting and re-creating the bucket definition
+- `table` (String) The table the bucket definition applies to. Possible values are `logs`, `events`, `bizevents`, `spans`, `security.events`, `user.sessions`, `user.events`, `user.live_sessions`, and `metrics`. Changing this attribute will result in deleting and re-creating the bucket definition
 
 ### Optional
 
+- `bucket_class` (String) Classification of the bucket. Determines the ingest mode. Allowed values: live, historic. Defaults to live if not specified. Historic buckets are only supported for table 'logs'.
 - `display_name` (String) The name of the bucket definition when visualized within the UI
+- `included_query_limit_days` (Number) The period in days in which queries from the bucket are included in the pricing model
+- `metric_interval` (String) Interval of aggregated metric data. Only applies to metric buckets. Only `PT1M` is currently supported for custom metric buckets
 
 ### Read-Only
 

@@ -1,12 +1,14 @@
 ---
 layout: ""
 page_title: "Resource - terraform-provider-dynatrace"
-subcategory: "Web Applications"
+subcategory: "Deprecated"
 description: |-
   The resource `dynatrace_web_app_custom_prop_restrictions` covers configuration for custom properties capture restrictions
 ---
 
 # dynatrace_web_app_custom_prop_restrictions (Resource)
+
+!> This resource API endpoint has been deprecated, please use [dynatrace_rum_web_capture_properties](https://registry.terraform.io/providers/dynatrace-oss/dynatrace/latest/docs/resources/rum_web_capture_properties) and [dynatrace_rum_mobile_capture_properties](https://registry.terraform.io/providers/dynatrace-oss/dynatrace/latest/docs/resources/rum_mobile_capture_properties) instead.
 
 -> This resource requires the API token scopes **Read settings** (`settings.read`) and **Write settings** (`settings.write`)
 

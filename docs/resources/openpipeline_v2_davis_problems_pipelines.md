@@ -215,7 +215,7 @@ Required:
 - `description` (String) No documentation available
 - `enabled` (Boolean) This setting is enabled (`true`) or disabled (`false`)
 - `id` (String) Processor identifier
-- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
+- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `jsonExtraction`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`, `vulnerabilitySecurityProblem`
 
 Optional:
 
@@ -233,6 +233,7 @@ Optional:
 - `geo_lookup` (Block List, Max: 1) Geo lookup processor attributes (see [below for nested schema](#nestedblock--cost_allocation--processors--processor--geo_lookup))
 - `histogram_metric` (Block List, Max: 1) Histogram metric processor attributes (see [below for nested schema](#nestedblock--cost_allocation--processors--processor--histogram_metric))
 - `inline_lookup` (Block List, Max: 1) Inline lookup processor attributes (see [below for nested schema](#nestedblock--cost_allocation--processors--processor--inline_lookup))
+- `json_extraction` (Block List, Max: 1) JSON extraction processor attributes (see [below for nested schema](#nestedblock--cost_allocation--processors--processor--json_extraction))
 - `matcher` (String) [See our documentation](https://dt-url.net/bp234rv)
 - `product_allocation` (Block List, Max: 1) Product allocation processor attributes (see [below for nested schema](#nestedblock--cost_allocation--processors--processor--product_allocation))
 - `sample_data` (String) Sample data
@@ -247,6 +248,7 @@ Optional:
 - `smartscape_node` (Block List, Max: 1) Smartscape node extraction processor attributes (see [below for nested schema](#nestedblock--cost_allocation--processors--processor--smartscape_node))
 - `technology` (Block List, Max: 1) Technology processor attributes (see [below for nested schema](#nestedblock--cost_allocation--processors--processor--technology))
 - `value_metric` (Block List, Max: 1) Value metric processor attributes (see [below for nested schema](#nestedblock--cost_allocation--processors--processor--value_metric))
+- `vulnerability_security_problem` (Block List, Max: 1) Vulnerability security problem processor attributes (see [below for nested schema](#nestedblock--cost_allocation--processors--processor--vulnerability_security_problem))
 
 <a id="nestedblock--cost_allocation--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `cost_allocation.processors.processor.azure_log_forwarding`
@@ -549,11 +551,12 @@ Required:
 Required:
 
 - `name` (String) Fields's name
-- `value` (String) Field's value
 
 Optional:
 
-- `value_type` (String) Field value type. Possible values: `boolean`, `double`, `long`, `string`
+- `multi_value` (List of String) Multi value
+- `value` (String) Field's value
+- `value_type` (String) Field value type. Possible values: `arrayString`, `boolean`, `double`, `long`, `string`
 
 
 
@@ -652,6 +655,15 @@ Required:
 Optional:
 
 - `default_value` (String) The value to write to the destination field when no lookup key matches. If absent, the destination field is left unchanged when no key matches.
+
+
+<a id="nestedblock--cost_allocation--processors--processor--json_extraction"></a>
+### Nested Schema for `cost_allocation.processors.processor.json_extraction`
+
+Required:
+
+- `max_nesting_depth` (Number) Maximum depth of nested JSON that is unwrapped.
+- `max_objects_to_unwrap` (Number) Maximum number of JSON objects that are unwrapped.
 
 
 <a id="nestedblock--cost_allocation--processors--processor--product_allocation"></a>
@@ -1040,7 +1052,9 @@ Required:
 
 Optional:
 
+- `fields_copied_from_record` (List of String) Record fields copied verbatim onto the extracted security problem.
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--cost_allocation--processors--processor--security_problem_extraction--node_name))
+- `security_context` (Block List, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. If not set, no security context is written. (see [below for nested schema](#nestedblock--cost_allocation--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedblock--cost_allocation--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `cost_allocation.processors.processor.security_problem_extraction.id_components`
@@ -1085,6 +1099,18 @@ Optional:
 
 
 
+<a id="nestedblock--cost_allocation--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `cost_allocation.processors.processor.security_problem_extraction.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
 
 <a id="nestedblock--cost_allocation--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `cost_allocation.processors.processor.smartscape_edge`
@@ -1112,6 +1138,7 @@ Optional:
 
 - `fields_to_extract` (Block List, Max: 1) Fields to extract (see [below for nested schema](#nestedblock--cost_allocation--processors--processor--smartscape_node--fields_to_extract))
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--cost_allocation--processors--processor--smartscape_node--node_name))
+- `node_validity_duration_minutes` (Number) Node validity duration
 - `static_edges_to_extract` (Block List, Max: 1) Static edges to extract (see [below for nested schema](#nestedblock--cost_allocation--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedblock--cost_allocation--processors--processor--smartscape_node--id_components"></a>
@@ -1245,6 +1272,26 @@ Optional:
 
 
 
+<a id="nestedblock--cost_allocation--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `cost_allocation.processors.processor.vulnerability_security_problem`
+
+Required:
+
+- `security_context` (Block List, Min: 1, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. (see [below for nested schema](#nestedblock--cost_allocation--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedblock--cost_allocation--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `cost_allocation.processors.processor.vulnerability_security_problem.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
+
 
 
 
@@ -1270,7 +1317,7 @@ Required:
 - `description` (String) No documentation available
 - `enabled` (Boolean) This setting is enabled (`true`) or disabled (`false`)
 - `id` (String) Processor identifier
-- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
+- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `jsonExtraction`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`, `vulnerabilitySecurityProblem`
 
 Optional:
 
@@ -1288,6 +1335,7 @@ Optional:
 - `geo_lookup` (Block List, Max: 1) Geo lookup processor attributes (see [below for nested schema](#nestedblock--data_extraction--processors--processor--geo_lookup))
 - `histogram_metric` (Block List, Max: 1) Histogram metric processor attributes (see [below for nested schema](#nestedblock--data_extraction--processors--processor--histogram_metric))
 - `inline_lookup` (Block List, Max: 1) Inline lookup processor attributes (see [below for nested schema](#nestedblock--data_extraction--processors--processor--inline_lookup))
+- `json_extraction` (Block List, Max: 1) JSON extraction processor attributes (see [below for nested schema](#nestedblock--data_extraction--processors--processor--json_extraction))
 - `matcher` (String) [See our documentation](https://dt-url.net/bp234rv)
 - `product_allocation` (Block List, Max: 1) Product allocation processor attributes (see [below for nested schema](#nestedblock--data_extraction--processors--processor--product_allocation))
 - `sample_data` (String) Sample data
@@ -1302,6 +1350,7 @@ Optional:
 - `smartscape_node` (Block List, Max: 1) Smartscape node extraction processor attributes (see [below for nested schema](#nestedblock--data_extraction--processors--processor--smartscape_node))
 - `technology` (Block List, Max: 1) Technology processor attributes (see [below for nested schema](#nestedblock--data_extraction--processors--processor--technology))
 - `value_metric` (Block List, Max: 1) Value metric processor attributes (see [below for nested schema](#nestedblock--data_extraction--processors--processor--value_metric))
+- `vulnerability_security_problem` (Block List, Max: 1) Vulnerability security problem processor attributes (see [below for nested schema](#nestedblock--data_extraction--processors--processor--vulnerability_security_problem))
 
 <a id="nestedblock--data_extraction--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `data_extraction.processors.processor.azure_log_forwarding`
@@ -1604,11 +1653,12 @@ Required:
 Required:
 
 - `name` (String) Fields's name
-- `value` (String) Field's value
 
 Optional:
 
-- `value_type` (String) Field value type. Possible values: `boolean`, `double`, `long`, `string`
+- `multi_value` (List of String) Multi value
+- `value` (String) Field's value
+- `value_type` (String) Field value type. Possible values: `arrayString`, `boolean`, `double`, `long`, `string`
 
 
 
@@ -1707,6 +1757,15 @@ Required:
 Optional:
 
 - `default_value` (String) The value to write to the destination field when no lookup key matches. If absent, the destination field is left unchanged when no key matches.
+
+
+<a id="nestedblock--data_extraction--processors--processor--json_extraction"></a>
+### Nested Schema for `data_extraction.processors.processor.json_extraction`
+
+Required:
+
+- `max_nesting_depth` (Number) Maximum depth of nested JSON that is unwrapped.
+- `max_objects_to_unwrap` (Number) Maximum number of JSON objects that are unwrapped.
 
 
 <a id="nestedblock--data_extraction--processors--processor--product_allocation"></a>
@@ -2095,7 +2154,9 @@ Required:
 
 Optional:
 
+- `fields_copied_from_record` (List of String) Record fields copied verbatim onto the extracted security problem.
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--data_extraction--processors--processor--security_problem_extraction--node_name))
+- `security_context` (Block List, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. If not set, no security context is written. (see [below for nested schema](#nestedblock--data_extraction--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedblock--data_extraction--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `data_extraction.processors.processor.security_problem_extraction.id_components`
@@ -2140,6 +2201,18 @@ Optional:
 
 
 
+<a id="nestedblock--data_extraction--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `data_extraction.processors.processor.security_problem_extraction.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
 
 <a id="nestedblock--data_extraction--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `data_extraction.processors.processor.smartscape_edge`
@@ -2167,6 +2240,7 @@ Optional:
 
 - `fields_to_extract` (Block List, Max: 1) Fields to extract (see [below for nested schema](#nestedblock--data_extraction--processors--processor--smartscape_node--fields_to_extract))
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--data_extraction--processors--processor--smartscape_node--node_name))
+- `node_validity_duration_minutes` (Number) Node validity duration
 - `static_edges_to_extract` (Block List, Max: 1) Static edges to extract (see [below for nested schema](#nestedblock--data_extraction--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedblock--data_extraction--processors--processor--smartscape_node--id_components"></a>
@@ -2300,6 +2374,26 @@ Optional:
 
 
 
+<a id="nestedblock--data_extraction--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `data_extraction.processors.processor.vulnerability_security_problem`
+
+Required:
+
+- `security_context` (Block List, Min: 1, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. (see [below for nested schema](#nestedblock--data_extraction--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedblock--data_extraction--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `data_extraction.processors.processor.vulnerability_security_problem.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
+
 
 
 
@@ -2325,7 +2419,7 @@ Required:
 - `description` (String) No documentation available
 - `enabled` (Boolean) This setting is enabled (`true`) or disabled (`false`)
 - `id` (String) Processor identifier
-- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
+- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `jsonExtraction`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`, `vulnerabilitySecurityProblem`
 
 Optional:
 
@@ -2343,6 +2437,7 @@ Optional:
 - `geo_lookup` (Block List, Max: 1) Geo lookup processor attributes (see [below for nested schema](#nestedblock--davis--processors--processor--geo_lookup))
 - `histogram_metric` (Block List, Max: 1) Histogram metric processor attributes (see [below for nested schema](#nestedblock--davis--processors--processor--histogram_metric))
 - `inline_lookup` (Block List, Max: 1) Inline lookup processor attributes (see [below for nested schema](#nestedblock--davis--processors--processor--inline_lookup))
+- `json_extraction` (Block List, Max: 1) JSON extraction processor attributes (see [below for nested schema](#nestedblock--davis--processors--processor--json_extraction))
 - `matcher` (String) [See our documentation](https://dt-url.net/bp234rv)
 - `product_allocation` (Block List, Max: 1) Product allocation processor attributes (see [below for nested schema](#nestedblock--davis--processors--processor--product_allocation))
 - `sample_data` (String) Sample data
@@ -2357,6 +2452,7 @@ Optional:
 - `smartscape_node` (Block List, Max: 1) Smartscape node extraction processor attributes (see [below for nested schema](#nestedblock--davis--processors--processor--smartscape_node))
 - `technology` (Block List, Max: 1) Technology processor attributes (see [below for nested schema](#nestedblock--davis--processors--processor--technology))
 - `value_metric` (Block List, Max: 1) Value metric processor attributes (see [below for nested schema](#nestedblock--davis--processors--processor--value_metric))
+- `vulnerability_security_problem` (Block List, Max: 1) Vulnerability security problem processor attributes (see [below for nested schema](#nestedblock--davis--processors--processor--vulnerability_security_problem))
 
 <a id="nestedblock--davis--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `davis.processors.processor.azure_log_forwarding`
@@ -2659,11 +2755,12 @@ Required:
 Required:
 
 - `name` (String) Fields's name
-- `value` (String) Field's value
 
 Optional:
 
-- `value_type` (String) Field value type. Possible values: `boolean`, `double`, `long`, `string`
+- `multi_value` (List of String) Multi value
+- `value` (String) Field's value
+- `value_type` (String) Field value type. Possible values: `arrayString`, `boolean`, `double`, `long`, `string`
 
 
 
@@ -2762,6 +2859,15 @@ Required:
 Optional:
 
 - `default_value` (String) The value to write to the destination field when no lookup key matches. If absent, the destination field is left unchanged when no key matches.
+
+
+<a id="nestedblock--davis--processors--processor--json_extraction"></a>
+### Nested Schema for `davis.processors.processor.json_extraction`
+
+Required:
+
+- `max_nesting_depth` (Number) Maximum depth of nested JSON that is unwrapped.
+- `max_objects_to_unwrap` (Number) Maximum number of JSON objects that are unwrapped.
 
 
 <a id="nestedblock--davis--processors--processor--product_allocation"></a>
@@ -3150,7 +3256,9 @@ Required:
 
 Optional:
 
+- `fields_copied_from_record` (List of String) Record fields copied verbatim onto the extracted security problem.
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--davis--processors--processor--security_problem_extraction--node_name))
+- `security_context` (Block List, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. If not set, no security context is written. (see [below for nested schema](#nestedblock--davis--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedblock--davis--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `davis.processors.processor.security_problem_extraction.id_components`
@@ -3195,6 +3303,18 @@ Optional:
 
 
 
+<a id="nestedblock--davis--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `davis.processors.processor.security_problem_extraction.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
 
 <a id="nestedblock--davis--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `davis.processors.processor.smartscape_edge`
@@ -3222,6 +3342,7 @@ Optional:
 
 - `fields_to_extract` (Block List, Max: 1) Fields to extract (see [below for nested schema](#nestedblock--davis--processors--processor--smartscape_node--fields_to_extract))
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--davis--processors--processor--smartscape_node--node_name))
+- `node_validity_duration_minutes` (Number) Node validity duration
 - `static_edges_to_extract` (Block List, Max: 1) Static edges to extract (see [below for nested schema](#nestedblock--davis--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedblock--davis--processors--processor--smartscape_node--id_components"></a>
@@ -3355,6 +3476,26 @@ Optional:
 
 
 
+<a id="nestedblock--davis--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `davis.processors.processor.vulnerability_security_problem`
+
+Required:
+
+- `security_context` (Block List, Min: 1, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. (see [below for nested schema](#nestedblock--davis--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedblock--davis--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `davis.processors.processor.vulnerability_security_problem.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
+
 
 
 
@@ -3400,7 +3541,7 @@ Required:
 - `description` (String) No documentation available
 - `enabled` (Boolean) This setting is enabled (`true`) or disabled (`false`)
 - `id` (String) Processor identifier
-- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
+- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `jsonExtraction`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`, `vulnerabilitySecurityProblem`
 
 Optional:
 
@@ -3418,6 +3559,7 @@ Optional:
 - `geo_lookup` (Block List, Max: 1) Geo lookup processor attributes (see [below for nested schema](#nestedblock--metric_extraction--processors--processor--geo_lookup))
 - `histogram_metric` (Block List, Max: 1) Histogram metric processor attributes (see [below for nested schema](#nestedblock--metric_extraction--processors--processor--histogram_metric))
 - `inline_lookup` (Block List, Max: 1) Inline lookup processor attributes (see [below for nested schema](#nestedblock--metric_extraction--processors--processor--inline_lookup))
+- `json_extraction` (Block List, Max: 1) JSON extraction processor attributes (see [below for nested schema](#nestedblock--metric_extraction--processors--processor--json_extraction))
 - `matcher` (String) [See our documentation](https://dt-url.net/bp234rv)
 - `product_allocation` (Block List, Max: 1) Product allocation processor attributes (see [below for nested schema](#nestedblock--metric_extraction--processors--processor--product_allocation))
 - `sample_data` (String) Sample data
@@ -3432,6 +3574,7 @@ Optional:
 - `smartscape_node` (Block List, Max: 1) Smartscape node extraction processor attributes (see [below for nested schema](#nestedblock--metric_extraction--processors--processor--smartscape_node))
 - `technology` (Block List, Max: 1) Technology processor attributes (see [below for nested schema](#nestedblock--metric_extraction--processors--processor--technology))
 - `value_metric` (Block List, Max: 1) Value metric processor attributes (see [below for nested schema](#nestedblock--metric_extraction--processors--processor--value_metric))
+- `vulnerability_security_problem` (Block List, Max: 1) Vulnerability security problem processor attributes (see [below for nested schema](#nestedblock--metric_extraction--processors--processor--vulnerability_security_problem))
 
 <a id="nestedblock--metric_extraction--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `metric_extraction.processors.processor.azure_log_forwarding`
@@ -3734,11 +3877,12 @@ Required:
 Required:
 
 - `name` (String) Fields's name
-- `value` (String) Field's value
 
 Optional:
 
-- `value_type` (String) Field value type. Possible values: `boolean`, `double`, `long`, `string`
+- `multi_value` (List of String) Multi value
+- `value` (String) Field's value
+- `value_type` (String) Field value type. Possible values: `arrayString`, `boolean`, `double`, `long`, `string`
 
 
 
@@ -3837,6 +3981,15 @@ Required:
 Optional:
 
 - `default_value` (String) The value to write to the destination field when no lookup key matches. If absent, the destination field is left unchanged when no key matches.
+
+
+<a id="nestedblock--metric_extraction--processors--processor--json_extraction"></a>
+### Nested Schema for `metric_extraction.processors.processor.json_extraction`
+
+Required:
+
+- `max_nesting_depth` (Number) Maximum depth of nested JSON that is unwrapped.
+- `max_objects_to_unwrap` (Number) Maximum number of JSON objects that are unwrapped.
 
 
 <a id="nestedblock--metric_extraction--processors--processor--product_allocation"></a>
@@ -4225,7 +4378,9 @@ Required:
 
 Optional:
 
+- `fields_copied_from_record` (List of String) Record fields copied verbatim onto the extracted security problem.
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--metric_extraction--processors--processor--security_problem_extraction--node_name))
+- `security_context` (Block List, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. If not set, no security context is written. (see [below for nested schema](#nestedblock--metric_extraction--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedblock--metric_extraction--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `metric_extraction.processors.processor.security_problem_extraction.id_components`
@@ -4270,6 +4425,18 @@ Optional:
 
 
 
+<a id="nestedblock--metric_extraction--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `metric_extraction.processors.processor.security_problem_extraction.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
 
 <a id="nestedblock--metric_extraction--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `metric_extraction.processors.processor.smartscape_edge`
@@ -4297,6 +4464,7 @@ Optional:
 
 - `fields_to_extract` (Block List, Max: 1) Fields to extract (see [below for nested schema](#nestedblock--metric_extraction--processors--processor--smartscape_node--fields_to_extract))
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--metric_extraction--processors--processor--smartscape_node--node_name))
+- `node_validity_duration_minutes` (Number) Node validity duration
 - `static_edges_to_extract` (Block List, Max: 1) Static edges to extract (see [below for nested schema](#nestedblock--metric_extraction--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedblock--metric_extraction--processors--processor--smartscape_node--id_components"></a>
@@ -4430,6 +4598,26 @@ Optional:
 
 
 
+<a id="nestedblock--metric_extraction--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `metric_extraction.processors.processor.vulnerability_security_problem`
+
+Required:
+
+- `security_context` (Block List, Min: 1, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. (see [below for nested schema](#nestedblock--metric_extraction--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedblock--metric_extraction--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `metric_extraction.processors.processor.vulnerability_security_problem.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
+
 
 
 
@@ -4455,7 +4643,7 @@ Required:
 - `description` (String) No documentation available
 - `enabled` (Boolean) This setting is enabled (`true`) or disabled (`false`)
 - `id` (String) Processor identifier
-- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
+- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `jsonExtraction`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`, `vulnerabilitySecurityProblem`
 
 Optional:
 
@@ -4473,6 +4661,7 @@ Optional:
 - `geo_lookup` (Block List, Max: 1) Geo lookup processor attributes (see [below for nested schema](#nestedblock--processing--processors--processor--geo_lookup))
 - `histogram_metric` (Block List, Max: 1) Histogram metric processor attributes (see [below for nested schema](#nestedblock--processing--processors--processor--histogram_metric))
 - `inline_lookup` (Block List, Max: 1) Inline lookup processor attributes (see [below for nested schema](#nestedblock--processing--processors--processor--inline_lookup))
+- `json_extraction` (Block List, Max: 1) JSON extraction processor attributes (see [below for nested schema](#nestedblock--processing--processors--processor--json_extraction))
 - `matcher` (String) [See our documentation](https://dt-url.net/bp234rv)
 - `product_allocation` (Block List, Max: 1) Product allocation processor attributes (see [below for nested schema](#nestedblock--processing--processors--processor--product_allocation))
 - `sample_data` (String) Sample data
@@ -4487,6 +4676,7 @@ Optional:
 - `smartscape_node` (Block List, Max: 1) Smartscape node extraction processor attributes (see [below for nested schema](#nestedblock--processing--processors--processor--smartscape_node))
 - `technology` (Block List, Max: 1) Technology processor attributes (see [below for nested schema](#nestedblock--processing--processors--processor--technology))
 - `value_metric` (Block List, Max: 1) Value metric processor attributes (see [below for nested schema](#nestedblock--processing--processors--processor--value_metric))
+- `vulnerability_security_problem` (Block List, Max: 1) Vulnerability security problem processor attributes (see [below for nested schema](#nestedblock--processing--processors--processor--vulnerability_security_problem))
 
 <a id="nestedblock--processing--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `processing.processors.processor.azure_log_forwarding`
@@ -4789,11 +4979,12 @@ Required:
 Required:
 
 - `name` (String) Fields's name
-- `value` (String) Field's value
 
 Optional:
 
-- `value_type` (String) Field value type. Possible values: `boolean`, `double`, `long`, `string`
+- `multi_value` (List of String) Multi value
+- `value` (String) Field's value
+- `value_type` (String) Field value type. Possible values: `arrayString`, `boolean`, `double`, `long`, `string`
 
 
 
@@ -4892,6 +5083,15 @@ Required:
 Optional:
 
 - `default_value` (String) The value to write to the destination field when no lookup key matches. If absent, the destination field is left unchanged when no key matches.
+
+
+<a id="nestedblock--processing--processors--processor--json_extraction"></a>
+### Nested Schema for `processing.processors.processor.json_extraction`
+
+Required:
+
+- `max_nesting_depth` (Number) Maximum depth of nested JSON that is unwrapped.
+- `max_objects_to_unwrap` (Number) Maximum number of JSON objects that are unwrapped.
 
 
 <a id="nestedblock--processing--processors--processor--product_allocation"></a>
@@ -5280,7 +5480,9 @@ Required:
 
 Optional:
 
+- `fields_copied_from_record` (List of String) Record fields copied verbatim onto the extracted security problem.
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--processing--processors--processor--security_problem_extraction--node_name))
+- `security_context` (Block List, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. If not set, no security context is written. (see [below for nested schema](#nestedblock--processing--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedblock--processing--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `processing.processors.processor.security_problem_extraction.id_components`
@@ -5325,6 +5527,18 @@ Optional:
 
 
 
+<a id="nestedblock--processing--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `processing.processors.processor.security_problem_extraction.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
 
 <a id="nestedblock--processing--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `processing.processors.processor.smartscape_edge`
@@ -5352,6 +5566,7 @@ Optional:
 
 - `fields_to_extract` (Block List, Max: 1) Fields to extract (see [below for nested schema](#nestedblock--processing--processors--processor--smartscape_node--fields_to_extract))
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--processing--processors--processor--smartscape_node--node_name))
+- `node_validity_duration_minutes` (Number) Node validity duration
 - `static_edges_to_extract` (Block List, Max: 1) Static edges to extract (see [below for nested schema](#nestedblock--processing--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedblock--processing--processors--processor--smartscape_node--id_components"></a>
@@ -5485,6 +5700,26 @@ Optional:
 
 
 
+<a id="nestedblock--processing--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `processing.processors.processor.vulnerability_security_problem`
+
+Required:
+
+- `security_context` (Block List, Min: 1, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. (see [below for nested schema](#nestedblock--processing--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedblock--processing--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `processing.processors.processor.vulnerability_security_problem.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
+
 
 
 
@@ -5510,7 +5745,7 @@ Required:
 - `description` (String) No documentation available
 - `enabled` (Boolean) This setting is enabled (`true`) or disabled (`false`)
 - `id` (String) Processor identifier
-- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
+- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `jsonExtraction`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`, `vulnerabilitySecurityProblem`
 
 Optional:
 
@@ -5528,6 +5763,7 @@ Optional:
 - `geo_lookup` (Block List, Max: 1) Geo lookup processor attributes (see [below for nested schema](#nestedblock--product_allocation--processors--processor--geo_lookup))
 - `histogram_metric` (Block List, Max: 1) Histogram metric processor attributes (see [below for nested schema](#nestedblock--product_allocation--processors--processor--histogram_metric))
 - `inline_lookup` (Block List, Max: 1) Inline lookup processor attributes (see [below for nested schema](#nestedblock--product_allocation--processors--processor--inline_lookup))
+- `json_extraction` (Block List, Max: 1) JSON extraction processor attributes (see [below for nested schema](#nestedblock--product_allocation--processors--processor--json_extraction))
 - `matcher` (String) [See our documentation](https://dt-url.net/bp234rv)
 - `product_allocation` (Block List, Max: 1) Product allocation processor attributes (see [below for nested schema](#nestedblock--product_allocation--processors--processor--product_allocation))
 - `sample_data` (String) Sample data
@@ -5542,6 +5778,7 @@ Optional:
 - `smartscape_node` (Block List, Max: 1) Smartscape node extraction processor attributes (see [below for nested schema](#nestedblock--product_allocation--processors--processor--smartscape_node))
 - `technology` (Block List, Max: 1) Technology processor attributes (see [below for nested schema](#nestedblock--product_allocation--processors--processor--technology))
 - `value_metric` (Block List, Max: 1) Value metric processor attributes (see [below for nested schema](#nestedblock--product_allocation--processors--processor--value_metric))
+- `vulnerability_security_problem` (Block List, Max: 1) Vulnerability security problem processor attributes (see [below for nested schema](#nestedblock--product_allocation--processors--processor--vulnerability_security_problem))
 
 <a id="nestedblock--product_allocation--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `product_allocation.processors.processor.azure_log_forwarding`
@@ -5844,11 +6081,12 @@ Required:
 Required:
 
 - `name` (String) Fields's name
-- `value` (String) Field's value
 
 Optional:
 
-- `value_type` (String) Field value type. Possible values: `boolean`, `double`, `long`, `string`
+- `multi_value` (List of String) Multi value
+- `value` (String) Field's value
+- `value_type` (String) Field value type. Possible values: `arrayString`, `boolean`, `double`, `long`, `string`
 
 
 
@@ -5947,6 +6185,15 @@ Required:
 Optional:
 
 - `default_value` (String) The value to write to the destination field when no lookup key matches. If absent, the destination field is left unchanged when no key matches.
+
+
+<a id="nestedblock--product_allocation--processors--processor--json_extraction"></a>
+### Nested Schema for `product_allocation.processors.processor.json_extraction`
+
+Required:
+
+- `max_nesting_depth` (Number) Maximum depth of nested JSON that is unwrapped.
+- `max_objects_to_unwrap` (Number) Maximum number of JSON objects that are unwrapped.
 
 
 <a id="nestedblock--product_allocation--processors--processor--product_allocation"></a>
@@ -6335,7 +6582,9 @@ Required:
 
 Optional:
 
+- `fields_copied_from_record` (List of String) Record fields copied verbatim onto the extracted security problem.
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--product_allocation--processors--processor--security_problem_extraction--node_name))
+- `security_context` (Block List, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. If not set, no security context is written. (see [below for nested schema](#nestedblock--product_allocation--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedblock--product_allocation--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `product_allocation.processors.processor.security_problem_extraction.id_components`
@@ -6380,6 +6629,18 @@ Optional:
 
 
 
+<a id="nestedblock--product_allocation--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `product_allocation.processors.processor.security_problem_extraction.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
 
 <a id="nestedblock--product_allocation--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `product_allocation.processors.processor.smartscape_edge`
@@ -6407,6 +6668,7 @@ Optional:
 
 - `fields_to_extract` (Block List, Max: 1) Fields to extract (see [below for nested schema](#nestedblock--product_allocation--processors--processor--smartscape_node--fields_to_extract))
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--product_allocation--processors--processor--smartscape_node--node_name))
+- `node_validity_duration_minutes` (Number) Node validity duration
 - `static_edges_to_extract` (Block List, Max: 1) Static edges to extract (see [below for nested schema](#nestedblock--product_allocation--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedblock--product_allocation--processors--processor--smartscape_node--id_components"></a>
@@ -6540,6 +6802,26 @@ Optional:
 
 
 
+<a id="nestedblock--product_allocation--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `product_allocation.processors.processor.vulnerability_security_problem`
+
+Required:
+
+- `security_context` (Block List, Min: 1, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. (see [below for nested schema](#nestedblock--product_allocation--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedblock--product_allocation--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `product_allocation.processors.processor.vulnerability_security_problem.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
+
 
 
 
@@ -6565,7 +6847,7 @@ Required:
 - `description` (String) No documentation available
 - `enabled` (Boolean) This setting is enabled (`true`) or disabled (`false`)
 - `id` (String) Processor identifier
-- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
+- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `jsonExtraction`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`, `vulnerabilitySecurityProblem`
 
 Optional:
 
@@ -6583,6 +6865,7 @@ Optional:
 - `geo_lookup` (Block List, Max: 1) Geo lookup processor attributes (see [below for nested schema](#nestedblock--security--processors--processor--geo_lookup))
 - `histogram_metric` (Block List, Max: 1) Histogram metric processor attributes (see [below for nested schema](#nestedblock--security--processors--processor--histogram_metric))
 - `inline_lookup` (Block List, Max: 1) Inline lookup processor attributes (see [below for nested schema](#nestedblock--security--processors--processor--inline_lookup))
+- `json_extraction` (Block List, Max: 1) JSON extraction processor attributes (see [below for nested schema](#nestedblock--security--processors--processor--json_extraction))
 - `matcher` (String) [See our documentation](https://dt-url.net/bp234rv)
 - `product_allocation` (Block List, Max: 1) Product allocation processor attributes (see [below for nested schema](#nestedblock--security--processors--processor--product_allocation))
 - `sample_data` (String) Sample data
@@ -6597,6 +6880,7 @@ Optional:
 - `smartscape_node` (Block List, Max: 1) Smartscape node extraction processor attributes (see [below for nested schema](#nestedblock--security--processors--processor--smartscape_node))
 - `technology` (Block List, Max: 1) Technology processor attributes (see [below for nested schema](#nestedblock--security--processors--processor--technology))
 - `value_metric` (Block List, Max: 1) Value metric processor attributes (see [below for nested schema](#nestedblock--security--processors--processor--value_metric))
+- `vulnerability_security_problem` (Block List, Max: 1) Vulnerability security problem processor attributes (see [below for nested schema](#nestedblock--security--processors--processor--vulnerability_security_problem))
 
 <a id="nestedblock--security--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `security.processors.processor.azure_log_forwarding`
@@ -6899,11 +7183,12 @@ Required:
 Required:
 
 - `name` (String) Fields's name
-- `value` (String) Field's value
 
 Optional:
 
-- `value_type` (String) Field value type. Possible values: `boolean`, `double`, `long`, `string`
+- `multi_value` (List of String) Multi value
+- `value` (String) Field's value
+- `value_type` (String) Field value type. Possible values: `arrayString`, `boolean`, `double`, `long`, `string`
 
 
 
@@ -7002,6 +7287,15 @@ Required:
 Optional:
 
 - `default_value` (String) The value to write to the destination field when no lookup key matches. If absent, the destination field is left unchanged when no key matches.
+
+
+<a id="nestedblock--security--processors--processor--json_extraction"></a>
+### Nested Schema for `security.processors.processor.json_extraction`
+
+Required:
+
+- `max_nesting_depth` (Number) Maximum depth of nested JSON that is unwrapped.
+- `max_objects_to_unwrap` (Number) Maximum number of JSON objects that are unwrapped.
 
 
 <a id="nestedblock--security--processors--processor--product_allocation"></a>
@@ -7390,7 +7684,9 @@ Required:
 
 Optional:
 
+- `fields_copied_from_record` (List of String) Record fields copied verbatim onto the extracted security problem.
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--security--processors--processor--security_problem_extraction--node_name))
+- `security_context` (Block List, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. If not set, no security context is written. (see [below for nested schema](#nestedblock--security--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedblock--security--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `security.processors.processor.security_problem_extraction.id_components`
@@ -7435,6 +7731,18 @@ Optional:
 
 
 
+<a id="nestedblock--security--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `security.processors.processor.security_problem_extraction.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
 
 <a id="nestedblock--security--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `security.processors.processor.smartscape_edge`
@@ -7462,6 +7770,7 @@ Optional:
 
 - `fields_to_extract` (Block List, Max: 1) Fields to extract (see [below for nested schema](#nestedblock--security--processors--processor--smartscape_node--fields_to_extract))
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--security--processors--processor--smartscape_node--node_name))
+- `node_validity_duration_minutes` (Number) Node validity duration
 - `static_edges_to_extract` (Block List, Max: 1) Static edges to extract (see [below for nested schema](#nestedblock--security--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedblock--security--processors--processor--smartscape_node--id_components"></a>
@@ -7595,6 +7904,26 @@ Optional:
 
 
 
+<a id="nestedblock--security--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `security.processors.processor.vulnerability_security_problem`
+
+Required:
+
+- `security_context` (Block List, Min: 1, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. (see [below for nested schema](#nestedblock--security--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedblock--security--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `security.processors.processor.vulnerability_security_problem.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
+
 
 
 
@@ -7620,7 +7949,7 @@ Required:
 - `description` (String) No documentation available
 - `enabled` (Boolean) This setting is enabled (`true`) or disabled (`false`)
 - `id` (String) Processor identifier
-- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
+- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `jsonExtraction`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`, `vulnerabilitySecurityProblem`
 
 Optional:
 
@@ -7638,6 +7967,7 @@ Optional:
 - `geo_lookup` (Block List, Max: 1) Geo lookup processor attributes (see [below for nested schema](#nestedblock--security_context--processors--processor--geo_lookup))
 - `histogram_metric` (Block List, Max: 1) Histogram metric processor attributes (see [below for nested schema](#nestedblock--security_context--processors--processor--histogram_metric))
 - `inline_lookup` (Block List, Max: 1) Inline lookup processor attributes (see [below for nested schema](#nestedblock--security_context--processors--processor--inline_lookup))
+- `json_extraction` (Block List, Max: 1) JSON extraction processor attributes (see [below for nested schema](#nestedblock--security_context--processors--processor--json_extraction))
 - `matcher` (String) [See our documentation](https://dt-url.net/bp234rv)
 - `product_allocation` (Block List, Max: 1) Product allocation processor attributes (see [below for nested schema](#nestedblock--security_context--processors--processor--product_allocation))
 - `sample_data` (String) Sample data
@@ -7652,6 +7982,7 @@ Optional:
 - `smartscape_node` (Block List, Max: 1) Smartscape node extraction processor attributes (see [below for nested schema](#nestedblock--security_context--processors--processor--smartscape_node))
 - `technology` (Block List, Max: 1) Technology processor attributes (see [below for nested schema](#nestedblock--security_context--processors--processor--technology))
 - `value_metric` (Block List, Max: 1) Value metric processor attributes (see [below for nested schema](#nestedblock--security_context--processors--processor--value_metric))
+- `vulnerability_security_problem` (Block List, Max: 1) Vulnerability security problem processor attributes (see [below for nested schema](#nestedblock--security_context--processors--processor--vulnerability_security_problem))
 
 <a id="nestedblock--security_context--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `security_context.processors.processor.azure_log_forwarding`
@@ -7954,11 +8285,12 @@ Required:
 Required:
 
 - `name` (String) Fields's name
-- `value` (String) Field's value
 
 Optional:
 
-- `value_type` (String) Field value type. Possible values: `boolean`, `double`, `long`, `string`
+- `multi_value` (List of String) Multi value
+- `value` (String) Field's value
+- `value_type` (String) Field value type. Possible values: `arrayString`, `boolean`, `double`, `long`, `string`
 
 
 
@@ -8057,6 +8389,15 @@ Required:
 Optional:
 
 - `default_value` (String) The value to write to the destination field when no lookup key matches. If absent, the destination field is left unchanged when no key matches.
+
+
+<a id="nestedblock--security_context--processors--processor--json_extraction"></a>
+### Nested Schema for `security_context.processors.processor.json_extraction`
+
+Required:
+
+- `max_nesting_depth` (Number) Maximum depth of nested JSON that is unwrapped.
+- `max_objects_to_unwrap` (Number) Maximum number of JSON objects that are unwrapped.
 
 
 <a id="nestedblock--security_context--processors--processor--product_allocation"></a>
@@ -8445,7 +8786,9 @@ Required:
 
 Optional:
 
+- `fields_copied_from_record` (List of String) Record fields copied verbatim onto the extracted security problem.
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--security_context--processors--processor--security_problem_extraction--node_name))
+- `security_context` (Block List, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. If not set, no security context is written. (see [below for nested schema](#nestedblock--security_context--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedblock--security_context--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `security_context.processors.processor.security_problem_extraction.id_components`
@@ -8490,6 +8833,18 @@ Optional:
 
 
 
+<a id="nestedblock--security_context--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `security_context.processors.processor.security_problem_extraction.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
 
 <a id="nestedblock--security_context--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `security_context.processors.processor.smartscape_edge`
@@ -8517,6 +8872,7 @@ Optional:
 
 - `fields_to_extract` (Block List, Max: 1) Fields to extract (see [below for nested schema](#nestedblock--security_context--processors--processor--smartscape_node--fields_to_extract))
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--security_context--processors--processor--smartscape_node--node_name))
+- `node_validity_duration_minutes` (Number) Node validity duration
 - `static_edges_to_extract` (Block List, Max: 1) Static edges to extract (see [below for nested schema](#nestedblock--security_context--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedblock--security_context--processors--processor--smartscape_node--id_components"></a>
@@ -8650,6 +9006,26 @@ Optional:
 
 
 
+<a id="nestedblock--security_context--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `security_context.processors.processor.vulnerability_security_problem`
+
+Required:
+
+- `security_context` (Block List, Min: 1, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. (see [below for nested schema](#nestedblock--security_context--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedblock--security_context--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `security_context.processors.processor.vulnerability_security_problem.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
+
 
 
 
@@ -8675,7 +9051,7 @@ Required:
 - `description` (String) No documentation available
 - `enabled` (Boolean) This setting is enabled (`true`) or disabled (`false`)
 - `id` (String) Processor identifier
-- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
+- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `jsonExtraction`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`, `vulnerabilitySecurityProblem`
 
 Optional:
 
@@ -8693,6 +9069,7 @@ Optional:
 - `geo_lookup` (Block List, Max: 1) Geo lookup processor attributes (see [below for nested schema](#nestedblock--smartscape_edge_extraction--processors--processor--geo_lookup))
 - `histogram_metric` (Block List, Max: 1) Histogram metric processor attributes (see [below for nested schema](#nestedblock--smartscape_edge_extraction--processors--processor--histogram_metric))
 - `inline_lookup` (Block List, Max: 1) Inline lookup processor attributes (see [below for nested schema](#nestedblock--smartscape_edge_extraction--processors--processor--inline_lookup))
+- `json_extraction` (Block List, Max: 1) JSON extraction processor attributes (see [below for nested schema](#nestedblock--smartscape_edge_extraction--processors--processor--json_extraction))
 - `matcher` (String) [See our documentation](https://dt-url.net/bp234rv)
 - `product_allocation` (Block List, Max: 1) Product allocation processor attributes (see [below for nested schema](#nestedblock--smartscape_edge_extraction--processors--processor--product_allocation))
 - `sample_data` (String) Sample data
@@ -8707,6 +9084,7 @@ Optional:
 - `smartscape_node` (Block List, Max: 1) Smartscape node extraction processor attributes (see [below for nested schema](#nestedblock--smartscape_edge_extraction--processors--processor--smartscape_node))
 - `technology` (Block List, Max: 1) Technology processor attributes (see [below for nested schema](#nestedblock--smartscape_edge_extraction--processors--processor--technology))
 - `value_metric` (Block List, Max: 1) Value metric processor attributes (see [below for nested schema](#nestedblock--smartscape_edge_extraction--processors--processor--value_metric))
+- `vulnerability_security_problem` (Block List, Max: 1) Vulnerability security problem processor attributes (see [below for nested schema](#nestedblock--smartscape_edge_extraction--processors--processor--vulnerability_security_problem))
 
 <a id="nestedblock--smartscape_edge_extraction--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `smartscape_edge_extraction.processors.processor.azure_log_forwarding`
@@ -9009,11 +9387,12 @@ Required:
 Required:
 
 - `name` (String) Fields's name
-- `value` (String) Field's value
 
 Optional:
 
-- `value_type` (String) Field value type. Possible values: `boolean`, `double`, `long`, `string`
+- `multi_value` (List of String) Multi value
+- `value` (String) Field's value
+- `value_type` (String) Field value type. Possible values: `arrayString`, `boolean`, `double`, `long`, `string`
 
 
 
@@ -9112,6 +9491,15 @@ Required:
 Optional:
 
 - `default_value` (String) The value to write to the destination field when no lookup key matches. If absent, the destination field is left unchanged when no key matches.
+
+
+<a id="nestedblock--smartscape_edge_extraction--processors--processor--json_extraction"></a>
+### Nested Schema for `smartscape_edge_extraction.processors.processor.json_extraction`
+
+Required:
+
+- `max_nesting_depth` (Number) Maximum depth of nested JSON that is unwrapped.
+- `max_objects_to_unwrap` (Number) Maximum number of JSON objects that are unwrapped.
 
 
 <a id="nestedblock--smartscape_edge_extraction--processors--processor--product_allocation"></a>
@@ -9500,7 +9888,9 @@ Required:
 
 Optional:
 
+- `fields_copied_from_record` (List of String) Record fields copied verbatim onto the extracted security problem.
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--smartscape_edge_extraction--processors--processor--security_problem_extraction--node_name))
+- `security_context` (Block List, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. If not set, no security context is written. (see [below for nested schema](#nestedblock--smartscape_edge_extraction--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedblock--smartscape_edge_extraction--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `smartscape_edge_extraction.processors.processor.security_problem_extraction.id_components`
@@ -9545,6 +9935,18 @@ Optional:
 
 
 
+<a id="nestedblock--smartscape_edge_extraction--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `smartscape_edge_extraction.processors.processor.security_problem_extraction.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
 
 <a id="nestedblock--smartscape_edge_extraction--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `smartscape_edge_extraction.processors.processor.smartscape_edge`
@@ -9572,6 +9974,7 @@ Optional:
 
 - `fields_to_extract` (Block List, Max: 1) Fields to extract (see [below for nested schema](#nestedblock--smartscape_edge_extraction--processors--processor--smartscape_node--fields_to_extract))
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--smartscape_edge_extraction--processors--processor--smartscape_node--node_name))
+- `node_validity_duration_minutes` (Number) Node validity duration
 - `static_edges_to_extract` (Block List, Max: 1) Static edges to extract (see [below for nested schema](#nestedblock--smartscape_edge_extraction--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedblock--smartscape_edge_extraction--processors--processor--smartscape_node--id_components"></a>
@@ -9705,6 +10108,26 @@ Optional:
 
 
 
+<a id="nestedblock--smartscape_edge_extraction--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `smartscape_edge_extraction.processors.processor.vulnerability_security_problem`
+
+Required:
+
+- `security_context` (Block List, Min: 1, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. (see [below for nested schema](#nestedblock--smartscape_edge_extraction--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedblock--smartscape_edge_extraction--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `smartscape_edge_extraction.processors.processor.vulnerability_security_problem.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
+
 
 
 
@@ -9730,7 +10153,7 @@ Required:
 - `description` (String) No documentation available
 - `enabled` (Boolean) This setting is enabled (`true`) or disabled (`false`)
 - `id` (String) Processor identifier
-- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
+- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `jsonExtraction`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`, `vulnerabilitySecurityProblem`
 
 Optional:
 
@@ -9748,6 +10171,7 @@ Optional:
 - `geo_lookup` (Block List, Max: 1) Geo lookup processor attributes (see [below for nested schema](#nestedblock--smartscape_node_extraction--processors--processor--geo_lookup))
 - `histogram_metric` (Block List, Max: 1) Histogram metric processor attributes (see [below for nested schema](#nestedblock--smartscape_node_extraction--processors--processor--histogram_metric))
 - `inline_lookup` (Block List, Max: 1) Inline lookup processor attributes (see [below for nested schema](#nestedblock--smartscape_node_extraction--processors--processor--inline_lookup))
+- `json_extraction` (Block List, Max: 1) JSON extraction processor attributes (see [below for nested schema](#nestedblock--smartscape_node_extraction--processors--processor--json_extraction))
 - `matcher` (String) [See our documentation](https://dt-url.net/bp234rv)
 - `product_allocation` (Block List, Max: 1) Product allocation processor attributes (see [below for nested schema](#nestedblock--smartscape_node_extraction--processors--processor--product_allocation))
 - `sample_data` (String) Sample data
@@ -9762,6 +10186,7 @@ Optional:
 - `smartscape_node` (Block List, Max: 1) Smartscape node extraction processor attributes (see [below for nested schema](#nestedblock--smartscape_node_extraction--processors--processor--smartscape_node))
 - `technology` (Block List, Max: 1) Technology processor attributes (see [below for nested schema](#nestedblock--smartscape_node_extraction--processors--processor--technology))
 - `value_metric` (Block List, Max: 1) Value metric processor attributes (see [below for nested schema](#nestedblock--smartscape_node_extraction--processors--processor--value_metric))
+- `vulnerability_security_problem` (Block List, Max: 1) Vulnerability security problem processor attributes (see [below for nested schema](#nestedblock--smartscape_node_extraction--processors--processor--vulnerability_security_problem))
 
 <a id="nestedblock--smartscape_node_extraction--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `smartscape_node_extraction.processors.processor.azure_log_forwarding`
@@ -10064,11 +10489,12 @@ Required:
 Required:
 
 - `name` (String) Fields's name
-- `value` (String) Field's value
 
 Optional:
 
-- `value_type` (String) Field value type. Possible values: `boolean`, `double`, `long`, `string`
+- `multi_value` (List of String) Multi value
+- `value` (String) Field's value
+- `value_type` (String) Field value type. Possible values: `arrayString`, `boolean`, `double`, `long`, `string`
 
 
 
@@ -10167,6 +10593,15 @@ Required:
 Optional:
 
 - `default_value` (String) The value to write to the destination field when no lookup key matches. If absent, the destination field is left unchanged when no key matches.
+
+
+<a id="nestedblock--smartscape_node_extraction--processors--processor--json_extraction"></a>
+### Nested Schema for `smartscape_node_extraction.processors.processor.json_extraction`
+
+Required:
+
+- `max_nesting_depth` (Number) Maximum depth of nested JSON that is unwrapped.
+- `max_objects_to_unwrap` (Number) Maximum number of JSON objects that are unwrapped.
 
 
 <a id="nestedblock--smartscape_node_extraction--processors--processor--product_allocation"></a>
@@ -10555,7 +10990,9 @@ Required:
 
 Optional:
 
+- `fields_copied_from_record` (List of String) Record fields copied verbatim onto the extracted security problem.
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--smartscape_node_extraction--processors--processor--security_problem_extraction--node_name))
+- `security_context` (Block List, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. If not set, no security context is written. (see [below for nested schema](#nestedblock--smartscape_node_extraction--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedblock--smartscape_node_extraction--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `smartscape_node_extraction.processors.processor.security_problem_extraction.id_components`
@@ -10600,6 +11037,18 @@ Optional:
 
 
 
+<a id="nestedblock--smartscape_node_extraction--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `smartscape_node_extraction.processors.processor.security_problem_extraction.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
 
 <a id="nestedblock--smartscape_node_extraction--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `smartscape_node_extraction.processors.processor.smartscape_edge`
@@ -10627,6 +11076,7 @@ Optional:
 
 - `fields_to_extract` (Block List, Max: 1) Fields to extract (see [below for nested schema](#nestedblock--smartscape_node_extraction--processors--processor--smartscape_node--fields_to_extract))
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--smartscape_node_extraction--processors--processor--smartscape_node--node_name))
+- `node_validity_duration_minutes` (Number) Node validity duration
 - `static_edges_to_extract` (Block List, Max: 1) Static edges to extract (see [below for nested schema](#nestedblock--smartscape_node_extraction--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedblock--smartscape_node_extraction--processors--processor--smartscape_node--id_components"></a>
@@ -10760,6 +11210,26 @@ Optional:
 
 
 
+<a id="nestedblock--smartscape_node_extraction--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `smartscape_node_extraction.processors.processor.vulnerability_security_problem`
+
+Required:
+
+- `security_context` (Block List, Min: 1, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. (see [below for nested schema](#nestedblock--smartscape_node_extraction--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedblock--smartscape_node_extraction--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `smartscape_node_extraction.processors.processor.vulnerability_security_problem.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
+
 
 
 
@@ -10785,7 +11255,7 @@ Required:
 - `description` (String) No documentation available
 - `enabled` (Boolean) This setting is enabled (`true`) or disabled (`false`)
 - `id` (String) Processor identifier
-- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`
+- `type` (String) Processor type. Possible values: `azureLogForwarding`, `bizevent`, `bucketAssignment`, `costAllocation`, `counterMetric`, `dataMasking`, `davis`, `dql`, `drop`, `fieldsAdd`, `fieldsRemove`, `fieldsRename`, `geoLookup`, `histogramMetric`, `inlineLookup`, `jsonExtraction`, `noStorage`, `productAllocation`, `samplingAwareCounterMetric`, `samplingAwareHistogramMetric`, `samplingAwareValueMetric`, `sdlcEvent`, `securityContext`, `securityEvent`, `securityProblemExtraction`, `smartscapeEdge`, `smartscapeNode`, `technology`, `valueMetric`, `vulnerabilitySecurityProblem`
 
 Optional:
 
@@ -10803,6 +11273,7 @@ Optional:
 - `geo_lookup` (Block List, Max: 1) Geo lookup processor attributes (see [below for nested schema](#nestedblock--storage--processors--processor--geo_lookup))
 - `histogram_metric` (Block List, Max: 1) Histogram metric processor attributes (see [below for nested schema](#nestedblock--storage--processors--processor--histogram_metric))
 - `inline_lookup` (Block List, Max: 1) Inline lookup processor attributes (see [below for nested schema](#nestedblock--storage--processors--processor--inline_lookup))
+- `json_extraction` (Block List, Max: 1) JSON extraction processor attributes (see [below for nested schema](#nestedblock--storage--processors--processor--json_extraction))
 - `matcher` (String) [See our documentation](https://dt-url.net/bp234rv)
 - `product_allocation` (Block List, Max: 1) Product allocation processor attributes (see [below for nested schema](#nestedblock--storage--processors--processor--product_allocation))
 - `sample_data` (String) Sample data
@@ -10817,6 +11288,7 @@ Optional:
 - `smartscape_node` (Block List, Max: 1) Smartscape node extraction processor attributes (see [below for nested schema](#nestedblock--storage--processors--processor--smartscape_node))
 - `technology` (Block List, Max: 1) Technology processor attributes (see [below for nested schema](#nestedblock--storage--processors--processor--technology))
 - `value_metric` (Block List, Max: 1) Value metric processor attributes (see [below for nested schema](#nestedblock--storage--processors--processor--value_metric))
+- `vulnerability_security_problem` (Block List, Max: 1) Vulnerability security problem processor attributes (see [below for nested schema](#nestedblock--storage--processors--processor--vulnerability_security_problem))
 
 <a id="nestedblock--storage--processors--processor--azure_log_forwarding"></a>
 ### Nested Schema for `storage.processors.processor.azure_log_forwarding`
@@ -11119,11 +11591,12 @@ Required:
 Required:
 
 - `name` (String) Fields's name
-- `value` (String) Field's value
 
 Optional:
 
-- `value_type` (String) Field value type. Possible values: `boolean`, `double`, `long`, `string`
+- `multi_value` (List of String) Multi value
+- `value` (String) Field's value
+- `value_type` (String) Field value type. Possible values: `arrayString`, `boolean`, `double`, `long`, `string`
 
 
 
@@ -11222,6 +11695,15 @@ Required:
 Optional:
 
 - `default_value` (String) The value to write to the destination field when no lookup key matches. If absent, the destination field is left unchanged when no key matches.
+
+
+<a id="nestedblock--storage--processors--processor--json_extraction"></a>
+### Nested Schema for `storage.processors.processor.json_extraction`
+
+Required:
+
+- `max_nesting_depth` (Number) Maximum depth of nested JSON that is unwrapped.
+- `max_objects_to_unwrap` (Number) Maximum number of JSON objects that are unwrapped.
 
 
 <a id="nestedblock--storage--processors--processor--product_allocation"></a>
@@ -11610,7 +12092,9 @@ Required:
 
 Optional:
 
+- `fields_copied_from_record` (List of String) Record fields copied verbatim onto the extracted security problem.
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--storage--processors--processor--security_problem_extraction--node_name))
+- `security_context` (Block List, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. If not set, no security context is written. (see [below for nested schema](#nestedblock--storage--processors--processor--security_problem_extraction--security_context))
 
 <a id="nestedblock--storage--processors--processor--security_problem_extraction--id_components"></a>
 ### Nested Schema for `storage.processors.processor.security_problem_extraction.id_components`
@@ -11655,6 +12139,18 @@ Optional:
 
 
 
+<a id="nestedblock--storage--processors--processor--security_problem_extraction--security_context"></a>
+### Nested Schema for `storage.processors.processor.security_problem_extraction.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context
+
+
 
 <a id="nestedblock--storage--processors--processor--smartscape_edge"></a>
 ### Nested Schema for `storage.processors.processor.smartscape_edge`
@@ -11682,6 +12178,7 @@ Optional:
 
 - `fields_to_extract` (Block List, Max: 1) Fields to extract (see [below for nested schema](#nestedblock--storage--processors--processor--smartscape_node--fields_to_extract))
 - `node_name` (Block List, Max: 1) Node name (see [below for nested schema](#nestedblock--storage--processors--processor--smartscape_node--node_name))
+- `node_validity_duration_minutes` (Number) Node validity duration
 - `static_edges_to_extract` (Block List, Max: 1) Static edges to extract (see [below for nested schema](#nestedblock--storage--processors--processor--smartscape_node--static_edges_to_extract))
 
 <a id="nestedblock--storage--processors--processor--smartscape_node--id_components"></a>
@@ -11811,3 +12308,24 @@ Optional:
 - `extraction_type` (String) Field value extraction type. Possible values: `constant`, `field`
 - `source_field_name` (String) Source field name
 - `strategy` (String) Strategy for field extraction. Possible values: `equals`, `startsWith`
+
+
+
+
+<a id="nestedblock--storage--processors--processor--vulnerability_security_problem"></a>
+### Nested Schema for `storage.processors.processor.vulnerability_security_problem`
+
+Required:
+
+- `security_context` (Block List, Min: 1, Max: 1) Security context written on the extracted security problem. It controls who is allowed to read the security problem. (see [below for nested schema](#nestedblock--storage--processors--processor--vulnerability_security_problem--security_context))
+
+<a id="nestedblock--storage--processors--processor--vulnerability_security_problem--security_context"></a>
+### Nested Schema for `storage.processors.processor.vulnerability_security_problem.security_context`
+
+Required:
+
+- `type` (String) Whether the Dynatrace-defined default security context or a custom one is applied. Possible values: `custom`, `default`
+
+Optional:
+
+- `values` (List of String) Security context

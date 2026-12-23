@@ -26,11 +26,12 @@ The full documentation of the export feature is available [here](https://dt-url.
 
 ```terraform
 resource "dynatrace_log_agent_feature_flags" "flags" {
-    scope = "HOST-1234567890000000"
-    new_container_log_detector = true
-    plain_iisconfiguration_detector = true
-    journald_log_detector = true
-    user_and_event_data = true
+  scope                           = "HOST-1234567890000000"
+  new_container_log_detector      = true
+  plain_iisconfiguration_detector = true
+  journald_log_detector           = true
+  user_and_event_data             = true
+  turbo_mode                      = "Normal"
 }
 ```
 
@@ -55,6 +56,9 @@ resource "dynatrace_log_agent_feature_flags" "flags" {
  * Detection and to have logs ingested matching ingest rule is required.
 - `plain_iisconfiguration_detector` (Boolean) Enable OneAgent to assign logs to the appropriate IIS application pools when an unambiguous IIS configuration is detected.
 - `scope` (String) The scope of this setting (HOST, KUBERNETES_CLUSTER, HOST_GROUP). Omit this property if you want to cover the whole environment.
+- `turbo_mode` (String) Configure the log ingest delay of OneAgent. Applies to all log source types in all Log module deployments.
+ * **Balanced**: Default log processing. Logs are read every 60s, balancing ingest delay and resource usage.
+ * **Low latency**: Lowers typical ingest delay by shortening the read interval from 60s to 5s. CPU usage of the Log module increases, most noticeably on hosts with many log sources or high log volume. Possible values: `Normal`, `Turbo`
 - `user_and_event_data` (Boolean) Enable OneAgent to collect data from Event Logs in the User Data and Event Data sections.
 
 ### Read-Only

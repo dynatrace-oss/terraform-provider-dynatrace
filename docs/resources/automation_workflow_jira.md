@@ -57,12 +57,11 @@ resource "dynatrace_automation_workflow_jira" "#name#"{
 ### Required
 
 - `name` (String) The name of the Jira connection
-- `type` (String) Type of authentication method that should be used. Possible values: `basic`, `cloud-token`, `pat`
+- `type` (String) Type of authentication method that should be used. Possible values: `basic`, `cloud-scoped-token`, `cloud-token`, `pat`
 - `url` (String) URL of the Jira server
 
 ### Optional
 
-- `insert_after` (String, Deprecated) Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
 - `password` (String, Sensitive) Password of the Jira user
 - `token` (String, Sensitive) Token for the selected authentication type
 - `user` (String) Username or E-Mail address

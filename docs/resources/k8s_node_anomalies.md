@@ -60,10 +60,10 @@ resource "dynatrace_k8s_node_anomalies" "#name#" {
 
 ### Required
 
-- `cpu_requests_saturation` (Block List, Min: 1, Max: 1) no documentation available (see [below for nested schema](#nestedblock--cpu_requests_saturation))
-- `memory_requests_saturation` (Block List, Min: 1, Max: 1) no documentation available (see [below for nested schema](#nestedblock--memory_requests_saturation))
+- `cpu_requests_saturation` (Block List, Min: 1, Max: 1) No documentation available (see [below for nested schema](#nestedblock--cpu_requests_saturation))
+- `memory_requests_saturation` (Block List, Min: 1, Max: 1) No documentation available (see [below for nested schema](#nestedblock--memory_requests_saturation))
 - `node_problematic_condition` (Block List, Min: 1, Max: 1) no documentation available (see [below for nested schema](#nestedblock--node_problematic_condition))
-- `pods_saturation` (Block List, Min: 1, Max: 1) no documentation available (see [below for nested schema](#nestedblock--pods_saturation))
+- `pods_saturation` (Block List, Min: 1, Max: 1) No documentation available (see [below for nested schema](#nestedblock--pods_saturation))
 - `readiness_issues` (Block List, Min: 1, Max: 1) Alerts if node has not been available for a given amount of time (see [below for nested schema](#nestedblock--readiness_issues))
 
 ### Optional

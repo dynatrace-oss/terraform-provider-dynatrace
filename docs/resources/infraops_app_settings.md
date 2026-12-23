@@ -43,6 +43,10 @@ resource "dynatrace_infraops_app_settings" "example" {
 - `show_monitoring_candidates` (Boolean) When set to true, the app will display monitoring candidates in the Hosts table
 - `show_standalone_hosts` (Boolean) When set to true, the app will display app only hosts in the Hosts table
 
+### Optional
+
+- `host_connections_process_limit` (Number) Limits the number of processes queried for connections to top N by CPU usage and top N by network traffic.
+
 ### Read-Only
 
 - `id` (String) The ID of this resource.

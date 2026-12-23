@@ -120,7 +120,7 @@ Required:
 - `attribute` (String) The attribute to be checked. Possible values: `PG_NAME`, `PG_TAG`, `SERVICE_MANAGEMENT_ZONE`, `SERVICE_NAME`, `SERVICE_TAG`, `SERVICE_TYPE`
 - `predicate` (Block List, Min: 1, Max: 1) The predicate that tests the value of the attribute.
 
-  The actual set of fields depends on the type of the predicate. Find the list of actual objects in the description of the type field or see [Failure detection API - JSON models](https://dt-url.net/9sg3swf). (see [below for nested schema](#nestedblock--conditions--condition--predicate))
+  The actual set of fields depends on the type of the predicate. Find the list of actual objects in the description of the type field. (see [below for nested schema](#nestedblock--conditions--condition--predicate))
 
 <a id="nestedblock--conditions--condition--predicate"></a>
 ### Nested Schema for `conditions.condition.predicate`
@@ -138,7 +138,7 @@ Optional:
 - `case_sensitive` (Boolean) If `true`, the string comparison is case-sensitive. Default: `false`.
 - `management_zones` (Set of String) A set of management zone references. The rule matches if the service belongs to all specified management zones. Only applicable for predicate type `MANAGEMENT_ZONES_CONTAINS_ALL`.
 - `service_type` (Set of String) A set of service types to match against. The rule matches if the service type is contained in this set. Only applicable for predicate type `SERVICE_TYPE_EQUALS`. Possible values: `CICS`, `CICSInteraction`, `CustomApplication`, `Database`, `EnterpriseServiceBus`, `External`, `IMS`, `IMSInteraction`, `Messaging`, `Method`, `Mobile`, `Process`, `QueueInteraction`, `QueueListener`, `RMI`, `RemoteCall`, `SaasVendor`, `WebRequest`, `WebService`, `WebSite`, `zOSConnect`
-- `tag_keys` (Set of String) A set of tag keys to match. The rule matches if the entity has tags with all specified keys, regardless of tag value. Only applicable for predicate type `TAG_KEY_EQUALS`.
-- `tags` (Set of String) A set of tags to match exactly. The rule matches if the entity has all specified tags (both key and value must match). Only applicable for predicate type `TAG_EQUALS`.
+- `tag_keys` (Set of String) Tag keys to match; the entity must have a tag with any of these keys, regardless of tag value. Each entry is a string (e.g. `environment`). Only applicable for predicate type `TAG_KEY_EQUALS`.
+- `tags` (Set of String) Tags to match; the entity must have any of these tags with exact key and value. Each tag is a single `key:value` string (e.g. `environment:production`); for tags defined without a value, use just the key (e.g. `owner`). Only applicable for predicate type `TAG_EQUALS`.
 - `text_values` (Set of String) A list of text values to match against. The rule matches if the attribute value matches any of these values according to the predicate type.
  

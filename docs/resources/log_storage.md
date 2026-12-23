@@ -52,7 +52,7 @@ resource "dynatrace_log_storage" "#name#" {
 ### Optional
 
 - `insert_after` (String) Because this resource allows for ordering you may specify the ID of the resource instance that comes before this instance regarding order. If not specified when creating the setting will be added to the end of the list. If not specified during update the order will remain untouched
-- `matchers` (Block List, Max: 1) no documentation available (see [below for nested schema](#nestedblock--matchers))
+- `matchers` (Block List, Max: 1) No documentation available (see [below for nested schema](#nestedblock--matchers))
 - `scope` (String) The scope of this setting (HOST, KUBERNETES_CLUSTER, HOST_GROUP). Omit this property if you want to cover the whole environment.
 
 ### Read-Only
@@ -71,7 +71,7 @@ Required:
 
 Required:
 
-- `attribute` (String) Possible Values: `Container_name`, `Dt_entity_container_group`, `Dt_entity_process_group`, `Host_tag`, `Journald_unit`, `K8s_container_name`, `K8s_deployment_name`, `K8s_namespace_name`, `K8s_pod_annotation`, `K8s_pod_label`, `K8s_workload_kind`, `K8s_workload_name`, `Log_content`, `Log_source`, `Log_source_origin`, `Loglevel`, `Process_technology`, `Winlog_eventid`, `Winlog_keywords`, `Winlog_opcode`, `Winlog_provider`, `Winlog_task`, `Winlog_username`
-- `operator` (String) Possible Values: `MATCHES`
-- `values` (Set of String) no documentation available
+- `attribute` (String) Possible values: `container.name`, `dt.entity.container_group`, `dt.entity.process_group`, `host.tag`, `journald.unit`, `k8s.container.name`, `k8s.deployment.name`, `k8s.namespace.name`, `k8s.pod.annotation`, `k8s.pod.label`, `k8s.workload.kind`, `k8s.workload.name`, `log.content`, `log.source`, `log.source.origin`, `loglevel`, `process.technology`, `winlog.eventid`, `winlog.keywords`, `winlog.opcode`, `winlog.provider`, `winlog.task`, `winlog.username`
+- `operator` (String) Possible values: `MATCHES`
+- `values` (Set of String) No documentation available
  

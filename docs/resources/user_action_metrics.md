@@ -65,7 +65,7 @@ resource "dynatrace_user_action_metrics" "metric" {
 
 Required:
 
-- `type` (String) Possible Values: `COUNTER`, `FIELD`
+- `type` (String) Possible values: `COUNTER`, `FIELD`
 
 Optional:
 
@@ -85,10 +85,10 @@ Required:
 Required:
 
 - `field_name` (String) Field name
-- `operator` (String) Possible Values: `EQUALS`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL_TO`, `IN`, `IS_NOT_NULL`, `IS_NULL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL_TO`, `LIKE`, `NOT_EQUAL`, `NOT_LIKE`, `STARTS_WITH`
+- `operator` (String) Possible values: `EQUALS`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL_TO`, `IN`, `IS_NOT_NULL`, `IS_NULL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL_TO`, `LIKE`, `NOT_EQUAL`, `NOT_LIKE`, `STARTS_WITH`
 
 Optional:
 
-- `value` (String) no documentation available
+- `value` (String) No documentation available
 - `value_in` (List of String) Values
  

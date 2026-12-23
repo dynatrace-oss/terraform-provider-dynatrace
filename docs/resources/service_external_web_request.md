@@ -338,6 +338,6 @@ Optional:
 - `int_values` (Set of Number) If multiple values are specified, at least one of them must match for the condition to match.
 - `ip_range_from` (String) The beginning of the IP range. The condition matches if the detected attribute value is greater than or equal to this value (for `IpInRange`) or less than this value (for `NotIpInRange`).
 - `ip_range_to` (String) The end of the IP range. The condition matches if the detected attribute value is less than or equal to this value (for `IpInRange`) or greater than this value (for `NotIpInRange`).
-- `tag_values` (Set of String) If multiple values are specified, at least one of them must match for the condition to match.
+- `tag_values` (Set of String) Tags to match; at least one must match. Each tag is a single `key:value` string (e.g. `environment:production`); for tags defined without a value, use just the key (e.g. `owner`).
 - `text_values` (Set of String) If multiple values are specified, at least one of them must match for the condition to match
  
