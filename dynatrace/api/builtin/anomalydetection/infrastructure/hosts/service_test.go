@@ -26,5 +26,5 @@ import (
 )
 
 func TestAccInfraHostAnomalyDetection(t *testing.T) {
-	api.TestAcc(t)
+	api.TestAccSingle(t, "testdata/terraform/example_a.tf")
 }
