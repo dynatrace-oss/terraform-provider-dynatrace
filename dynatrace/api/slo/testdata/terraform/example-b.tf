@@ -12,11 +12,11 @@ resource "dynatrace_platform_slo" "#name#" {
   }
   custom_sli {
     indicator =<<-EOT
-      timeseries { total=sum(dt.service.request.count) ,failures=sum(dt.service.request.failure_count) }, by: { dt.entity.service }
-      | fieldsAdd tags=entityAttr(dt.entity.service, "tags")
-      | filter in(tags, "criticality:Gold")
-      | fieldsAdd entityName = entityName(dt.entity.service)
-      | fieldsAdd sli=(((total[]-failures[])/total[])*(100))
+      timeseries { total=sum(dt.service.request.count), failures=sum(dt.service.request.failure_count) }, by: { dt.smartscape.service }
+      | fieldsAdd tags = getNodeField(dt.smartscape.service, "tags")
+      | filter tags[criticality] == "Gold"
+      | fieldsAdd entityName = getNodeName(dt.smartscape.service)
+      | fieldsAdd sli = (((total[] - failures[]) / total[]) * 100)
       | fieldsRemove total, failures, tags
     EOT
 

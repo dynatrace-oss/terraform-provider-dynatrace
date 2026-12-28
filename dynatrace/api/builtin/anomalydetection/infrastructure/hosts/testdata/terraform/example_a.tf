@@ -18,20 +18,6 @@ resource "dynatrace_host_anomalies_v2" "#name#" {
         }
       }
     }
-    high_gc_activity_detection {
-      enabled        = true
-      detection_mode = "custom"
-      custom_thresholds {
-        gc_suspension_percentage = 25
-        gc_time_percentage       = 40
-        event_thresholds {
-          dealerting_evaluation_window = 30
-          dealerting_samples           = 30
-          violating_evaluation_window  = 30
-          violating_samples            = 18
-        }
-      }
-    }
     high_memory_detection {
       enabled        = true
       detection_mode = "auto"

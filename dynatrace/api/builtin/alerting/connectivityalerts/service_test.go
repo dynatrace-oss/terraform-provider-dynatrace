@@ -1,4 +1,4 @@
-//go:build sequential_integration && monitored
+//go:build sequential_integration && monitored && classic
 
 /**
 * @license
