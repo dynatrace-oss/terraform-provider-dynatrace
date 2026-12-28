@@ -26,5 +26,7 @@ The full documentation of the export feature is available [here](https://dt-url.
 
 {{ tffile "dynatrace/api/builtin/anomalydetection/infrastructure/hosts/testdata/terraform/example_a.tf" }}
 
+~> `high_gc_activity_detection` is not supported by all environments. Where it is not, the API either rejects it or drops it, which shows up as a permanent diff.
+
 {{ .SchemaMarkdown | trimspace }}
  
