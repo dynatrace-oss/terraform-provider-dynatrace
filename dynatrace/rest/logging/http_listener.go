@@ -22,9 +22,22 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"strings"
 
+	"github.com/dynatrace-oss/terraform-provider-dynatrace/provider/envutils"
 	crest "github.com/dynatrace/dynatrace-configuration-as-code-core/api/rest"
+	"github.com/dynatrace/dynatrace-configuration-as-code-core/api/secret"
 )
+
+func maskedKeys() []string {
+	keys := make([]string, 0)
+	for key := range strings.SplitSeq(envutils.DynatraceLogHTTPMaskedKeys.Get(), ",") {
+		if key = strings.TrimSpace(key); key != "" {
+			keys = append(keys, key)
+		}
+	}
+	return keys
+}
 
 func logRequest(id string, request *http.Request, prefix string) {
 	if request == nil || request.URL == nil {
@@ -38,7 +51,7 @@ func logRequest(id string, request *http.Request, prefix string) {
 	}
 
 	body, _ := io.ReadAll(request.Body)
-	Logger.Printf(ctx, "[%s] [%s] [PAYLOAD] %s", prefix, id, string(body))
+	Logger.Printf(ctx, "[%s] [%s] [PAYLOAD] %s", prefix, id, string(secret.Mask(body, maskedKeys())))
 }
 
 func logResponse(id string, response *http.Response, prefix string) {
@@ -55,7 +68,7 @@ func logResponse(id string, response *http.Response, prefix string) {
 	if response.Body != nil && os.Getenv("DYNATRACE_HTTP_RESPONSE") == "true" {
 		body, _ := io.ReadAll(response.Body)
 		if body != nil {
-			bodyStr = " " + string(body)
+			bodyStr = " " + string(secret.Mask(body, maskedKeys()))
 		}
 	}
 	Logger.Printf(ctx, "[%s] [%s] [RESPONSE] %d%s", prefix, id, response.StatusCode, bodyStr)
