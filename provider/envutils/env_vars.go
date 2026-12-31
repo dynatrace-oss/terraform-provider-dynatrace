@@ -17,6 +17,12 @@
 
 package envutils
 
+import (
+	"strings"
+
+	"github.com/dynatrace/dynatrace-configuration-as-code-core/api/secret"
+)
+
 // --- General Provider ---
 
 // DynatraceDebug enables debug logging for the provider.
@@ -39,6 +45,12 @@ var DynatraceLogDebugPrefix = StringEnvVar{
 var DynatraceLogHTTP = StringEnvVar{
 	Key:          "DYNATRACE_LOG_HTTP",
 	DefaultValue: "",
+}
+
+// DynatraceLogHTTPMaskedKeys sets the comma-separated keys whose values are masked in HTTP logs. An empty value disables masking.
+var DynatraceLogHTTPMaskedKeys = StringEnvVar{
+	Key:          "DYNATRACE_LOG_HTTP_MASKED_KEYS",
+	DefaultValue: strings.Join(secret.DefaultKeysToMask, ","),
 }
 
 // --- HTTP ---
